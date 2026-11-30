@@ -193,3 +193,40 @@ func TestShortcutBarPreferenceMigration(t *testing.T) {
 		t.Fatal("saved interface settings removed an unrelated preference")
 	}
 }
+
+func TestToastPositionPreference(t *testing.T) {
+	store := Store{Dir: t.TempDir()}
+	for _, contents := range []string{`{}`, `{"toast_position":"invalid"}`, `{"toast_position":true}`} {
+		write(t, store, "prefs.json", contents)
+		if got := store.LoadInterface().ToastPosition; got != ToastBottomCenter {
+			t.Errorf("%s: got %q, want %q", contents, got, ToastBottomCenter)
+		}
+	}
+	for _, position := range []ToastPosition{ToastTopLeft, ToastTopCenter, ToastTopRight, ToastBottomLeft, ToastBottomCenter, ToastBottomRight, "invalid", ""} {
+		t.Run(string(position), func(t *testing.T) {
+			write(t, store, "prefs.json", `{"extension":{"enabled":true}}`)
+			preferences := InterfacePreferences{
+				Language: "ja", ShortcutBar: ShortcutBarFull,
+				SessionFilter: SessionFilterRunning, ToastPosition: position,
+			}
+			want := position
+			if position == "" || position == "invalid" {
+				want = ToastBottomCenter
+			}
+			if got := preferences.EffectiveToastPosition(); got != want {
+				t.Fatalf("effective position %q, want %q", got, want)
+			}
+			if err := store.SaveInterface(preferences); err != nil {
+				t.Fatal(err)
+			}
+			got := store.LoadInterface()
+			if got.ToastPosition != want || got.Language != "ja" || got.ShortcutBar != ShortcutBarFull || got.SessionFilter != SessionFilterRunning {
+				t.Fatal("interface preferences did not round-trip", got)
+			}
+			data := store.readJSON("prefs.json")
+			if data["toast_position"] != string(want) || data["extension"] == nil {
+				t.Fatal("toast position was not normalized or an unrelated preference was removed", data)
+			}
+		})
+	}
+}

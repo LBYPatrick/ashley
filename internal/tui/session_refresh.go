@@ -5,6 +5,8 @@ import (
 	"slices"
 	"strings"
 
+	"github.com/LBYPatrick/ashley/internal/config"
+
 	tea "github.com/charmbracelet/bubbletea"
 )
 
@@ -63,6 +65,11 @@ func (m *Model) acceptSessionDetails(result sessionDetailsLoaded) {
 		return
 	}
 	m.sessionAlive = result.alive
+	// Keep the selected action target stable while a dialog is open.
+	if m.screen == "activity" && m.activityFilter != config.SessionFilterAll && m.confirm == nil && m.rename == nil && m.applyActivityFilter() {
+		m.updatePreview()
+		return
+	}
 	// A periodic refresh can arrive before a slow read finishes. Its output is
 	// still useful for the same session; reject only a different selection.
 	if result.id != "" && result.id == m.selectedSession().ID {

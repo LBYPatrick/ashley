@@ -51,6 +51,10 @@ func (m *Model) mouse(msg tea.MouseMsg) tea.Cmd {
 		return nil
 	}
 	if msg.Button == tea.MouseButtonLeft && msg.Action == tea.MouseActionPress {
+		if m.toastLayout().contains(msg.X, msg.Y) {
+			m.toast = toast{}
+			return nil
+		}
 		for _, c := range m.navControls() {
 			if c.contains(msg.X, msg.Y) {
 				m.open(c.key)

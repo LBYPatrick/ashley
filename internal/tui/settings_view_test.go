@@ -30,7 +30,7 @@ func TestSettingsResponsiveLayoutAndFocus(t *testing.T) {
 		m.Update(tea.WindowSizeMsg{Width: size[0], Height: size[1]})
 		m.open("settings")
 		controls := m.settingsControls()
-		if len(controls) != 22+len(languages) {
+		if len(controls) != 25+len(languages)+len(toastPositions) {
 			t.Fatal("lost choices", len(controls))
 		}
 		if b := m.settingsBounds(); b.w > 86 || b.x < 2 {
@@ -117,7 +117,7 @@ func TestSettingsAllThemesAndFirstRun(t *testing.T) {
 		for _, preset := range config.Presets() {
 			m.theme = config.Theme{Mode: mode, Preset: preset.Key}
 			text := ansi.Strip(m.View())
-			if strings.Count(text, "✓") != 5 {
+			if strings.Count(text, "✓") != 6 {
 				t.Fatal("each settings group must show its selection", mode, preset.Key)
 			}
 			if mode == "light" && preset.Key == "blue" {

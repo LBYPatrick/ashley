@@ -28,8 +28,22 @@ const (
 	settingAccent
 	settingShortcutBar
 	settingLanguage
+	settingSessionFilter
+	settingToastPosition
 	settingDone
 )
+
+var toastPositions = []struct {
+	position     config.ToastPosition
+	label, glyph string
+}{
+	{config.ToastTopLeft, "Top left", "↖"},
+	{config.ToastTopCenter, "Top center", "↑"},
+	{config.ToastTopRight, "Top right", "↗"},
+	{config.ToastBottomLeft, "Bottom left", "↙"},
+	{config.ToastBottomCenter, "Bottom center", "↓"},
+	{config.ToastBottomRight, "Bottom right", "↘"},
+}
 
 type settingsSection struct {
 	rect
@@ -83,16 +97,32 @@ func (m *Model) settingsLayout() ([]settingsSection, []settingControl) {
 	}
 	shortcutY := prefsY + 4 + (len(languages)-1)/languageColumns
 	sections = append(sections, settingsSection{rect{prefsX, shortcutY, prefsWidth, 1}, "Shortcut bar"})
-	shortcutColumns := 1
+	optionColumns := 1
 	if prefsWidth >= 46 {
-		shortcutColumns = 3
+		optionColumns = 3
 	}
-	shortcutWidth := (prefsWidth - (shortcutColumns-1)*2) / shortcutColumns
+	optionWidth := (prefsWidth - (optionColumns-1)*2) / optionColumns
 	for i, mode := range []config.ShortcutBarMode{config.ShortcutBarStandard, config.ShortcutBarFull, config.ShortcutBarOff} {
-		r := rect{prefsX + i%shortcutColumns*(shortcutWidth+2), shortcutY + 2 + i/shortcutColumns, shortcutWidth, 1}
+		r := rect{prefsX + i%optionColumns*(optionWidth+2), shortcutY + 2 + i/optionColumns, optionWidth, 1}
 		controls = append(controls, settingControl{r, settingShortcutBar, i, string(mode), m.tr(strings.Title(string(mode)))})
 	}
-	bottom = max(bottom, shortcutY+2+2/shortcutColumns)
+	filterY := shortcutY + 4 + 2/optionColumns
+	sections = append(sections, settingsSection{rect{prefsX, filterY, prefsWidth, 1}, "Session filter"})
+	for i, option := range []struct {
+		value config.SessionFilter
+		label string
+	}{{config.SessionFilterAll, "All"}, {config.SessionFilterRunning, "Running"}, {config.SessionFilterFinished, "Finished"}} {
+		r := rect{prefsX + i%optionColumns*(optionWidth+2), filterY + 2 + i/optionColumns, optionWidth, 1}
+		controls = append(controls, settingControl{r, settingSessionFilter, i, string(option.value), m.tr(option.label)})
+	}
+	toastY := filterY + 4 + 2/optionColumns
+	sections = append(sections, settingsSection{rect{prefsX, toastY, prefsWidth, 1}, "Toast position"})
+	cellWidth := (prefsWidth - 2) / 3
+	for i, option := range toastPositions {
+		r := rect{prefsX + i%3*(cellWidth+1), toastY + 3 + i/3, cellWidth, 1}
+		controls = append(controls, settingControl{r, settingToastPosition, i, string(option.position), m.tr(option.label)})
+	}
+	bottom = max(bottom, toastY+4)
 	controls = append(controls, settingControl{rect{x + inner - 12, bottom + 2, 12, 1}, settingDone, 0, "done", m.tr("Done")})
 	return sections, controls
 }
@@ -124,6 +154,10 @@ func (m *Model) settingSelected(control settingControl) bool {
 		return control.key == languages[index]
 	case settingShortcutBar:
 		return control.key == string(m.interfacePrefs.ShortcutMode())
+	case settingSessionFilter:
+		return control.key == string(m.interfacePrefs.DefaultSessionFilter())
+	case settingToastPosition:
+		return control.key == string(m.interfacePrefs.EffectiveToastPosition())
 	}
 	return false
 }
@@ -150,7 +184,7 @@ func (m *Model) settingsView(f *frame, a appearance) {
 		selected := m.settingSelected(control)
 		focused := control.row == m.settingsRow && control.column == m.settingsColumn
 		style := surface
-		if control.row == settingLanguage || control.row == settingShortcutBar {
+		if control.row == settingLanguage || control.row == settingShortcutBar || control.row == settingSessionFilter {
 			style = a.base
 		}
 		if focused {
@@ -171,6 +205,18 @@ func (m *Model) settingsView(f *frame, a appearance) {
 			marker = "›"
 		}
 		content.put(r.x, r.y, style.Render(marker))
+		if control.row == settingToastPosition {
+			content.put(r.x+(r.w-1)/2, r.y, style.Render(toastPositions[control.column].glyph))
+			if selected {
+				content.put(r.x+r.w-1, r.y, style.Render("✓"))
+			}
+			if focused || selected && m.settingsRow != settingToastPosition {
+				captionX := r.x - control.column%3*(r.w+1)
+				captionY := r.y - control.column/3 - 2
+				content.put(captionX, captionY, a.muted.Render(ansi.Truncate(control.label, 3*r.w+2, "…")))
+			}
+			continue
+		}
 		left := r.x + 2
 		if control.row == settingAccent {
 			preset := config.Presets()[control.column]

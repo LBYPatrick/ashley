@@ -7,6 +7,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.8.0] - 2026-11-30
+
+### Added
+
+- Press `f` in Activity to switch between all, running, and finished sessions. Activity shows all sessions by default. Choose a different default in Settings.
+- Ashley now shows brief notifications for actions such as stopping a session or installing skills. Notifications appear at the bottom center by default. Choose from six positions in Settings.
+
 ## [1.7.0] - 2026-11-20
 
 ### Added

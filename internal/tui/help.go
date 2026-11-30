@@ -37,7 +37,7 @@ func (m *Model) shortcutGroups() []shortcutGroup {
 	groups := []shortcutGroup{
 		{"Navigation", []string{"^1 Home", "^2 New run", "^3 Activity", "^4 Library", "^5 Settings", "^P Commands", "? All keys", "esc Back", "^C Quit"}},
 		{"New run", []string{"^R Start conversation", "^N Name", "^S Choose a skill", "^D Clear skill", "tab Options", "enter Select or add a line"}},
-		{"Activity", []string{"enter Attach/Resume", "↑↓ Move", "/ Search", "^F Scope", "^U Clear", "N Rename", "l Log", "c Copy ID", "r Refresh", "s Sort", "i Metadata", "K Stop", "X Stop all", "D Clean finished", "d Delete", "n/p Pages", "v Details"}},
+		{"Activity", []string{"enter Attach/Resume", "f Session filter", "↑↓ Move", "/ Search", "^F Scope", "^U Clear", "N Rename", "l Log", "c Copy ID", "r Refresh", "s Sort", "i Metadata", "K Stop", "X Stop all", "D Clean finished", "d Delete", "n/p Pages", "v Details"}},
 		{"Skill browser", []string{"/ Search", "enter Use skill", "pgup/pgdown Preview", "p Copy prompt", "i Metadata", "v Details"}},
 		{"Library", []string{"↑↓ Move", "enter Open / Submit", "v Details", "esc Back"}},
 		{"Creator", []string{"^N Next", "^S Save", "^E JSON", "^R Preview", "^A Add step", "^D Remove step"}},

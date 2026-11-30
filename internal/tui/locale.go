@@ -83,11 +83,12 @@ func (m *Model) applyLanguage() {
 	m.question.Placeholder = m.tr("Enter a question, then Enter to run")
 }
 
-func (m *Model) saveInterface(value config.InterfacePreferences) {
+func (m *Model) saveInterface(value config.InterfacePreferences) bool {
 	if err := m.prefs().SaveInterface(value); err != nil {
 		m.status = err.Error()
-		return
+		return false
 	}
 	m.interfacePrefs = value
 	m.applyLanguage()
+	return true
 }

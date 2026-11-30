@@ -3,6 +3,7 @@ package tui
 import (
 	"bytes"
 	"context"
+	"errors"
 	"fmt"
 	"maps"
 	"os"
@@ -65,6 +66,7 @@ func (m *Model) communityFinished(result communityResult) {
 		c.selected = cloneBundleSelection(c.installed)
 	}
 	c.logOffset = 0
+	m.notify("Community bundles updated", "Community bundle update failed", errors.Join(result.applyErr, result.stateErr))
 }
 
 func (m *Model) communityApply() tea.Cmd {

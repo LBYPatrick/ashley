@@ -5,6 +5,7 @@ import (
 	"strings"
 	"time"
 
+	"github.com/LBYPatrick/ashley/internal/config"
 	"github.com/charmbracelet/x/ansi"
 )
 
@@ -41,6 +42,12 @@ func (m *Model) browserView(f *frame, a appearance) {
 	switch m.screen {
 	case "activity":
 		heading = "Activity"
+		switch m.activityFilter {
+		case config.SessionFilterRunning:
+			heading = "Running sessions"
+		case config.SessionFilterFinished:
+			heading = "Finished sessions"
+		}
 		for _, row := range m.activityRows {
 			titles = append(titles, row.title())
 			directories = append(directories, row.cwd())
@@ -119,7 +126,7 @@ func (m *Model) browserView(f *frame, a appearance) {
 				}
 			}
 			summary := fmt.Sprintf("%d %s", count, m.tr(noun))
-			if m.screen == "activity" && count > 0 {
+			if m.screen == "activity" && m.activityFilter == config.SessionFilterAll && count > 0 {
 				legend := "● " + m.tr("Running") + "   ○ " + m.tr("Finished")
 				if ansi.StringWidth(legend) <= l.list.w {
 					summary = legend

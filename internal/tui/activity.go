@@ -7,6 +7,7 @@ import (
 	"time"
 
 	"github.com/LBYPatrick/ashley/internal/agents"
+	"github.com/LBYPatrick/ashley/internal/config"
 	"github.com/LBYPatrick/ashley/internal/history"
 	"github.com/LBYPatrick/ashley/internal/sessions"
 	tea "github.com/charmbracelet/bubbletea"
@@ -97,9 +98,8 @@ func (m *Model) refreshActivity() {
 			m.status = err.Error()
 		}
 	}
-	previous := m.selectedActivity()
 	query := strings.ToLower(strings.TrimSpace(m.filter.Value()))
-	m.activityRows = m.activityRows[:0]
+	m.activityMatches = m.activityMatches[:0]
 	rows := mergeActivity(sessionRows, m.historyRows)
 	if m.sortMode == "skill" {
 		slices.SortStableFunc(rows, func(a, b activityRow) int {
@@ -113,14 +113,53 @@ func (m *Model) refreshActivity() {
 				row.entry.Question, row.entry.Name, row.entry.AgentType, row.entry.Skill, row.entry.CWD, row.entry.SessionID, row.entry.AgentSessionID)
 		}
 		if slices.ContainsFunc(fields, func(field string) bool { return strings.Contains(strings.ToLower(field), query) }) {
-			if (previous.session.ID != "" && row.session.ID == previous.session.ID) || (previous.entry.ID != 0 && row.entry.ID == previous.entry.ID) {
-				m.cursor = len(m.activityRows)
-			}
-			m.activityRows = append(m.activityRows, row)
+			m.activityMatches = append(m.activityMatches, row)
 		}
 	}
 	m.activitySessions = sessionRows
 	m.sessionStatusesDirty = true
+	m.applyActivityFilter()
+}
+
+func (m *Model) cycleActivityFilter() {
+	switch m.activityFilter {
+	case config.SessionFilterRunning:
+		m.activityFilter = config.SessionFilterFinished
+	case config.SessionFilterFinished:
+		m.activityFilter = config.SessionFilterAll
+	default:
+		m.activityFilter = config.SessionFilterRunning
+	}
+	m.compactDetail = false
+	m.applyActivityFilter()
+	m.updatePreview()
+}
+
+// Keep unknown sessions in All until a backend reports their status.
+func (m *Model) applyActivityFilter() bool {
+	previous := m.selectedActivity()
+	m.activityRows = m.activityRows[:0]
+	for _, row := range m.activityMatches {
+		alive, known := m.sessionAlive[row.session.ID]
+		switch m.activityFilter {
+		case config.SessionFilterRunning:
+			if !known || !alive {
+				continue
+			}
+		case config.SessionFilterFinished:
+			if row.session.ID != "" && (!known || alive) {
+				continue
+			}
+		}
+		if (previous.session.ID != "" && previous.session.ID == row.session.ID) ||
+			(previous.entry.ID != 0 && previous.entry.ID == row.entry.ID) {
+			m.cursor = len(m.activityRows)
+		}
+		m.activityRows = append(m.activityRows, row)
+	}
+	m.cursor = max(0, min(m.cursor, len(m.activityRows)-1))
+	current := m.selectedActivity()
+	return current.session.ID != previous.session.ID || current.entry.ID != previous.entry.ID
 }
 
 func (m *Model) selectedActivity() activityRow {

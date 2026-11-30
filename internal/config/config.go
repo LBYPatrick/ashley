@@ -263,10 +263,31 @@ const (
 	ShortcutBarOff      ShortcutBarMode = "off"
 )
 
-// InterfacePreferences stores the language and shortcut bar settings.
+type SessionFilter string
+
+const (
+	SessionFilterAll      SessionFilter = "all"
+	SessionFilterRunning  SessionFilter = "running"
+	SessionFilterFinished SessionFilter = "finished"
+)
+
+type ToastPosition string
+
+const (
+	ToastTopLeft      ToastPosition = "top-left"
+	ToastTopCenter    ToastPosition = "top-center"
+	ToastTopRight     ToastPosition = "top-right"
+	ToastBottomLeft   ToastPosition = "bottom-left"
+	ToastBottomCenter ToastPosition = "bottom-center"
+	ToastBottomRight  ToastPosition = "bottom-right"
+)
+
+// InterfacePreferences stores the user's display settings.
 type InterfacePreferences struct {
-	Language    string
-	ShortcutBar ShortcutBarMode
+	Language      string
+	ShortcutBar   ShortcutBarMode
+	SessionFilter SessionFilter
+	ToastPosition ToastPosition
 }
 
 func (p InterfacePreferences) ShortcutMode() ShortcutBarMode {
@@ -278,15 +299,37 @@ func (p InterfacePreferences) ShortcutMode() ShortcutBarMode {
 	}
 }
 
+func (p InterfacePreferences) DefaultSessionFilter() SessionFilter {
+	switch p.SessionFilter {
+	case SessionFilterRunning, SessionFilterFinished:
+		return p.SessionFilter
+	default:
+		return SessionFilterAll
+	}
+}
+
+func (p InterfacePreferences) EffectiveToastPosition() ToastPosition {
+	switch p.ToastPosition {
+	case ToastTopLeft, ToastTopCenter, ToastTopRight, ToastBottomLeft, ToastBottomRight:
+		return p.ToastPosition
+	default:
+		return ToastBottomCenter
+	}
+}
+
 func (s Store) LoadInterface() InterfacePreferences {
 	data := s.readJSON("prefs.json")
 	language, _ := data["language"].(string)
 	mode, _ := data["shortcut_bar"].(string)
-	preferences := InterfacePreferences{Language: language, ShortcutBar: ShortcutBarMode(mode)}
+	filter, _ := data["session_filter"].(string)
+	toast, _ := data["toast_position"].(string)
+	preferences := InterfacePreferences{Language: language, ShortcutBar: ShortcutBarMode(mode), SessionFilter: SessionFilter(filter), ToastPosition: ToastPosition(toast)}
 	if mode == "" && data["hide_shortcuts"] == true {
 		preferences.ShortcutBar = ShortcutBarOff
 	}
 	preferences.ShortcutBar = preferences.ShortcutMode()
+	preferences.SessionFilter = preferences.DefaultSessionFilter()
+	preferences.ToastPosition = preferences.EffectiveToastPosition()
 	return preferences
 }
 
@@ -295,6 +338,8 @@ func (s Store) SaveInterface(value InterfacePreferences) error {
 	data := s.readJSON("prefs.json")
 	data["language"] = value.Language
 	data["shortcut_bar"] = value.ShortcutMode()
+	data["session_filter"] = value.DefaultSessionFilter()
+	data["toast_position"] = value.EffectiveToastPosition()
 	delete(data, "hide_shortcuts")
 	return s.writeJSON("prefs.json", data)
 }

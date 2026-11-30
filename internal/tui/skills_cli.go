@@ -76,6 +76,14 @@ func (m *Model) activateSkills() tea.Cmd {
 	}
 	m.focus = ""
 	m.question.Blur()
+	switch action {
+	case "add":
+		return m.executeWithToast("Skill installer finished", "Skill installation failed", args...)
+	case "remove":
+		return m.executeWithToast("Skill removal command finished", "Skill removal failed", args...)
+	case "update":
+		return m.executeWithToast("Skills updated", "Skill update failed", args...)
+	}
 	return m.execute(args...)
 }
 

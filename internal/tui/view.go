@@ -156,7 +156,7 @@ func (m *Model) footerBindings() []string {
 	case "compose":
 		text = "^R Start  ^N Name  ^S Skill  tab Options  esc Home"
 	case "activity":
-		text = "enter Attach/Resume  ↑↓ Move  / Search  ^F Scope  ^U Clear  n/p Pages  N Rename  l Log  c Copy ID  s Sort  r Refresh  i Metadata  K Stop  X Stop all  D Clean finished  d Delete  pgup/pgdown Preview  esc Back"
+		text = "enter Attach/Resume  f Session filter  ↑↓ Move  / Search  ^F Scope  ^U Clear  n/p Pages  N Rename  l Log  c Copy ID  s Sort  r Refresh  i Metadata  K Stop  X Stop all  D Clean finished  d Delete  pgup/pgdown Preview  esc Back"
 		if m.options.Screen == "activity" {
 			text += "  q Quit"
 		}
@@ -310,7 +310,7 @@ func (m *Model) footerRows() []string {
 
 // Keep the session shortcuts and access to help on one row at every width.
 func (m *Model) activityFooterRow(width int, open, help string) string {
-	hints := []string{"N Rename", "K Stop", "X Stop all", help}
+	hints := []string{"f Session filter", "N Rename", "K Stop", "X Stop all", help}
 	parts := make([]string, len(hints))
 	remaining := width - 2*(len(parts)-1)
 	for i, hint := range hints {
@@ -456,11 +456,12 @@ func (m *Model) View() string {
 
 	}
 	m.header(f, a)
-	if m.status != "" { // Notifications occupy chrome, never replace a detail panel.
+	if m.status != "" {
 		text := ansi.Truncate(m.status, max(1, f.width-4), "…")
 		f.put(max(1, f.width-ansi.StringWidth(text)-2), m.footerTop()-1, a.panel.Render(text))
 	}
 	m.footer(f, a)
+	m.toastView(f, a)
 	if m.paletteOpen {
 		m.paletteView(f, a)
 	}

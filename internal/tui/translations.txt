@@ -273,3 +273,36 @@ Top	顶部	맨 위	先頭	Đầu trang
 Field	字段	필드	入力欄	Trường
 Switch step	切换步骤	단계 전환	ステップを切り替え	Chuyển bước
 Half page	半页	반 페이지	半ページ	Nửa trang
+Session filter	会话筛选	세션 필터	セッション絞り込み	Lọc phiên
+Finished sessions	已结束的会话	종료된 세션	終了済みのセッション	Phiên đã kết thúc
+Toast position	通知位置	알림 위치	通知の位置	Vị trí thông báo
+Top left	左上	왼쪽 위	左上	Trên trái
+Top center	顶部居中	위 가운데	上中央	Trên giữa
+Top right	右上	오른쪽 위	右上	Trên phải
+Bottom left	左下	왼쪽 아래	左下	Dưới trái
+Bottom center	底部居中	아래 가운데	下中央	Dưới giữa
+Bottom right	右下	오른쪽 아래	右下	Dưới phải
+Toast position saved	已保存通知位置	알림 위치를 저장했습니다	通知の位置を保存しました	Đã lưu vị trí thông báo
+Session stopped	会话已停止	세션을 중지했습니다	セッションを停止しました	Đã dừng phiên
+Could not stop session	无法停止会话	세션을 중지하지 못했습니다	セッションを停止できませんでした	Không thể dừng phiên
+All sessions stopped	所有会话已停止	모든 세션을 중지했습니다	すべてのセッションを停止しました	Đã dừng tất cả phiên
+Could not stop all sessions	无法停止所有会话	모든 세션을 중지하지 못했습니다	すべてのセッションを停止できませんでした	Không thể dừng tất cả phiên
+Finished sessions cleared	已清除结束的会话	종료된 세션을 정리했습니다	終了済みのセッションを整理しました	Đã dọn các phiên đã kết thúc
+Removed %d finished sessions.	已移除 %d 个结束的会话。	종료된 세션 %d개를 제거했습니다.	終了済みのセッションを %d 件削除しました。	Đã xóa %d phiên đã kết thúc.
+Session cleanup failed	会话清理失败	세션 정리에 실패했습니다	セッションの整理に失敗しました	Không thể dọn phiên
+Session deleted	会话已删除	세션을 삭제했습니다	セッションを削除しました	Đã xóa phiên
+Could not delete session	无法删除会话	세션을 삭제하지 못했습니다	セッションを削除できませんでした	Không thể xóa phiên
+History entry deleted	历史记录已删除	기록을 삭제했습니다	履歴を削除しました	Đã xóa mục lịch sử
+Could not delete history entry	无法删除历史记录	기록을 삭제하지 못했습니다	履歴を削除できませんでした	Không thể xóa mục lịch sử
+Skills synced	技能已同步	스킬을 동기화했습니다	スキルを同期しました	Đã đồng bộ kỹ năng
+Skill sync failed	技能同步失败	스킬 동기화에 실패했습니다	スキルの同期に失敗しました	Không thể đồng bộ kỹ năng
+Setup complete	设置完成	설정이 완료되었습니다	セットアップが完了しました	Đã hoàn tất thiết lập
+Setup failed	设置失败	설정에 실패했습니다	セットアップに失敗しました	Không thể thiết lập
+Skill installer finished	技能安装程序已结束	스킬 설치 프로그램이 종료되었습니다	スキルインストーラーが終了しました	Trình cài đặt kỹ năng đã kết thúc
+Skill installation failed	技能安装失败	스킬 설치에 실패했습니다	スキルのインストールに失敗しました	Không thể cài đặt kỹ năng
+Skill removal command finished	技能卸载命令已结束	스킬 제거 명령이 끝났습니다	スキル削除コマンドが終了しました	Lệnh gỡ kỹ năng đã kết thúc
+Skill removal failed	技能卸载失败	스킬 제거에 실패했습니다	スキルの削除に失敗しました	Không thể gỡ kỹ năng
+Skills updated	技能已更新	스킬을 업데이트했습니다	スキルを更新しました	Đã cập nhật kỹ năng
+Skill update failed	技能更新失败	스킬 업데이트에 실패했습니다	スキルの更新に失敗しました	Không thể cập nhật kỹ năng
+Community bundles updated	社区技能包已更新	커뮤니티 번들을 업데이트했습니다	コミュニティバンドルを更新しました	Đã cập nhật các gói cộng đồng
+Community bundle update failed	社区技能包更新失败	커뮤니티 번들 업데이트에 실패했습니다	コミュニティバンドルの更新に失敗しました	Không thể cập nhật các gói cộng đồng

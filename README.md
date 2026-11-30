@@ -428,6 +428,11 @@ Open **Settings** with `Ctrl+5` to change the **Shortcut bar**.
 Use `?` or `Ctrl+P` → **Keys** to open the shortcut reference. It shows the
 current page first. Press `/` to search by action or key. Press Esc to go back.
 
+Ashley shows a toast when a major action completes, such as stopping a session
+or syncing skills. In Settings, use **Toast position** to select left, center,
+or right at the top or bottom. The default is **Bottom center**. Selecting a
+position shows a preview. Click a toast to dismiss it early.
+
 In **Language**, select **Terminal**, **English**, **简体中文**, **한국어**, **日本語**,
 or **Tiếng Việt**. Changes take effect immediately. **Terminal** uses the terminal
 language when Ashley supports it. Ashley uses English as the fallback.
@@ -456,7 +461,9 @@ Esc returns to the list. Stop and delete actions ask for confirmation.
 Press `/` to search all Activity records. Press `Ctrl+F` to switch between **All fields**
 and **Directory**. Press `Ctrl+U` to clear the search. You can also click the scope
 and clear controls. Task rows show a title and directory when space permits.
-Press `n` or `p` to move a page at a time.
+Press `n` or `p` to move a page at a time. Press `f` to cycle through **All**,
+**Running**, and **Finished**. In Settings, use **Session filter** to change the
+default. The initial default is **All**.
 
 Confirmation dialogs use high-contrast text and explicit focus markers. Tab
 changes the selected button. Enter activates that button. Esc cancels the action.
@@ -720,6 +727,7 @@ background, just like `--detached`.
 |-----|--------|
 | Enter | Attach to a running session or resume a finished conversation |
 | / | Search running and finished sessions |
+| f | Cycle through All, Running, and Finished |
 | n / p | Move to the next or previous group of rows |
 | Ctrl+F | Switch between All fields and Directory search |
 | Ctrl+U | Clear the search |

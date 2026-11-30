@@ -62,6 +62,9 @@ func TestBackgroundFailureAndCompletionAfterNavigation(t *testing.T) {
 	cmd := m.startOperation("sync")
 	m.open("hub")
 	m.Update(cmd())
+	if m.toast.title != "Skill sync failed" || !m.toast.failed {
+		t.Fatal("missing background failure toast", m.toast)
+	}
 	if m.screen != "hub" || m.job.busy || m.job.err == nil {
 		t.Fatal("background work stole navigation")
 	}

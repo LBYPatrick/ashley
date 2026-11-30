@@ -34,7 +34,10 @@ type Options struct {
 	Execute            func([]string) tea.Cmd
 	Background         func(context.Context, []string) (string, error)
 }
-type completed struct{ err error }
+type completed struct {
+	err              error
+	success, failure string
+}
 type tick time.Time
 
 var hub = []string{"compose", "activity", "sync", "create", "stats", "settings", "skills.sh", "about"}
@@ -43,6 +46,10 @@ var modes = []string{"default", "dsp", "auto", "afk"}
 // Model holds terminal UI state; IO operations are isolated in refresh/actions.
 type Model struct {
 	interfacePrefs                      config.InterfacePreferences
+	toast                               toast
+	toastID                             uint64
+	activityFilter                      config.SessionFilter
+	activityMatches                     []activityRow
 	footerPage                          int
 	footerContext                       string
 	language                            string
@@ -130,6 +137,7 @@ func New(options Options) (*Model, error) {
 	m.question.CharLimit = 0
 	m.preview = viewport.New(80, 20)
 	m.interfacePrefs = prefs.LoadInterface()
+	m.activityFilter = m.interfacePrefs.DefaultSessionFilter()
 	m.applyLanguage()
 	// Useful defaults let the first run start with work, not appearance setup.
 	m.firstRun = !prefs.ThemeConfigured()
@@ -283,17 +291,21 @@ func (m *Model) takeCommands() tea.Cmd {
 	return tea.Batch(commands...)
 }
 func (m *Model) execute(args ...string) tea.Cmd {
+	return m.executeWithToast("", "", args...)
+}
+
+func (m *Model) executeWithToast(success, failure string, args ...string) tea.Cmd {
 	if m.options.Execute != nil {
 		return m.options.Execute(args)
 	}
 	executable, err := os.Executable()
 	if err != nil {
-		return func() tea.Msg { return completed{err} }
+		return func() tea.Msg { return completed{err, success, failure} }
 	}
 	if m.options.Root != "" {
 		args = append([]string{"--root", m.options.Root}, args...)
 	}
-	return tea.ExecProcess(exec.Command(executable, args...), func(err error) tea.Msg { return completed{err} })
+	return tea.ExecProcess(exec.Command(executable, args...), func(err error) tea.Msg { return completed{err, success, failure} })
 }
 func (m *Model) open(screen string) {
 	m.footerContext, m.footerPage = "", 0
@@ -355,6 +367,11 @@ func (m *Model) Update(message tea.Msg) (model tea.Model, command tea.Cmd) {
 	defer func() { command = tea.Batch(command, m.takeCommands()) }()
 	message = extendedKey(message)
 	switch msg := message.(type) {
+	case toastExpired:
+		if uint64(msg) == m.toastID {
+			m.toast = toast{}
+		}
+		return m, nil
 	case communityResult:
 		m.communityFinished(msg)
 		return m, nil
@@ -421,16 +438,16 @@ func (m *Model) Update(message tea.Msg) (model tea.Model, command tea.Cmd) {
 			m.job.output = msg.output
 			m.job.err = msg.err
 			m.job.elapsed = msg.elapsed
-			if m.screen != m.job.kind {
-				m.status = "Task finished. Open " + m.job.kind + " to see the result."
-			}
+			m.notify("Skills synced", "Skill sync failed", msg.err)
 		}
 	case completed:
 		m.refresh()
 		if m.screen == "sync" {
 			m.detectInstallAgents()
 		}
-		if msg.err != nil {
+		if msg.success != "" {
+			m.notify(msg.success, msg.failure, msg.err)
+		} else if msg.err != nil {
 			m.status = msg.err.Error()
 		} else {
 			m.status = "✓ Completed successfully."
@@ -600,6 +617,10 @@ func (m *Model) Update(message tea.Msg) (model tea.Model, command tea.Cmd) {
 			return m, m.operationKey(key)
 		}
 		switch key {
+		case "f":
+			if m.screen == "activity" {
+				m.cycleActivityFilter()
+			}
 		case "v", "right":
 			if m.width < 76 && (m.screen == "vibe" || m.isActivity() || m.screen == "skills.sh") {
 				m.compactDetail = !m.compactDetail
@@ -797,14 +818,26 @@ func (m *Model) settingsKey(key string) tea.Cmd {
 			m.theme.Mode = value
 		case settingAccent:
 			m.theme.Preset = value
-		case settingShortcutBar, settingLanguage:
+		case settingShortcutBar, settingLanguage, settingSessionFilter, settingToastPosition:
 			next := m.interfacePrefs
-			if m.settingsRow == settingShortcutBar {
+			switch m.settingsRow {
+			case settingShortcutBar:
 				next.ShortcutBar = config.ShortcutBarMode(value)
-			} else {
+			case settingLanguage:
 				next.Language = value
+			case settingSessionFilter:
+				next.SessionFilter = config.SessionFilter(value)
+			case settingToastPosition:
+				next.ToastPosition = config.ToastPosition(value)
 			}
-			m.saveInterface(next)
+			if m.saveInterface(next) {
+				switch m.settingsRow {
+				case settingSessionFilter:
+					m.activityFilter = next.DefaultSessionFilter()
+				case settingToastPosition:
+					m.notify("Toast position saved", "", nil)
+				}
+			}
 			m.keepSettingVisible()
 			return nil
 		case settingDone:
@@ -844,18 +877,16 @@ func (m *Model) recordAction(key string) tea.Cmd {
 		if key == "cleanup" {
 			n, err := m.manager().CleanDead()
 			m.refresh()
-			m.status = fmt.Sprintf("Removed %d finished sessions.", n)
-			if err != nil {
-				m.status = err.Error()
+			m.notify("Finished sessions cleared", "Session cleanup failed", err)
+			if err == nil {
+				m.toast.detail = fmt.Sprintf(m.tr("Removed %d finished sessions."), n)
 			}
 			return nil
 		}
 		if key == "X" {
 			_, err := m.manager().KillAll()
 			m.refresh()
-			if err != nil {
-				m.status = err.Error()
-			}
+			m.notify("All sessions stopped", "Could not stop all sessions", err)
 			return nil
 		}
 		s := m.selectedSession()
@@ -880,18 +911,14 @@ func (m *Model) recordAction(key string) tea.Cmd {
 		case "K":
 			err := m.manager().Kill(s)
 			m.refresh()
-			if err != nil {
-				m.status = err.Error()
-			}
+			m.notify("Session stopped", "Could not stop session", err)
 		case "d":
 			if m.manager().Alive(s) {
 				m.status = "Kill the running session before deleting its log."
 			} else {
 				err := m.manager().Remove(s, true)
 				m.refresh()
-				if err != nil {
-					m.status = err.Error()
-				}
+				m.notify("Session deleted", "Could not delete session", err)
 			}
 		}
 	} else if entry := m.selectHistoryEntry(); key == "d" && entry.ID != 0 {
@@ -901,9 +928,7 @@ func (m *Model) recordAction(key string) tea.Cmd {
 			store.Close()
 		}
 		m.refresh()
-		if err != nil {
-			m.status = err.Error()
-		}
+		m.notify("History entry deleted", "Could not delete history entry", err)
 	}
 	return nil
 }
@@ -943,7 +968,7 @@ func (m *Model) copyText(text string) tea.Cmd {
 		defer cancel()
 		cmd := exec.CommandContext(ctx, args[0], args[1:]...)
 		cmd.Stdin = strings.NewReader(text)
-		return completed{cmd.Run()}
+		return completed{err: cmd.Run()}
 	}
 }
 

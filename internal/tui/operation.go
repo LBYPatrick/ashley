@@ -99,7 +99,7 @@ func (m *Model) operationKey(key string) tea.Cmd {
 		return m.startOperation(m.screen)
 	case "i":
 		if m.screen == "sync" && (m.job == nil || !m.job.busy) {
-			return m.execute("install", "--agent", m.agent)
+			return m.executeWithToast("Setup complete", "Setup failed", "install", "--agent", m.agent)
 		}
 	case "home":
 		m.screenScroll = 0

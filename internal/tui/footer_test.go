@@ -38,10 +38,10 @@ func TestStandardActivityFooterShowsSessionShortcuts(t *testing.T) {
 				t.Fatalf("%s at width %d: %v", language, width, rows)
 			}
 			parts := strings.Split(rows[0], "  ")
-			for _, binding := range []string{"N Rename", "K Stop", "X Stop all", "? All keys"} {
+			for _, binding := range []string{"f Session filter", "N Rename", "K Stop", "X Stop all", "? All keys"} {
 				key, _, _ := strings.Cut(binding, " ")
 				want := m.localizedBinding(binding)
-				if width < 70 && slices.Contains(parts, key) {
+				if width < 100 && slices.Contains(parts, key) {
 					continue
 				}
 				if !slices.Contains(parts, want) {
@@ -190,7 +190,7 @@ func TestFullFooterUsesCurrentPageAndDialog(t *testing.T) {
 	for _, tc := range []struct {
 		screen, want, absent string
 	}{
-		{"activity", "D Clean finished", "^D Clear skill"},
+		{"activity", "f Session filter", "^D Clear skill"},
 		{"compose", "^D Clear skill", "D Clean finished"},
 		{"vibe", "p Copy prompt", "^D Clear skill"},
 		{"stats", "pgup/pgdown Scroll", "D Clean finished"},
