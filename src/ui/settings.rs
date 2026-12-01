@@ -1,14 +1,15 @@
-use super::frame::Rect;
+use super::frame::Style;
+use super::settings_reset::DEFAULTS;
 use super::{
     Model,
     data::*,
     frame::{Frame, Style::*},
 };
-use crossterm::event::{KeyCode as K, KeyEvent};
+use crossterm::event::{KeyCode as K, KeyEvent, KeyModifiers, MouseButton, MouseEventKind};
 use serde_json::json;
 use unicode_width::UnicodeWidthStr;
 
-pub(super) const OPTIONS: [(&str, &[&str], &[&str]); 9] = [
+pub(super) const OPTIONS: [(&str, &[&str], &[&str]); 7] = [
     (
         "agent",
         &["claude", "codex", "grok", "opencode", "kilo"],
@@ -68,81 +69,88 @@ pub(super) const OPTIONS: [(&str, &[&str], &[&str]); 9] = [
             "bottom-center",
             "bottom-right",
         ],
-        &["↖", "↑", "↗", "↙", "↓", "↘"],
+        &[
+            "Top left",
+            "Top center",
+            "Top right",
+            "Bottom left",
+            "Bottom center",
+            "Bottom right",
+        ],
     ),
-    ("reset_all", &["reset_all"], &["Reset All"]),
-    ("done", &["done"], &["Done"]),
 ];
-#[derive(Clone, Copy)]
-struct Item {
-    group: usize,
-    index: usize,
+const LABELS: [&str; 7] = [
+    "Coding agent",
+    "Appearance",
+    "Accent color",
+    "Language",
+    "Shortcut bar",
+    "Session filter",
+    "Toast position",
+];
+const SWATCHES: [[&str; 2]; 10] = [
+    ["#4A9EFF", "#4A9EFF"],
+    ["#3FB950", "#3FB950"],
+    ["#A371F7", "#A371F7"],
+    ["#FEA62B", "#FEA62B"],
+    ["#F85149", "#F85149"],
+    ["#39C5CF", "#39C5CF"],
+    ["#4A9EFF", "#39C5CF"],
+    ["#FEA62B", "#F85149"],
+    ["#A371F7", "#EC6CB9"],
+    ["#3FB950", "#2DD4BF"],
+];
+
+#[derive(Clone, Copy, Debug, PartialEq)]
+enum Target {
+    Group(usize),
+    Choice(usize),
+    Back,
+    ResetItem,
+    ResetAll,
+    Done,
+}
+
+#[derive(Clone, Copy, Debug)]
+struct Row {
+    target: Target,
     x: usize,
     y: usize,
-    w: usize,
+    width: usize,
 }
-type Section = (usize, usize, usize, &'static str);
-fn layout(w: usize) -> (Vec<Section>, Vec<Item>) {
-    let inner = (w - 4).min(86);
-    let left = if inner >= 70 { inner * 3 / 5 } else { inner };
-    let mut headings = vec![(2, 7, left, "Coding agent"), (2, 16, left, "Appearance")];
-    let mut controls = vec![];
-    let mut grid =
-        |group: usize, x: usize, y: usize, cols: usize, width: usize, gap: usize, pitch: usize| {
-            for i in 0..OPTIONS[group].1.len() {
-                controls.push(Item {
-                    group,
-                    index: i,
-                    x: x + i % cols * (width + gap),
-                    y: y + i / cols * pitch,
-                    w: width,
-                })
-            }
-        };
-    grid(0, 2, 9, 1, left, 0, 1);
-    let cols = ((left + 2) / 12).clamp(1, 3);
-    grid(1, 2, 18, cols, 12.min((left - 2 * (cols - 1)) / cols), 2, 2);
-    let y = 21 + 2 / cols * 2;
-    headings.push((2, y, left, "Accent color"));
-    let cols = ((left + 2) / 15).clamp(1, 5);
-    grid(2, 2, y + 2, cols, (left - 2 * (cols - 1)) / cols, 2, 1);
-    let bottom = y + 2 + 9 / cols;
-    let (x, y, pw) = if left < inner {
-        (left + 6, 7, inner - left - 4)
-    } else {
-        (2, bottom + 2, inner)
-    };
-    let cols = (pw / 16).clamp(1, 3);
-    headings.push((x, y, pw, "Language"));
-    grid(3, x, y + 2, cols, (pw - 2 * (cols - 1)) / cols, 2, 1);
-    let y = y + 4 + 5 / cols;
-    let c = if pw >= 46 { 3 } else { 1 };
-    let cell = (pw - 2 * (c - 1)) / c;
-    headings.push((x, y, pw, "Shortcut bar"));
-    grid(4, x, y + 2, c, cell, 2, 1);
-    let y = y + 4 + 2 / c;
-    headings.push((x, y, pw, "Session filter"));
-    grid(5, x, y + 2, c, cell, 2, 1);
-    let y = y + 4 + 2 / c;
-    headings.push((x, y, pw, "Toast position"));
-    grid(6, x, y + 3, 3, (pw - 2) / 3, 1, 1);
-    let actions_y = (y + 4).max(bottom) + 2;
-    let stacked = inner < 32;
-    let reset_width = if stacked { inner } else { (inner - 14).min(24) };
-    grid(7, 2, actions_y, 1, reset_width, 0, 1);
-    grid(8, inner - 10, actions_y + usize::from(stacked), 1, 12, 0, 1);
-    (headings, controls)
+
+struct Layout {
+    rows: Vec<Row>,
+    title: (usize, usize),
+    subtitle: bool,
+    width: usize,
+    detail: Option<(usize, usize, usize)>,
 }
-impl Model {
-    fn reset_item_button(&self, (x, y, width, label): Section) -> (usize, usize, usize) {
-        let button_width = (self.tr("Reset Item").width() + 2).min(width);
-        let stacked = self.tr(label).width() + 2 + button_width > width;
-        (
-            x + width - button_width,
-            y + usize::from(stacked),
-            button_width,
-        )
+
+impl Layout {
+    // Keep the focused row visible even when a resize reduces the window to one row.
+    fn list(
+        &mut self,
+        [x, top, width, height]: [usize; 4],
+        target: fn(usize) -> Target,
+        count: usize,
+        focus: usize,
+    ) {
+        let pitch = if height > count * 2 { 2 } else { 1 };
+        let visible = height.div_ceil(pitch).min(count);
+        let first = (focus + 1).saturating_sub(visible);
+        for i in first..(first + visible).min(count) {
+            self.rows.push(Row {
+                target: target(i),
+                x,
+                y: top + (i - first) * pitch,
+                width,
+            });
+        }
     }
+}
+
+impl Model {
     pub(super) fn finish_settings(&mut self) -> Result<(), String> {
         if self.theme["mode"].is_null() {
             self.theme["mode"] = json!("auto")
@@ -164,215 +172,345 @@ impl Model {
         self.open(&screen);
         Ok(())
     }
-    fn settings_select(&mut self, c: Item) -> Result<(), String> {
-        let (key, vals, _) = OPTIONS[c.group];
-        let value = vals[c.index];
-        if c.group == 7 {
-            self.confirm(KeyEvent::from(K::Char('R')));
-            return Ok(());
-        }
-        if c.group == 8 {
-            return self.finish_settings();
-        }
-        if matches!(c.group, 1 | 2) {
-            self.theme[key] = json!(value);
-            save(&home().join("theme.json"), &self.theme)?;
-            self.first_run = false;
+    fn selected_choice(&self, group: usize) -> usize {
+        let (key, values, _) = OPTIONS[group];
+        let source = if matches!(group, 1 | 2) {
+            &self.theme
+        } else {
+            &self.prefs
+        };
+        let value = source[key].as_str().unwrap_or(DEFAULTS[group]);
+        values
+            .iter()
+            .position(|candidate| *candidate == value)
+            .unwrap_or_else(|| {
+                values
+                    .iter()
+                    .position(|v| *v == DEFAULTS[group])
+                    .unwrap_or(0)
+            })
+    }
+
+    fn settings_select(&mut self, index: usize) -> Result<(), String> {
+        let group = self.settings_cursor;
+        let (key, vals, _) = OPTIONS[group];
+        let value = vals[index];
+        if matches!(group, 1 | 2) {
+            let mut theme = self.theme.clone();
+            theme[key] = json!(value);
+            save(&home().join("theme.json"), &theme)?;
+            self.theme = theme;
         } else {
             let mut prefs = crate::config::prefs();
             prefs[key] = json!(value);
             save(&home().join("prefs.json"), &prefs)?;
             self.prefs = prefs;
-            if c.group == 0 {
-                self.agent = c.index
+            if group == 0 {
+                self.agent = index
             }
-            if c.group == 5 {
-                self.activity_filter = c.index
+            if group == 5 {
+                self.activity_filter = index
             }
             self.language = self.lang();
             if key == "toast_position" {
                 self.notify("Toast position saved", "", None)
             }
         }
+        self.settings_choice = None;
         Ok(())
     }
+
+    fn settings_layout(&self) -> Layout {
+        let width = self.w.saturating_sub(4).min(108);
+        let x = (self.w - width) / 2;
+        let end = self.footer_top().min(self.h);
+        let actions_y = end.saturating_sub(2).max(4);
+        let subtitle = actions_y >= 13;
+        let mut layout = Layout {
+            title: (x, if actions_y > 8 { 3 } else { 2 }),
+            subtitle,
+            width,
+            detail: None,
+            rows: Vec::new(),
+        };
+        let top = layout.title.1 + if subtitle { 4 } else { 1 };
+        let height = actions_y.saturating_sub(top + 1);
+        let selected = self.settings_cursor;
+        let choice = self
+            .settings_choice
+            .unwrap_or_else(|| self.selected_choice(selected));
+        let count = OPTIONS[selected].1.len();
+        let wide = width >= 72 && self.w >= self.h.saturating_mul(2);
+        if wide {
+            let rail = (width * 5 / 11).min(44);
+            layout.list(
+                [x, top, rail, height],
+                Target::Group,
+                LABELS.len(),
+                selected,
+            );
+            let left = x + rail + 4;
+            let w = width - rail - 4;
+            let heading = usize::from(height >= 4) * 2;
+            if heading > 0 {
+                layout.detail = Some((left, top, w));
+            }
+            layout.list(
+                [left, top + heading, w, height.saturating_sub(heading)],
+                Target::Choice,
+                count,
+                choice,
+            );
+        } else if height >= LABELS.len() + 4 + 10 {
+            // A tall window can show the choices directly below the preference list.
+            let groups_height = if height >= LABELS.len() * 2 + 4 + 10 {
+                LABELS.len() * 2
+            } else {
+                LABELS.len()
+            };
+            layout.list(
+                [x, top, width, groups_height + 1],
+                Target::Group,
+                LABELS.len(),
+                selected,
+            );
+            let y = top + groups_height + 1;
+            layout.detail = Some((x, y, width));
+            layout.list(
+                [x, y + 2, width, height.saturating_sub(groups_height + 3)],
+                Target::Choice,
+                count,
+                choice,
+            );
+        } else if self.settings_choice.is_some() {
+            layout.list(
+                [x, top, width, height.max(1)],
+                Target::Choice,
+                count,
+                choice,
+            );
+            layout.rows.push(Row {
+                target: Target::Back,
+                x,
+                y: layout.title.1,
+                width,
+            });
+        } else {
+            layout.list(
+                [x, top, width, height.max(1)],
+                Target::Group,
+                LABELS.len(),
+                selected,
+            );
+        }
+        // Size each control by its translated label, then share width in very narrow windows.
+        let done = (self.tr("Done").width() + 4).min(width / 3);
+        let reset_all = (self.tr("Reset All").width() + 2).min((width - done) / 2);
+        let reset_item =
+            (self.tr("Reset Item").width() + 2).min(width.saturating_sub(done + reset_all + 2));
+        for (target, left, w) in [
+            (Target::ResetItem, x, reset_item),
+            (Target::ResetAll, x + reset_item + 1, reset_all),
+            (Target::Done, x + width - done, done),
+        ] {
+            layout.rows.push(Row {
+                target,
+                x: left,
+                y: actions_y,
+                width: w,
+            });
+        }
+        layout
+    }
+
+    fn reset_selected(&mut self) -> Result<(), String> {
+        self.reset_settings(Some(self.settings_cursor))?;
+        if self.settings_choice.is_some() {
+            self.settings_choice = Some(self.selected_choice(self.settings_cursor));
+        }
+        Ok(())
+    }
+
     pub(super) fn settings_key(&mut self, k: KeyEvent) -> Result<(), String> {
-        let (_, items) = layout(self.w);
-        let i = self.settings_cursor.min(items.len() - 1);
-        let c = items[i];
         match k.code {
-            K::Char('r') if k.modifiers.is_empty() && c.group < 7 => {
-                return self.reset_settings(Some(c.group));
+            K::Char('r') if k.modifiers.is_empty() => return self.reset_selected(),
+            K::Char('R') if (k.modifiers - KeyModifiers::SHIFT).is_empty() => self.confirm(k),
+            K::Esc if self.settings_choice.is_none() => return self.finish_settings(),
+            K::Esc | K::Left => self.settings_choice = None,
+            K::Enter | K::Char(' ') if self.settings_choice.is_some() => {
+                return self.settings_select(self.settings_choice.unwrap());
             }
-            K::Char('R') if (k.modifiers - crossterm::event::KeyModifiers::SHIFT).is_empty() => {
-                self.confirm(k);
-                return Ok(());
+            K::Enter | K::Char(' ') | K::Right => {
+                self.settings_choice
+                    .get_or_insert(self.selected_choice(self.settings_cursor));
             }
-            K::Enter | K::Char(' ') => return self.settings_select(c),
-            K::Tab => self.settings_cursor = (i + 1) % items.len(),
-            K::BackTab => self.settings_cursor = (i + items.len() - 1) % items.len(),
-            K::Left | K::Right | K::Up | K::Down => {
-                let mut best = i64::MAX;
-                for (j, v) in items.iter().enumerate() {
-                    let dx = v.x as i64 - c.x as i64;
-                    let dy = v.y as i64 - c.y as i64;
-                    let score = match k.code {
-                        K::Up if dy < 0 => -dy * 1000 + dx.abs(),
-                        K::Down if dy > 0 => dy * 1000 + dx.abs(),
-                        K::Left if dy == 0 && dx < 0 => -dx,
-                        K::Right if dy == 0 && dx > 0 => dx,
-                        _ => continue,
-                    };
-                    if score < best {
-                        best = score;
-                        self.settings_cursor = j
-                    }
-                }
+            K::Tab | K::BackTab => {
+                let n = LABELS.len();
+                self.settings_cursor =
+                    (self.settings_cursor + if k.code == K::Tab { 1 } else { n - 1 }) % n;
+                self.settings_choice = None;
+            }
+            K::Down | K::Up | K::Home | K::End => {
+                let count = OPTIONS[self.settings_cursor].1.len();
+                let (cursor, len) = match self.settings_choice.as_mut() {
+                    Some(option) => (option, count),
+                    None => (&mut self.settings_cursor, LABELS.len()),
+                };
+                *cursor = match k.code {
+                    K::Down => (*cursor + 1).min(len - 1),
+                    K::Up => cursor.saturating_sub(1),
+                    K::Home => 0,
+                    _ => len - 1,
+                };
             }
             _ => {}
         }
-        let y = items[self.settings_cursor].y;
-        if y < self.scroll + 2 {
-            self.scroll = y.saturating_sub(2)
-        }
-        let end = self.footer_top().min(self.h - 1);
-        if y + 1 >= end + self.scroll {
-            self.scroll = y + 2 - end
-        }
         Ok(())
     }
-    pub(super) fn settings_mouse(&mut self, x: usize, y: usize) -> Result<(), String> {
-        if !(2..self.footer_top().min(self.h - 1)).contains(&y) {
+
+    pub(super) fn settings_mouse(
+        &mut self,
+        kind: MouseEventKind,
+        x: usize,
+        y: usize,
+    ) -> Result<(), String> {
+        let layout = self.settings_layout();
+        let Some(row) = layout
+            .rows
+            .iter()
+            .find(|r| r.y == y && (r.x..r.x + r.width).contains(&x))
+        else {
+            return Ok(());
+        };
+        if matches!(kind, MouseEventKind::ScrollUp | MouseEventKind::ScrollDown) {
+            if matches!(row.target, Target::Group(_)) {
+                self.settings_choice = None;
+            } else if matches!(row.target, Target::Choice(_)) && self.settings_choice.is_none() {
+                self.settings_choice = Some(self.selected_choice(self.settings_cursor));
+            }
+            return self.settings_key(KeyEvent::from(if kind == MouseEventKind::ScrollUp {
+                K::Up
+            } else {
+                K::Down
+            }));
+        }
+        if kind != MouseEventKind::Down(MouseButton::Left) {
             return Ok(());
         }
-        let (heads, items) = layout(self.w);
-        for (group, section) in heads.into_iter().enumerate() {
-            let (left, row, width) = self.reset_item_button(section);
-            if y + self.scroll == row && (left..left + width).contains(&x) {
-                if let Some(i) = items.iter().position(|item| item.group == group) {
-                    self.settings_cursor = i;
-                }
-                return self.reset_settings(Some(group));
+        match row.target {
+            Target::Group(group) => {
+                self.settings_cursor = group;
+                self.settings_choice = Some(self.selected_choice(group));
             }
-        }
-        for (i, c) in items.into_iter().enumerate() {
-            if y + self.scroll == c.y && x >= c.x && x < c.x + c.w {
-                self.settings_cursor = i;
-                return self.settings_select(c);
-            }
+            Target::Choice(i) => return self.settings_select(i),
+            Target::Back => self.settings_choice = None,
+            Target::ResetItem => return self.reset_selected(),
+            Target::ResetAll => self.confirm(KeyEvent::from(K::Char('R'))),
+            Target::Done => return self.finish_settings(),
         }
         Ok(())
     }
+
     pub(super) fn settings(&self, f: &mut Frame) {
-        let (heads, items) = layout(f.w);
-        let off = self.scroll;
-        if off == 0 {
-            f.put(
-                2,
-                2,
-                self.tr(if self.first_run {
-                    "Welcome to Ashley"
-                } else {
-                    "Settings"
-                }),
+        let layout = self.settings_layout();
+        let (x, y) = layout.title;
+        let pushed = layout.rows.iter().any(|r| r.target == Target::Back);
+        let title = if pushed {
+            LABELS[self.settings_cursor]
+        } else if self.first_run {
+            "Welcome to Ashley"
+        } else {
+            "Settings"
+        };
+        if pushed {
+            f.put(x, y, "‹", Accent);
+            f.line(
+                x + 2,
+                y,
+                layout.width.saturating_sub(2),
+                self.tr(title),
                 Bold,
             );
+        } else {
+            f.line(x, y, layout.width, self.tr(title), Bold);
         }
-        if off <= 2 {
-            f.text(
-                Rect::new(2, 4 - off, (f.w - 4).min(86), 2),
-                self.tr(if self.first_run {
-                    "Choose your coding agent and appearance to get started."
-                } else {
-                    "Make Ashley feel like yours. Changes save automatically."
-                }),
-                0,
-                Muted,
-            );
-        }
-        for section @ (x, y, w, label) in heads {
-            let (left, row, width) = self.reset_item_button(section);
-            if y >= off + 2 {
-                let heading_width = if row == y { left - x } else { w };
-                f.section(x, y - off, heading_width, self.tr(label));
-            }
-            if row >= off + 2 && row - off < f.h - 1 {
-                f.fill(left, row - off, width, 1, Panel);
-                f.line(
-                    left + 1,
-                    row - off,
-                    width - 2,
-                    self.tr("Reset Item"),
-                    PanelKey,
-                );
-            }
-        }
-        let total = items.last().map_or(0, |i| i.y + 3);
-        for (i, c) in items.into_iter().enumerate() {
-            if c.y < off + 2 || c.y - off >= f.h - 1 {
-                continue;
-            }
-            let (key, vals, labels) = OPTIONS[c.group];
-            let fallback = super::settings_reset::DEFAULTS
-                .get(c.group)
-                .copied()
-                .unwrap_or("");
-            let v = if matches!(c.group, 1 | 2) {
-                &self.theme[key]
+        if layout.subtitle {
+            let hint = if self.first_run {
+                "Choose your coding agent and appearance to get started."
             } else {
-                &self.prefs[key]
+                "Changes save automatically."
             };
-            let selected = v.as_str().unwrap_or(fallback) == vals[c.index];
-            let focused = i == self.settings_cursor;
-            let surface = matches!(c.group, 0 | 1 | 2 | 6 | 7);
-            let st = f.control(selected, focused, surface, None);
-            let y = c.y - off;
-            f.fill(c.x, y, c.w, 1, st);
-            if focused {
-                f.put(c.x, y, "›", st)
-            }
-            if c.group == 2 {
-                const SWATCH: [(&str, &str); 10] = [
-                    ("#4A9EFF", "#4A9EFF"),
-                    ("#3FB950", "#3FB950"),
-                    ("#A371F7", "#A371F7"),
-                    ("#FEA62B", "#FEA62B"),
-                    ("#F85149", "#F85149"),
-                    ("#39C5CF", "#39C5CF"),
-                    ("#4A9EFF", "#39C5CF"),
-                    ("#FEA62B", "#F85149"),
-                    ("#A371F7", "#EC6CB9"),
-                    ("#3FB950", "#2DD4BF"),
-                ];
-                for (i, color) in [SWATCH[c.index].0, SWATCH[c.index].1].iter().enumerate() {
-                    let ink = f.control(selected, focused, true, Some(color));
-                    f.put(c.x + 2 + i, y, "█", ink)
+            f.line(x, y + 1, layout.width, self.tr(hint), Muted);
+        }
+        if let Some((left, top, w)) = layout.detail {
+            f.section(left, top, w, self.tr(LABELS[self.settings_cursor]));
+        }
+        for row in layout.rows {
+            let Row { x, y, width, .. } = row;
+            match row.target {
+                Target::Group(group) => {
+                    let active = group == self.settings_cursor;
+                    let style = if active { Selected } else { Base };
+                    f.fill(x, y, width, 1, style);
+                    let label = self.tr(LABELS[group]);
+                    let value = self.tr(OPTIONS[group].2[self.selected_choice(group)]);
+                    let space = width.saturating_sub(6);
+                    let value_width = value
+                        .width()
+                        .min(space.saturating_sub(label.width().min(space * 3 / 5)));
+                    let value_x = x + width.saturating_sub(value_width + 3);
+                    f.line(x + 2, y, value_x.saturating_sub(x + 3), label, style);
+                    f.line(
+                        value_x,
+                        y,
+                        value_width,
+                        value,
+                        if active { style } else { Muted },
+                    );
+                    f.put(x + width - 2, y, "›", if active { style } else { Muted });
+                }
+                Target::Choice(i) => {
+                    let group = self.settings_cursor;
+                    let selected = self.selected_choice(group) == i;
+                    let focus = self.settings_choice == Some(i);
+                    let style = f.control(selected, focus, false, None);
+                    f.fill(x, y, width, 1, style);
+                    if focus {
+                        f.put(x, y, "›", style)
+                    }
+                    let mut left = x + 2;
+                    if group == 2 {
+                        for color in SWATCHES[i] {
+                            let ink = f.control(false, focus, false, Some(color));
+                            f.put(left, y, "█", ink);
+                            left += 1;
+                        }
+                        left += 1;
+                    }
+                    f.line(
+                        left,
+                        y,
+                        (x + width).saturating_sub(left + 3),
+                        self.tr(OPTIONS[group].2[i]),
+                        style,
+                    );
+                    if selected {
+                        f.put(x + width - 2, y, "✓", style)
+                    }
+                }
+                Target::Back => {}
+                target => {
+                    let (label, style): (&str, Style) = match target {
+                        Target::ResetItem => ("Reset Item", Muted),
+                        Target::ResetAll => ("Reset All", Muted),
+                        _ => ("Done", Selected),
+                    };
+                    f.fill(x, y, width, 1, style);
+                    if width >= 2 {
+                        f.line(x + 1, y, width - 2, self.tr(label), style);
+                    }
                 }
             }
-            let x = if c.group == 2 {
-                c.x + 5
-            } else if c.group == 6 {
-                c.x + c.w / 2
-            } else {
-                c.x + 2
-            };
-            f.line(
-                x,
-                y,
-                (c.x + c.w).saturating_sub(x + 1),
-                self.tr(labels[c.index]),
-                st,
-            );
-            if selected {
-                f.put(c.x + c.w - 2, y, "✓", st)
-            }
         }
-        f.scrollbar(
-            2 + (f.w - 4).min(86),
-            1,
-            f.h - 2,
-            total.saturating_sub(2),
-            off,
-        );
     }
 }

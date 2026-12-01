@@ -7,6 +7,9 @@ impl Caret {
     pub fn end(&mut self) {
         self.0 = None
     }
+    pub fn set(&mut self, index: usize) {
+        self.0 = Some(index);
+    }
     pub fn index(&self, text: &str) -> usize {
         self.0
             .filter(|&i| text.is_char_boundary(i))

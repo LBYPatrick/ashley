@@ -1,19 +1,17 @@
 # Binary release development
 
 This branch builds the standalone `ash` executable in Rust. It includes the terminal interface, agent execution, history, sessions, installation, and updates.
-The Go implementation supplies reference behavior for comparison tests. Release users need only the executable.
+Release users need only the executable.
 
 ## Verification
 
 | Command | Checks |
 | --- | --- |
 | `make gate` | Formatting, lint, workflow validation, all tests, build and binary integration |
-| `make test` | Rust unit and release tests, Go reference checks, and integration tests |
-| `make test-go` | Go tests with race detection and aggregate coverage ≥70%, then vet |
+| `make test` | Rust unit and release tests, and binary integration tests |
 | `make build` | Native Rust executable at `build/ash` |
 | `make test-integration` | Built binary, no-runtime execution, archive contents, checksum installation and failure preservation; builds the executable first |
-| `make go-build` | Go reference executable at `build/ash-go` |
-| `make go-dist` | All four macOS/Linux × arm64/amd64 release packages |
+| `make dist` | All four macOS/Linux × arm64/amd64 release packages |
 | `make package PLATFORM=linux ARCH=amd64` | One selected binary archive plus checksum |
 
 Linux release archives use musl for static linking. Install the matching Rust musl target and musl compiler for native Linux packaging.
@@ -21,10 +19,10 @@ For Linux cross-compilation from macOS, install the Rust target, Zig, and `cargo
 
 `tests/fixtures/parity/python.json` freezes Python outputs for every bundled skill and
 prompt, custom inheritance/globs/resources, representative Jinja templates and
-project detection. These are frozen historical inputs, tested directly by Go; the
+project detection. These are frozen historical inputs, tested directly by Rust; the
 old runtime and fixture generators are removed. Review any intentional fixture
 change alongside the corresponding implementation and regression tests.
-Do not regenerate fixtures just to make failing Go tests pass.
+Do not regenerate fixtures just to make failing tests pass.
 
 The gate runs on macOS and Linux in GitHub Actions. Local verification only runs
 native executables; cross-compilation checks the other targets compile but does
@@ -60,7 +58,7 @@ The offline helper accepts a locally built Rust executable. See [Migrating from 
 
 The repository skill lives at `.agents/skills/publish-release/SKILL.md`, with a
 Claude-compatible link. Publishing is a maintainer operation, not an installation
-step. It requires Rust, Cargo, Go, Make, Bash, Git and authenticated GitHub CLI on the maintainer
+step. It requires Rust, Cargo, Python 3, Make, Bash, Git and authenticated GitHub CLI on the maintainer
 machine; none are included in the release downloads.
 
 1. Merge tested implementation and changelog changes to `main`.

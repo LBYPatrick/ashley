@@ -139,8 +139,11 @@ impl Model {
             "history" => split(
                 "enter Resume  ↑↓ Move  / Search  ^F Scope  ^U Clear  t Sessions  n/p Pages  N Rename  d Delete  r Refresh  i Metadata  pgup/pgdown Preview  esc Back",
             ),
+            "settings" if self.settings_choice.is_some() => {
+                split("enter Select  ↑↓ Move  esc Back  tab Next  r Reset Item  R Reset All")
+            }
             "settings" => {
-                split("esc Done  ↑↓←→ Move  enter Select  tab Next  r Reset Item  R Reset All")
+                split("enter Options  ↑↓ Move  esc Done  tab Next  r Reset Item  R Reset All")
             }
             "stats" => split("esc Back  r Refresh"),
             "about" => split("esc Back  ↑↓ Scroll  pgup/pgdown Page  home/end Ends"),
@@ -226,7 +229,8 @@ impl Model {
                     );
                     b.push(match self.compose_focus {
                         0 => "enter New line",
-                        3 => "enter/space/←→ Start",
+                        5 => "enter Start",
+                        3 | 4 => "enter Open",
                         _ => "enter/space/←→ Change",
                     });
                     if self.compose_focus != 0 {
@@ -234,9 +238,11 @@ impl Model {
                     }
                 }
                 "settings" => {
-                    b = split(
-                        "↑↓←→ Move  tab/shift+tab Move  enter/space Select  r Reset Item  R Reset All  esc Done  ^P Commands  ? All keys",
-                    )
+                    b = split(if self.settings_choice.is_some() {
+                        "↑↓ Move  enter/space Select  esc/← Back  tab/shift+tab Next  r Reset Item  R Reset All  ^P Commands  ? All keys"
+                    } else {
+                        "↑↓ Move  enter/→ Options  esc Done  tab/shift+tab Next  r Reset Item  R Reset All  ^P Commands  ? All keys"
+                    })
                 }
                 "stats" => b.push("pgup/pgdown Scroll"),
                 "about" => b.extend(["j/k Scroll", "? All keys"]),
@@ -413,7 +419,17 @@ impl Model {
         } else if self.is_session_page() {
             vec![bindings[0], "/ Search", "t Tabs"]
         } else if self.screen == "settings" {
-            split("↑↓ Move  enter Select  esc Done  r Reset Item  R Reset All")
+            let mut row = String::new();
+            for hint in bindings {
+                let text = self.local_hint(hint);
+                if row.width() + text.width() + usize::from(!row.is_empty()) * 2 <= width {
+                    if !row.is_empty() {
+                        row.push_str("  ");
+                    }
+                    row.push_str(&text);
+                }
+            }
+            return vec![row];
         } else {
             bindings.into_iter().take(3).collect()
         };
@@ -842,7 +858,7 @@ mod tests {
                 0,
                 "",
                 false,
-                "d2a704df09e878c5173e6ed477dfdf889769d5fcd2169551298333fdafd480ea",
+                "3b48a8554a0e1851d0655618cf2d423aba0782455498f528601c0170241019e8",
             ),
             (
                 "narrow",
@@ -852,7 +868,7 @@ mod tests {
                 0,
                 "",
                 false,
-                "56b2e811752baed817c8d7c4da0d78cd5786fe1c423cd831bee10dc4b8ab52e9",
+                "9f5587d67963356a2a9ca2293b596760d4cb7a88375c4cf08d6c3e1ccb1ee44d",
             ),
             (
                 "filter",

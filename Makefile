@@ -23,7 +23,7 @@ generate: build ## Generate skills with the native CLI
 list: build ## List available skill definitions
 	@./build/ash --root "$(CURDIR)" list
 
-format: ## Format Rust and Go source and validate shell syntax
+format: ## Format Rust source and validate shell syntax
 	@bash tidy.sh
 tidy: format
 
@@ -38,54 +38,41 @@ update: build ## Update an explicit developer checkout (BRANCH=main, SKIP_TOOL=1
 upgrade: build ## Upgrade coding-agent CLIs (AGENT=key, default: all)
 	@./build/ash upgrade $(if $(AGENT),$(AGENT),--all)
 
-.PHONY: test test-go test-integration build gate format-check lint package publish release-check go-build go-test go-dist workflow-check
+.PHONY: test-integration build gate format-check lint package dist publish release-check workflow-check
 
-test: ## Run Rust tests, Go regression, race, coverage, and binary integration tests
-	cargo test --locked
-	@$(MAKE) --no-print-directory test-go
+test: ## Run Rust unit tests and executable integration tests
+	cargo test --locked --all-targets
 	@$(MAKE) --no-print-directory test-integration
 
-test-go: ## Run Go race tests, enforce 70% coverage, and vet
-	@mkdir -p build
-	go test -race -coverpkg=./... -coverprofile=build/coverage.out ./...
-	go tool cover -func=build/coverage.out
-	@go tool cover -func=build/coverage.out | awk '/^total:/ { seen=1; if ($$3+0 < 70) exit 1 } END { if (!seen) exit 1 }'
-	go vet ./...
+PLATFORM ?= $(GOOS)
+ARCH ?= $(GOARCH)
+BUILD_OUTPUT ?= build/ash$(if $(filter windows,$(PLATFORM)),.exe,)
 
-go-test: test-go
-
-BUILD_OUTPUT ?= build/ash$(if $(filter windows,$(GOOS)),.exe,)
-
-build: ## Build the Rust executable (GOOS, GOARCH, and BUILD_OUTPUT are optional)
-	@bash scripts/dev/build-rust.sh "$(GOOS)" "$(GOARCH)" "$(BUILD_OUTPUT)"
-
-go-build: ## Build the Go reference executable
-	@mkdir -p build
-	CGO_ENABLED=0 go build -trimpath -o build/ash-go ./cmd/ash
+build: ## Build the Rust executable (PLATFORM, ARCH, and BUILD_OUTPUT are optional)
+	@bash scripts/dev/build-rust.sh "$(PLATFORM)" "$(ARCH)" "$(BUILD_OUTPUT)"
 
 test-integration: build ## Test the executable, terminal UI, package, installer, and migration
-	go test -race -tags=integration -timeout=5m ./tests/integration
+	python3 -B -m unittest discover -s tests/integration -p 'test_*.py' -v
 
-format-check: ## Check Rust and Go formatting and shell syntax
+format-check: ## Check Rust formatting and shell syntax
 	cargo fmt --check
-	@test -z "$$(gofmt -l assets.go cmd internal scripts/release tests/integration)"
 	@bash -n tidy.sh
 	@while IFS= read -r -d '' script; do bash -n "$$script" || exit; done < <(find scripts -type f -name '*.sh' -print0)
 
 workflow-check: ## Validate GitHub Actions syntax and expressions
-	go run github.com/rhysd/actionlint/cmd/actionlint@v1.7.7 -shellcheck= -pyflakes=
+	bash scripts/dev/check-workflows.sh
 
 lint: format-check workflow-check
 	cargo clippy --locked --all-targets
 
-gate: ## Full local/CI gate: formatting, tests, coverage, build and installation
+gate: ## Full local/CI gate: formatting, tests, build and installation
 	@$(MAKE) --no-print-directory lint
 	@$(MAKE) --no-print-directory test
 
 package: ## Build a binary release archive (PLATFORM=darwin|linux ARCH=arm64|amd64)
 	@bash scripts/release/package.sh $(PLATFORM) $(ARCH)
 
-go-dist: ## Build all four binary release archives and checksums
+dist: ## Build all four binary release archives and checksums
 	@for platform in darwin linux; do \
 		for arch in arm64 amd64; do \
 			bash scripts/release/package.sh "$$platform" "$$arch" || exit; \

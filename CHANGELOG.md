@@ -15,6 +15,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- New Run and Settings adapt to wide, tall, and compact terminals. Resizing preserves the current task and selection.
+- The build and test suite no longer require the Go implementation or toolchain.
 - Ashley now uses Rust for the command line, terminal interface, and agent sessions.
 - The installer migrates existing Python and Go installations to the Rust executable and retains user data.
 

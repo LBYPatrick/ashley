@@ -159,16 +159,16 @@ Cargo downloads dependencies during the first build. To build directly with Carg
 The default Cargo output is `target/release/ash`. Make copies the executable to `build/ash`.
 Use `make install` to install the local build and its skills.
 
-Use `GOOS`, `GOARCH`, and `BUILD_OUTPUT` to select a different target or output path.
+Use `PLATFORM`, `ARCH`, and `BUILD_OUTPUT` to select a different target or output path.
 
 ```bash
-make build GOOS=linux GOARCH=arm64 BUILD_OUTPUT=build/ash-linux-arm64
-make build GOOS=windows GOARCH=amd64  # build/ash.exe
+make build PLATFORM=linux ARCH=arm64 BUILD_OUTPUT=build/ash-linux-arm64
+make build PLATFORM=windows ARCH=amd64  # build/ash.exe
 ```
 
 Cross-compilation requires the Rust target and its linker. Use MinGW for the Windows GNU target.
 Use WSL for agent, hook, and Zellij workflows on Windows.
-For reference tests, install the Go version specified in `go.mod`. Use `make go-build` to build `build/ash-go`.
+The integration tests use Python 3 and its standard library.
 
 </details>
 
@@ -408,9 +408,12 @@ Ctrl+5 Settings** (`^1`–`^5` in the tab bar). The TUI enables enhanced keyboar
 reporting for terminals that support it. On older terminals that cannot distinguish
 Ctrl+number combinations, tap a tab or use `Ctrl+P`. `?` opens shortcut help outside text fields.
 
-Open **Settings** with `Ctrl+5`. To restore one default, move to an option in that setting and press `r` (**Reset Item**).
-For example, use **Reset Item** under **Accent color** to restore Blue.
-To restore every setting on this screen, press `Shift+R` (**Reset All**) and confirm.
+Open **Settings** with `Ctrl+5`. Each preference shows its current value.
+Wide windows show the choices beside the preference list. Tall windows show them below. Compact windows show one list at a time.
+Use the arrow keys to move. Press Enter to open the choices. Press Enter again to save the selected value. Press Esc to go back.
+
+Press `r` (**Reset Item**) to restore the selected preference. For example, resetting **Accent color** restores Blue.
+Press `Shift+R` (**Reset All**) and confirm to restore all seven preferences.
 Ashley saves the new values immediately.
 
 Use **Shortcut bar** to choose which shortcuts appear.
@@ -432,12 +435,11 @@ In **Language**, select **Terminal**, **English**, **简体中文**, **한국어
 or **Tiếng Việt**. Changes take effect immediately. **Terminal** uses the terminal
 language when Ashley supports it. Ashley uses English as the fallback.
 
-In **New run**, write a multiline task. `Ctrl+S` opens the searchable skill
-chooser; Enter selects a skill and returns to your draft. `Ctrl+D` removes the
-skill for a direct conversation. Tab moves between the task, agent, permissions,
-and Start; Enter changes an option, while Enter in the task inserts a newline.
-`Ctrl+R` launches using the options shown. Drafts and browser positions survive
-workspace navigation for the lifetime of the TUI.
+In **New run**, write the task in the editor. Wide windows show run options beside the editor. Tall windows show them below it.
+Tab moves through the task, agent, permissions, name, skill, and start button. Enter in the editor inserts a new line.
+Use the left and right arrows to change the agent or permissions.
+Press `Ctrl+S` to select a skill. Press `Ctrl+D` to remove it. Press `Ctrl+R` to start the run.
+The editor keeps your draft and cursor position when you resize the window.
 
 `Ctrl+N` names a draft; `Shift+N` renames a selected session or history entry.
 The CLI accepts `-n NAME` or `--name NAME`. Names are saved in the local SQLite
@@ -853,9 +855,7 @@ skills/             JSONC skill definitions
 components/         Reusable markdown instruction blocks
 res/                Code templates and reference docs
 src/                Rust command line, terminal interface, and runtime
-src/ui/testdata/    Go reference screens for Rust interface tests
-cmd/ash/            Go reference executable entry point
-internal/           Go reference implementation and tests
+src/ui/testdata/    Terminal screen regression fixtures
 tests/integration/  Command, terminal, package, installer, and migration tests
 tests/fixtures/     Reviewed regression reference outputs
 scripts/release/    Packaging, version validation, and publishing
@@ -864,7 +864,6 @@ docs/migration/     Migration acceptance and release parity checklist
 ```
 
 The Rust build embeds the shared skill sources through `src/catalog/build.rs`.
-The Go reference embeds the same sources through `assets.go`.
 
 For new projects without an explicit stack, coding guidance selects Rust for
 edge workloads requiring extreme performance, Python for ML/data analytics when
@@ -917,7 +916,7 @@ operations, such as merging or OCR, can use suitable tools.
 make build          # Build the standalone executable
 make generate       # Regenerate skills
 make test           # Run tests
-make format         # Format Rust and Go and check shell syntax
+make format         # Format Rust and check shell syntax
 ```
 
 ### Makefile Targets
@@ -925,13 +924,13 @@ make format         # Format Rust and Go and check shell syntax
 | Target | Description |
 |--------|-------------|
 | `make help` | Show all targets |
-| `make build` | Build `build/ash` with `GOOS`, `GOARCH`, and `BUILD_OUTPUT` |
+| `make build` | Build `build/ash` with `PLATFORM`, `ARCH`, and `BUILD_OUTPUT` |
 | `make install` | Build native CLI and install skills (`AGENT=claude\|codex\|grok\|opencode\|kilo\|both\|all`) |
 | `make uninstall` | Remove skills and CLI |
 | `make generate` | Regenerate skill markdown files |
 | `make list` | List skill definitions |
-| `make format` | Format Rust and Go and check shell syntax |
-| `make test` | Rust tests, Go reference checks, and binary and terminal integration tests |
+| `make format` | Format Rust and check shell syntax |
+| `make test` | Rust tests and binary and terminal integration tests |
 | `make clean` | Remove build outputs, release archives, generated skills, and test caches |
 | `make update` | Update an explicit developer checkout |
 | `make upgrade` | Detect + upgrade the agent CLIs (`AGENT=<agent key>`) |

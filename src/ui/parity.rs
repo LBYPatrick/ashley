@@ -21,11 +21,15 @@ pub(super) fn ansi([fg, bg, attrs]: &[String; 3]) -> String {
     format!("\x1b[0;{a}38;2;{};48;2;{}m", color(fg), color(bg))
 }
 #[test]
-fn go_terminal_cells() {
+fn terminal_cells_match_reference() {
     if std::env::var_os("ASHLEY_ISOLATED_UI_GOLDENS").is_none() {
         let home = tempfile::tempdir().unwrap();
         let output = std::process::Command::new(std::env::current_exe().unwrap())
-            .args(["--exact", "ui::parity::go_terminal_cells", "--nocapture"])
+            .args([
+                "--exact",
+                "ui::parity::terminal_cells_match_reference",
+                "--nocapture",
+            ])
             .env("HOME", home.path())
             .env("ASHLEY_HOME", home.path().join(".ashley"))
             .env("ASHLEY_ISOLATED_UI_GOLDENS", "1")
@@ -45,7 +49,7 @@ fn go_terminal_cells() {
             "dark",
             "blue",
             true,
-            include_str!("testdata/go-operations.json"),
+            include_str!("testdata/operations.json"),
         ),
         (
             100,
@@ -53,7 +57,7 @@ fn go_terminal_cells() {
             "dark",
             "blue",
             false,
-            include_str!("testdata/go-dark-blue.json"),
+            include_str!("testdata/dark-blue.json"),
         ),
         (
             40,
@@ -61,7 +65,7 @@ fn go_terminal_cells() {
             "light",
             "purple",
             false,
-            include_str!("testdata/go-compact-light-purple.json"),
+            include_str!("testdata/compact-light-purple.json"),
         ),
         (
             80,
@@ -69,7 +73,7 @@ fn go_terminal_cells() {
             "dark",
             "ocean",
             true,
-            include_str!("testdata/go-mono-dark-ocean.json"),
+            include_str!("testdata/mono-dark-ocean.json"),
         ),
         (
             100,
@@ -77,7 +81,7 @@ fn go_terminal_cells() {
             "dark",
             "blue",
             false,
-            include_str!("testdata/go-interactive.json"),
+            include_str!("testdata/interactive.json"),
         ),
     ];
     let mut failures = Vec::new();

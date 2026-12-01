@@ -103,6 +103,16 @@ fn install(path: &Path, v: &str, data: &[u8]) -> Result<()> {
     if out != format!("ashley {v}") {
         bail!("downloaded binary version mismatch: {out}")
     }
+    if crate::subprocess::probe(
+        Command::new(&temp).arg("__runtime"),
+        Duration::from_secs(15),
+    )
+    .as_deref()
+    .ok()
+        != Some("rust")
+    {
+        bail!("update requires a Rust Ashley release")
+    }
     temp.persist(path)?;
     Ok(())
 }
@@ -272,7 +282,16 @@ mod tests {
         let old = temp.path().join("checkout");
         fs::write(&old, b"old file").unwrap();
         std::os::unix::fs::symlink(&old, &path).unwrap();
-        let binary = b"#!/bin/sh\nprintf 'ashley 2.0.0\\n'\n";
+        let legacy = b"#!/bin/sh\necho 'ashley 2.0.0'\n";
+        assert!(install(&path, "2.0.0", legacy).is_err());
+        assert_eq!(fs::read_link(&path).unwrap(), old);
+        let binary = br#"#!/bin/sh
+case "$1" in
+    --version) echo 'ashley 2.0.0' ;;
+    __runtime) echo rust ;;
+    *) exit 1 ;;
+esac
+"#;
         assert!(install(&path, "1.0.0", binary).is_err());
         assert_eq!(fs::read_link(&path).unwrap(), old);
         install(&path, "2.0.0", binary).unwrap();

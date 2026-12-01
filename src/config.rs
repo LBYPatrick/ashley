@@ -54,7 +54,7 @@ pub fn command(name: &str, args: &[String]) -> Result<(), String> {
             .open(&path)
         {
             Ok(mut f) => f
-                .write_all(include_bytes!("../internal/config/default.yaml"))
+                .write_all(include_bytes!("default.yaml"))
                 .map_err(|e| e.to_string())?,
             Err(e) if e.kind() == std::io::ErrorKind::AlreadyExists => {
                 if !path.is_file() {

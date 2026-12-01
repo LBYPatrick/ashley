@@ -188,7 +188,7 @@ impl Options {
             }
         }
         if mode == "afk" {
-            system.push(include_str!("../../internal/invocation/afk.txt").into())
+            system.push(include_str!("afk.txt").into())
         }
         if skill != "raw" {
             let base = root.map(PathBuf::from).unwrap_or_else(config::dir);

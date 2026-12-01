@@ -1,5 +1,6 @@
 mod activity;
 mod activity_view;
+mod compose;
 mod creator;
 mod data;
 mod editor;
@@ -107,6 +108,7 @@ struct Model {
     first_run: bool,
     output: String,
     settings_cursor: usize,
+    settings_choice: Option<usize>,
     activity_filter: usize,
     bundles: [bool; 3],
     installed_bundles: [bool; 3],
@@ -185,12 +187,12 @@ impl Model {
             stats: Value::Null,
             prefs,
             theme,
-            palettes: serde_json::from_str(include_str!("../../internal/tui/theme_values.json"))
-                .expect("theme table"),
+            palettes: serde_json::from_str(include_str!("theme_values.json")).expect("theme table"),
             language: 0,
             first_run: !home().join("theme.json").is_file(),
             output: String::new(),
-            settings_cursor: agent,
+            settings_cursor: 0,
+            settings_choice: None,
             activity_filter,
             bundles: [false; 3],
             installed_bundles: [false; 3],
@@ -245,7 +247,7 @@ impl Model {
     fn tr<'a>(&self, s: &'a str) -> &'a str {
         use std::sync::LazyLock;
         static TABLE: LazyLock<HashMap<&str, Vec<&str>>> = LazyLock::new(|| {
-            include_str!("../../internal/tui/translations.txt")
+            include_str!("translations.txt")
                 .lines()
                 .map(|line| {
                     let mut it = line.split('\t');
@@ -353,8 +355,12 @@ impl Model {
             self.places.get(s).cloned().unwrap_or_default();
         self.field_caret.end();
         self.footer_page = 0;
-        self.settings_cursor = self.agent;
+        self.settings_cursor = 0;
+        self.settings_choice = None;
         self.compose_focus = 0;
+        if self.screen == "compose" {
+            self.reveal_compose_focus();
+        }
         self.refresh();
     }
     pub(super) fn footer_top(&self) -> usize {
@@ -406,6 +412,7 @@ impl Model {
     fn launch(&mut self) -> Result<(), String> {
         if self.skill == "raw" && self.draft.trim().is_empty() {
             self.compose_focus = 0;
+            self.reveal_compose_focus();
             return Err("Describe a task, or choose a skill with Ctrl+S.".into());
         }
         let flag = format!("--{}", AGENTS[self.agent].0);
@@ -664,7 +671,7 @@ impl Model {
         }
         if k.code == K::Esc {
             if self.screen == "settings" {
-                self.finish_settings()?;
+                self.settings_key(k)?;
                 return Ok(());
             }
             if self.initial == self.screen
@@ -703,32 +710,7 @@ impl Model {
             return Ok(());
         }
         if self.screen == "compose" {
-            match k.code {
-                K::Char('s') if ctrl => self.open("vibe"),
-                K::Char('n') if ctrl => {
-                    self.focus = Focus::Name;
-                    self.input = self.name.clone();
-                    self.field_caret.end()
-                }
-                K::Char('d') if ctrl => self.skill = "raw".into(),
-                K::Char('r') if ctrl => self.launch()?,
-                K::Tab | K::BackTab => {
-                    self.compose_focus =
-                        (self.compose_focus + if k.code == K::Tab { 1 } else { 3 }) % 4
-                }
-                K::Left | K::Right | K::Enter | K::Char(' ') if self.compose_focus != 0 => {
-                    match self.compose_focus {
-                        1 => self.agent = (self.agent + 1) % 5,
-                        2 => self.mode = (self.mode + if k.code == K::Left { 3 } else { 1 }) % 4,
-                        _ => self.launch()?,
-                    }
-                }
-                _ if self.compose_focus == 0 => {
-                    self.caret.edit(&mut self.draft, k, true);
-                }
-                _ => {}
-            }
-            return Ok(());
+            return self.compose_key(k);
         }
         if self.screen == "settings" {
             return self.settings_key(k);
@@ -1009,8 +991,13 @@ pub fn run(root: Option<&str>, screen: &str) -> Result<(), String> {
         }
         m.poll_operations();
         let (w, h) = terminal::size().unwrap_or((100, 30));
-        m.w = usize::from(w).max(20);
-        m.h = usize::from(h).max(8);
+        let size = (usize::from(w).max(20), usize::from(h).max(8));
+        if (m.w, m.h) != size {
+            (m.w, m.h) = size;
+            if m.screen == "compose" {
+                m.reveal_compose_focus();
+            }
+        }
         m.tick_activity();
         let rows = m.view().rows();
         let mut buf = String::new();

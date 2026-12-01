@@ -45,23 +45,19 @@ fn seed() {
 }
 
 fn check_item_resets() {
-    // Tab order starts with five agents, three appearance modes, then the accent colors.
     let groups = [
         (0, "agent", "claude"),
-        (5, "mode", "auto"),
-        (8, "preset", "blue"),
-        (18, "language", "auto"),
-        (24, "shortcut_bar", "standard"),
-        (27, "session_filter", "all"),
-        (30, "toast_position", "bottom-center"),
+        (1, "mode", "auto"),
+        (2, "preset", "blue"),
+        (3, "language", "auto"),
+        (4, "shortcut_bar", "standard"),
+        (5, "session_filter", "all"),
+        (6, "toast_position", "bottom-center"),
     ];
     for (cursor, key, default) in groups {
         seed();
         let mut model = load_settings();
-        for _ in 0..40 {
-            if model.settings_cursor == cursor {
-                break;
-            }
+        for _ in 0..cursor {
             press(&mut model, K::Tab);
         }
         assert_eq!(model.settings_cursor, cursor);
@@ -165,6 +161,67 @@ fn check_first_run() {
     assert!(!load_settings().first_run);
 }
 
+fn check_responsive_settings() {
+    seed();
+    let mut model = load_settings();
+    model.language = 0;
+    fn text(model: &Model) -> String {
+        model
+            .view()
+            .cells()
+            .iter()
+            .map(|row| row.iter().map(|(c, _)| *c).collect::<String>())
+            .collect::<Vec<_>>()
+            .join("\n")
+    }
+    model.w = 100;
+    model.h = 26;
+    let wide = text(&model);
+    let agent_column = wide
+        .lines()
+        .find(|l| l.contains("Kilo Code"))
+        .unwrap()
+        .find("Kilo Code")
+        .unwrap();
+    assert!(agent_column > model.w / 3);
+    assert!(
+        wide.lines()
+            .any(|l| l.contains("Appearance") && l.find("Appearance").unwrap() < agent_column)
+    );
+    click_label(&mut model, "Appearance");
+    assert_eq!(model.settings_cursor, 1);
+    press(&mut model, K::Home);
+    press(&mut model, K::Down);
+    let saved = model.theme.clone();
+    // Resizing keeps the active field, unsaved focus, and the current preference.
+    model.w = 38;
+    model.h = 48;
+    assert!(text(&model).contains("Coding agent"));
+    assert!(text(&model).contains("Dark"));
+    model.h = 20;
+    assert!(!text(&model).contains("Coding agent"));
+    assert!(text(&model).contains("Dark"));
+    assert_eq!(model.settings_choice, Some(1));
+    assert_eq!(model.theme, saved);
+    press(&mut model, K::Enter);
+    assert_eq!(model.theme["mode"], "dark");
+    assert!(model.settings_choice.is_none());
+    press(&mut model, K::Enter);
+    press(&mut model, K::Esc);
+    assert_eq!(model.screen, "settings");
+    click_label(&mut model, "Language");
+    click_label(&mut model, "English");
+    assert_eq!(load_settings().prefs["language"], "en");
+    model.w = 26;
+    model.h = 12;
+    press(&mut model, K::End);
+    press(&mut model, K::Enter);
+    press(&mut model, K::End);
+    assert!(text(&model).contains("Bottom right"));
+    press(&mut model, K::Enter);
+    assert_eq!(load_settings().prefs["toast_position"], "bottom-right");
+}
+
 fn check_invalid_file() {
     seed();
     let mut model = load_settings();
@@ -204,5 +261,6 @@ fn settings_reset_actions() {
     check_reset_all();
     check_narrow_mouse_controls();
     check_first_run();
+    check_responsive_settings();
     check_invalid_file();
 }

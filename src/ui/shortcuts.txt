@@ -60,9 +60,11 @@ Creator
 ^D Remove step
 
 Settings
-↑↓←→ Move
-tab/shift+tab Move
+↑↓ Move
+tab/shift+tab Next
+enter/→ Options
 enter Select
+esc/← Back
 r Reset Item
 R Reset All
 esc Done

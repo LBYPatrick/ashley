@@ -126,136 +126,6 @@ impl Model {
             st,
         )
     }
-    fn compose(&self, f: &mut Frame) {
-        let w = f.w - 4;
-        f.section(2, 3, w, self.tr("Start a new conversation"));
-        f.line(2, 4, w, &self.cwd, Muted);
-        f.line(
-            2,
-            5,
-            w,
-            &format!(
-                "{}  {}   ^N edit",
-                self.tr("Name"),
-                if self.name.is_empty() {
-                    self.tr("Untitled")
-                } else {
-                    &self.name
-                }
-            ),
-            Muted,
-        );
-        let skill = if self.skill == "raw" {
-            self.tr("No skill · a direct conversation").into()
-        } else {
-            format!("a-{}", self.skill)
-        };
-        f.line(
-            2,
-            6,
-            w,
-            &format!("{}  {skill}   ^S choose · ^D clear", self.tr("Skill")),
-            Accent,
-        );
-        let h = f.h.saturating_sub(18).clamp(3, 10);
-        f.box_at(
-            2,
-            8,
-            w,
-            h,
-            if self.compose_focus == 0 {
-                Accent
-            } else {
-                Border
-            },
-        );
-        f.fill(4, 9, w - 4, h - 2, Terminal);
-        if !self.draft.is_empty() {
-            f.fill(4, 9, w - 4, h - 2, Panel);
-        }
-        for y in 9..(9 + h - 2) {
-            f.put(4, y, " ", Panel)
-        }
-        if self.draft.is_empty() {
-            let placeholder = self.tr("Describe what you want to build, fix, or understand…");
-            if placeholder.width() > w - 4 {
-                let n = textwrap::wrap(placeholder, w - 4).len().min(h - 2);
-                f.fill(4, 9, w - 4, n, PanelMuted)
-            }
-            f.text(Rect::new(4, 9, w - 4, h - 2), placeholder, 0, PanelMuted);
-            if self.compose_focus == 0 {
-                f.put(
-                    4,
-                    9,
-                    &placeholder.chars().next().unwrap_or(' ').to_string(),
-                    Cursor,
-                )
-            }
-        } else {
-            f.editor(
-                Rect::new(4, 9, w - 4, h - 2),
-                &self.draft,
-                self.caret.index(&self.draft),
-                self.compose_focus == 0,
-                false,
-            )
-        }
-        let y = 9 + h;
-        for (i, text) in [
-            format!("{}  {}", self.tr("Agent"), AGENTS[self.agent].1),
-            format!(
-                "{}  {}",
-                self.tr("Permissions"),
-                self.tr(PERMISSIONS[self.mode].1)
-            ),
-        ]
-        .iter()
-        .enumerate()
-        {
-            f.line(
-                2,
-                y + i,
-                w,
-                &format!(
-                    "{} {text}",
-                    if self.compose_focus == i + 1 {
-                        "›"
-                    } else {
-                        " "
-                    }
-                ),
-                if self.compose_focus == i + 1 {
-                    Selected
-                } else {
-                    Base
-                },
-            )
-        }
-        f.line(4, y + 3, w - 2, self.tr(PERMISSIONS[self.mode].2), Muted);
-        f.line(
-            2,
-            y + 5,
-            w,
-            &format!(" {}  ^R ", self.tr("Start conversation")),
-            if self.compose_focus == 3 {
-                Selected
-            } else {
-                Accent
-            },
-        );
-        if w > 65 {
-            f.put(
-                32,
-                y + 5,
-                &format!(
-                    "{} · {}",
-                    AGENTS[self.agent].1,
-                    self.tr(PERMISSIONS[self.mode].1)
-                ),
-                Muted,
-            )
-        }
-    }
     fn detail(&self) -> String {
         match self.screen.as_str() {
             "skills.sh" => {
@@ -830,24 +700,10 @@ impl Model {
                 .mouse(kind, x, y, self.w, h, self.root.as_deref());
         }
         if self.screen == "compose" {
-            if click && (2..self.w - 2).contains(&x) {
-                let height = (self.footer_top() + 1).saturating_sub(18).clamp(3, 10);
-                match y {
-                    6 => self.open("vibe"),
-                    y if (8..8 + height).contains(&y) => self.compose_focus = 0,
-                    y if y == 9 + height => {
-                        self.compose_focus = 1;
-                        self.agent = (self.agent + 1) % AGENTS.len()
-                    }
-                    y if y == 10 + height => {
-                        self.compose_focus = 2;
-                        self.mode = (self.mode + 1) % PERMISSIONS.len()
-                    }
-                    y if y == 14 + height => return self.launch(),
-                    _ => {}
-                }
-            }
-            return Ok(());
+            return self.compose_mouse(kind, x, y);
+        }
+        if self.screen == "settings" {
+            return self.settings_mouse(kind, x, y);
         }
         if self.screen == "hub" {
             match kind {
@@ -936,14 +792,6 @@ impl Model {
                     } else {
                         (self.cursor + 1).min(self.count().saturating_sub(1))
                     }
-                }
-            }
-            MouseEventKind::Down(MouseButton::Left) => {
-                if self.focus != Focus::Normal {
-                    return Ok(());
-                }
-                if self.screen == "settings" {
-                    return self.settings_mouse(x, y);
                 }
             }
             _ => {}

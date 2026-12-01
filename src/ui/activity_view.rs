@@ -900,9 +900,9 @@ mod tests {
     use crate::ui::parity::{Reference, ansi};
     use serde_json::json;
     #[test]
-    fn populated_activity_matches_go_terminal_cells() {
+    fn populated_activity_matches_reference() {
         let reference: Reference =
-            serde_json::from_str(include_str!("testdata/go-activity.json")).unwrap();
+            serde_json::from_str(include_str!("testdata/activity.json")).unwrap();
         let styles: Vec<_> = reference.styles.iter().map(ansi).collect();
         let mut failures = Vec::new();
         for (scene, rows) in reference.screens {

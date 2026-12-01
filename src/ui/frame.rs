@@ -38,16 +38,67 @@ impl Style {
         }
     }
 }
+#[derive(Clone, Copy)]
 pub(super) struct Rect {
-    x: usize,
-    y: usize,
-    w: usize,
-    h: usize,
+    pub(super) x: usize,
+    pub(super) y: usize,
+    pub(super) w: usize,
+    pub(super) h: usize,
 }
 impl Rect {
     pub(super) fn new(x: usize, y: usize, w: usize, h: usize) -> Self {
         Self { x, y, w, h }
     }
+}
+struct VisualLine {
+    text: String,
+    number: Option<usize>,
+    start: usize,
+}
+struct VisualText {
+    lines: Vec<VisualLine>,
+    cursor: (usize, usize),
+    top: usize,
+}
+fn visual_text(value: &str, caret: usize, width: usize, h: usize, focused: bool) -> VisualText {
+    let mut lines = Vec::new();
+    let mut offset = 0;
+    let mut cursor = (0, 0);
+    let options = textwrap::Options::new(width)
+        .wrap_algorithm(textwrap::WrapAlgorithm::FirstFit)
+        .word_splitter(textwrap::WordSplitter::NoHyphenation);
+    for (n, line) in value.split('\n').enumerate() {
+        let mut source = 0;
+        let wraps = textwrap::wrap(line, &options);
+        for (j, part) in wraps.iter().enumerate() {
+            let start = source + line[source..].find(part.as_ref()).unwrap_or(0);
+            let end = start + part.len();
+            if caret >= offset + start && caret <= offset + line.len() {
+                let col = line[start..(caret - offset).min(end)].width();
+                cursor = (lines.len(), col);
+            }
+            lines.push(VisualLine {
+                text: part.to_string(),
+                number: (j == 0).then_some(n + 1),
+                start: offset + start,
+            });
+            source = end;
+        }
+        offset += line.len() + 1;
+    }
+    if cursor.1 >= width && focused {
+        lines.insert(
+            cursor.0 + 1,
+            VisualLine {
+                text: String::new(),
+                number: None,
+                start: caret,
+            },
+        );
+        cursor = (cursor.0 + 1, 0);
+    }
+    let top = (cursor.0 + 1).saturating_sub(h);
+    VisualText { lines, cursor, top }
 }
 pub struct Frame {
     pub w: usize,
@@ -336,6 +387,29 @@ impl Frame {
         }
         self.put(x, y + h - 1, &format!("╰{}╯", "─".repeat(w - 2)), style)
     }
+    pub(super) fn editor_hit(
+        rect: Rect,
+        value: &str,
+        caret: usize,
+        focused: bool,
+        x: usize,
+        y: usize,
+    ) -> usize {
+        let visual = visual_text(value, caret, rect.w, rect.h, focused);
+        let row = y.saturating_sub(rect.y).min(rect.h.saturating_sub(1));
+        let Some(line) = visual.lines.get(visual.top + row) else {
+            return value.len();
+        };
+        let mut col = 0;
+        let wanted = x.saturating_sub(rect.x);
+        for (i, ch) in line.text.grapheme_indices(true) {
+            col += ch.width();
+            if col > wanted {
+                return line.start + i;
+            }
+        }
+        line.start + line.text.len()
+    }
     pub fn editor(
         &mut self,
         Rect { x, y, w, h }: Rect,
@@ -346,38 +420,13 @@ impl Frame {
     ) {
         let gutter = if numbered { 4 } else { 0 };
         let width = w.saturating_sub(gutter).max(1);
-        let mut lines = Vec::new();
-        let mut offset = 0;
-        let mut cursor = (0, 0);
-        let options = textwrap::Options::new(width)
-            .wrap_algorithm(textwrap::WrapAlgorithm::FirstFit)
-            .word_splitter(textwrap::WordSplitter::NoHyphenation);
-        for (n, line) in value.split('\n').enumerate() {
-            let mut source = 0;
-            let wraps = textwrap::wrap(line, &options);
-            for (j, part) in wraps.iter().enumerate() {
-                let start = source + line[source..].find(part.as_ref()).unwrap_or(0);
-                let end = start + part.len();
-                if caret >= offset + start && caret <= offset + line.len() {
-                    let col = line[start..(caret - offset).min(end)].width();
-                    cursor = (lines.len(), col);
-                }
-                lines.push((part.to_string(), if j == 0 { Some(n + 1) } else { None }));
-                source = end;
-            }
-            offset += line.len() + 1;
-        }
-        if cursor.1 >= width && focused {
-            lines.insert(cursor.0 + 1, (String::new(), None));
-            cursor = (cursor.0 + 1, 0);
-        }
-        let top = (cursor.0 + 1).saturating_sub(h);
+        let VisualText { lines, cursor, top } = visual_text(value, caret, width, h, focused);
         self.fill(x, y, w, h, Panel);
-        for (i, (line, n)) in lines.iter().skip(top).take(h).enumerate() {
-            if numbered && let Some(n) = n {
+        for (i, line) in lines.iter().skip(top).take(h).enumerate() {
+            if numbered && let Some(n) = line.number {
                 self.put(x, y + i, &format!(" {n:2} "), Muted)
             }
-            self.clip(x + gutter, y + i, width, line, Panel);
+            self.clip(x + gutter, y + i, width, &line.text, Panel);
         }
         if focused && cursor.0 < top + h {
             let glyph = value[caret..]
