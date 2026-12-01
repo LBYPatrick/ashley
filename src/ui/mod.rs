@@ -29,6 +29,9 @@ mod keyboard {
 mod analytics;
 mod operation;
 mod settings;
+mod settings_reset;
+#[cfg(test)]
+mod settings_reset_tests;
 mod views;
 use crate::catalog::Catalog;
 use creator::Creator;
@@ -114,6 +117,7 @@ struct Model {
     toast: Option<operation::Toast>,
     pending: Option<String>,
     accept: bool,
+    confirm_scroll: usize,
     exit: bool,
     w: usize,
     h: usize,
@@ -197,6 +201,7 @@ impl Model {
             toast: None,
             pending: None,
             accept: false,
+            confirm_scroll: 0,
             exit: false,
             w: 100,
             h: 30,
@@ -851,7 +856,7 @@ impl Model {
                 self.status = "Kill the running session before deleting its log.".into();
                 return;
             }
-            self.scroll = 0;
+            self.confirm_scroll = 0;
             self.pending = Some(c.to_string());
             self.focus = Focus::Confirm;
             self.accept = false
@@ -869,6 +874,7 @@ impl Model {
                 self.focus = Focus::Normal;
                 if self.accept {
                     match self.pending.as_deref() {
+                        Some("R") => return self.reset_settings(None),
                         Some("X") => self.capture(&["kill", "all"])?,
                         Some("K") => {
                             if let Some(id) = self

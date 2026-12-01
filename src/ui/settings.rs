@@ -6,8 +6,9 @@ use super::{
 };
 use crossterm::event::{KeyCode as K, KeyEvent};
 use serde_json::json;
+use unicode_width::UnicodeWidthStr;
 
-const OPTIONS: [(&str, &[&str], &[&str]); 8] = [
+pub(super) const OPTIONS: [(&str, &[&str], &[&str]); 9] = [
     (
         "agent",
         &["claude", "codex", "grok", "opencode", "kilo"],
@@ -69,6 +70,7 @@ const OPTIONS: [(&str, &[&str], &[&str]); 8] = [
         ],
         &["↖", "↑", "↗", "↙", "↓", "↘"],
     ),
+    ("reset_all", &["reset_all"], &["Reset All"]),
     ("done", &["done"], &["Done"]),
 ];
 #[derive(Clone, Copy)]
@@ -124,10 +126,23 @@ fn layout(w: usize) -> (Vec<Section>, Vec<Item>) {
     let y = y + 4 + 2 / c;
     headings.push((x, y, pw, "Toast position"));
     grid(6, x, y + 3, 3, (pw - 2) / 3, 1, 1);
-    grid(7, inner - 10, (y + 4).max(bottom) + 2, 1, 12, 0, 1);
+    let actions_y = (y + 4).max(bottom) + 2;
+    let stacked = inner < 32;
+    let reset_width = if stacked { inner } else { (inner - 14).min(24) };
+    grid(7, 2, actions_y, 1, reset_width, 0, 1);
+    grid(8, inner - 10, actions_y + usize::from(stacked), 1, 12, 0, 1);
     (headings, controls)
 }
 impl Model {
+    fn reset_item_button(&self, (x, y, width, label): Section) -> (usize, usize, usize) {
+        let button_width = (self.tr("Reset Item").width() + 2).min(width);
+        let stacked = self.tr(label).width() + 2 + button_width > width;
+        (
+            x + width - button_width,
+            y + usize::from(stacked),
+            button_width,
+        )
+    }
     pub(super) fn finish_settings(&mut self) -> Result<(), String> {
         if self.theme["mode"].is_null() {
             self.theme["mode"] = json!("auto")
@@ -153,6 +168,10 @@ impl Model {
         let (key, vals, _) = OPTIONS[c.group];
         let value = vals[c.index];
         if c.group == 7 {
+            self.confirm(KeyEvent::from(K::Char('R')));
+            return Ok(());
+        }
+        if c.group == 8 {
             return self.finish_settings();
         }
         if matches!(c.group, 1 | 2) {
@@ -182,6 +201,13 @@ impl Model {
         let i = self.settings_cursor.min(items.len() - 1);
         let c = items[i];
         match k.code {
+            K::Char('r') if k.modifiers.is_empty() && c.group < 7 => {
+                return self.reset_settings(Some(c.group));
+            }
+            K::Char('R') if (k.modifiers - crossterm::event::KeyModifiers::SHIFT).is_empty() => {
+                self.confirm(k);
+                return Ok(());
+            }
             K::Enter | K::Char(' ') => return self.settings_select(c),
             K::Tab => self.settings_cursor = (i + 1) % items.len(),
             K::BackTab => self.settings_cursor = (i + items.len() - 1) % items.len(),
@@ -209,13 +235,27 @@ impl Model {
         if y < self.scroll + 2 {
             self.scroll = y.saturating_sub(2)
         }
-        if y + 2 >= self.h + self.scroll {
-            self.scroll = y + 3 - self.h
+        let end = self.footer_top().min(self.h - 1);
+        if y + 1 >= end + self.scroll {
+            self.scroll = y + 2 - end
         }
         Ok(())
     }
     pub(super) fn settings_mouse(&mut self, x: usize, y: usize) -> Result<(), String> {
-        for (i, c) in layout(self.w).1.into_iter().enumerate() {
+        if !(2..self.footer_top().min(self.h - 1)).contains(&y) {
+            return Ok(());
+        }
+        let (heads, items) = layout(self.w);
+        for (group, section) in heads.into_iter().enumerate() {
+            let (left, row, width) = self.reset_item_button(section);
+            if y + self.scroll == row && (left..left + width).contains(&x) {
+                if let Some(i) = items.iter().position(|item| item.group == group) {
+                    self.settings_cursor = i;
+                }
+                return self.reset_settings(Some(group));
+            }
+        }
+        for (i, c) in items.into_iter().enumerate() {
             if y + self.scroll == c.y && x >= c.x && x < c.x + c.w {
                 self.settings_cursor = i;
                 return self.settings_select(c);
@@ -250,9 +290,21 @@ impl Model {
                 Muted,
             );
         }
-        for (x, y, w, label) in heads {
+        for section @ (x, y, w, label) in heads {
+            let (left, row, width) = self.reset_item_button(section);
             if y >= off + 2 {
-                f.section(x, y - off, w, self.tr(label))
+                let heading_width = if row == y { left - x } else { w };
+                f.section(x, y - off, heading_width, self.tr(label));
+            }
+            if row >= off + 2 && row - off < f.h - 1 {
+                f.fill(left, row - off, width, 1, Panel);
+                f.line(
+                    left + 1,
+                    row - off,
+                    width - 2,
+                    self.tr("Reset Item"),
+                    PanelKey,
+                );
             }
         }
         let total = items.last().map_or(0, |i| i.y + 3);
@@ -261,15 +313,10 @@ impl Model {
                 continue;
             }
             let (key, vals, labels) = OPTIONS[c.group];
-            let fallback = match c.group {
-                0 => "claude",
-                1 | 3 => "auto",
-                2 => "blue",
-                4 => "standard",
-                5 => "all",
-                6 => "bottom-center",
-                _ => "",
-            };
+            let fallback = super::settings_reset::DEFAULTS
+                .get(c.group)
+                .copied()
+                .unwrap_or("");
             let v = if matches!(c.group, 1 | 2) {
                 &self.theme[key]
             } else {
@@ -277,7 +324,7 @@ impl Model {
             };
             let selected = v.as_str().unwrap_or(fallback) == vals[c.index];
             let focused = i == self.settings_cursor;
-            let surface = matches!(c.group, 0 | 1 | 2 | 6);
+            let surface = matches!(c.group, 0 | 1 | 2 | 6 | 7);
             let st = f.control(selected, focused, surface, None);
             let y = c.y - off;
             f.fill(c.x, y, c.w, 1, st);

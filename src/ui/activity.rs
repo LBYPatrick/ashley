@@ -104,6 +104,7 @@ impl Model {
         let skill = row["skill"].as_str().unwrap_or("");
         let id = row["id"].as_str().unwrap_or("");
         let (title,body)=match self.pending.as_deref(){
+            Some("R")=>("Reset all settings?",self.tr("Restore the default value for every item in Settings.").into()),
             Some("X")=>("Stop all running sessions?",self.tr("Stop all running Ashley sessions in every directory, including hidden results. Remove all session records. Keep their logs. This can interrupt work.").into()),
             Some("D")=>("Remove all finished sessions?",self.tr("Remove finished session records in every directory, including hidden results. Keep their logs and all running sessions.").into()),
             Some("K")=>("Stop this session?",self.tr("Stop %s (%s). In-progress work may be interrupted. The log will remain.").replacen("%s",skill,1).replacen("%s",id,1)),

@@ -9,7 +9,8 @@ Linux integration tests package a release. Install the Rust musl target and musl
 | `make test-go` | Go reference tests, race detection, coverage, and static checks |
 | `make test-integration` | Built Rust executable, real terminals, Go comparisons, release archives, installation, and migration |
 
-Rust tests compare terminal cells with Go reference screens in `src/ui/testdata/`.
+Rust tests compare terminal cells with reference screens in `src/ui/testdata/`.
+The Settings screens include the Rust reset controls. The other screens retain the Go reference output.
 The tests check text, geometry, colors, and styles at different terminal sizes.
 Integration tests in `tests/integration/` also run the executable in isolation and check skill installation for all five agents.
 

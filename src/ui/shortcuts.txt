@@ -63,6 +63,8 @@ Settings
 ↑↓←→ Move
 tab/shift+tab Move
 enter Select
+r Reset Item
+R Reset All
 esc Done
 
 Community bundle

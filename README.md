@@ -408,7 +408,12 @@ Ctrl+5 Settings** (`^1`–`^5` in the tab bar). The TUI enables enhanced keyboar
 reporting for terminals that support it. On older terminals that cannot distinguish
 Ctrl+number combinations, tap a tab or use `Ctrl+P`. `?` opens shortcut help outside text fields.
 
-Open **Settings** with `Ctrl+5` to change the **Shortcut bar**.
+Open **Settings** with `Ctrl+5`. To restore one default, move to an option in that setting and press `r` (**Reset Item**).
+For example, use **Reset Item** under **Accent color** to restore Blue.
+To restore every setting on this screen, press `Shift+R` (**Reset All**) and confirm.
+Ashley saves the new values immediately.
+
+Use **Shortcut bar** to choose which shortcuts appear.
 
 - **Standard** shows the main actions for the current page in one row. This is the default.
   In Activity, `N` names or renames a session, `K` stops the selected session, and `X` stops all sessions.

@@ -139,7 +139,9 @@ impl Model {
             "history" => split(
                 "enter Resume  ↑↓ Move  / Search  ^F Scope  ^U Clear  t Sessions  n/p Pages  N Rename  d Delete  r Refresh  i Metadata  pgup/pgdown Preview  esc Back",
             ),
-            "settings" => split("esc Done  ↑↓←→ Move  enter Select  tab Next"),
+            "settings" => {
+                split("esc Done  ↑↓←→ Move  enter Select  tab Next  r Reset Item  R Reset All")
+            }
             "stats" => split("esc Back  r Refresh"),
             "about" => split("esc Back  ↑↓ Scroll  pgup/pgdown Page  home/end Ends"),
             "create" if self.creator.raw() => split("esc Back  ^s Save  ^r Preview"),
@@ -233,7 +235,7 @@ impl Model {
                 }
                 "settings" => {
                     b = split(
-                        "↑↓←→ Move  tab/shift+tab Move  enter/space Select  esc Done  ^P Commands  ? All keys",
+                        "↑↓←→ Move  tab/shift+tab Move  enter/space Select  r Reset Item  R Reset All  esc Done  ^P Commands  ? All keys",
                     )
                 }
                 "stats" => b.push("pgup/pgdown Scroll"),
@@ -411,7 +413,7 @@ impl Model {
         } else if self.is_session_page() {
             vec![bindings[0], "/ Search", "t Tabs"]
         } else if self.screen == "settings" {
-            split("↑↓ Move  enter Select  esc Done")
+            split("↑↓ Move  enter Select  esc Done  r Reset Item  R Reset All")
         } else {
             bindings.into_iter().take(3).collect()
         };
@@ -826,7 +828,7 @@ mod tests {
         assert_eq!(model.cursor, 2);
     }
 
-    // Compare the help body and footer with terminal cells captured from Go.
+    // Check the Go reference screens, including the updated scrollbars for the longer help index.
     #[test]
     fn help_reference_cells() {
         use sha2::{Digest, Sha256};
@@ -840,7 +842,7 @@ mod tests {
                 0,
                 "",
                 false,
-                "bf7ff1b6876c6070712cc6fcefaaba3e3bb5dd785dfa85f63a25bcefbe48cada",
+                "d2a704df09e878c5173e6ed477dfdf889769d5fcd2169551298333fdafd480ea",
             ),
             (
                 "narrow",

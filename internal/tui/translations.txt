@@ -306,3 +306,9 @@ Skills updated	技能已更新	스킬을 업데이트했습니다	スキルを�
 Skill update failed	技能更新失败	스킬 업데이트에 실패했습니다	スキルの更新に失敗しました	Không thể cập nhật kỹ năng
 Community bundles updated	社区技能包已更新	커뮤니티 번들을 업데이트했습니다	コミュニティバンドルを更新しました	Đã cập nhật các gói cộng đồng
 Community bundle update failed	社区技能包更新失败	커뮤니티 번들 업데이트에 실패했습니다	コミュニティバンドルの更新に失敗しました	Không thể cập nhật các gói cộng đồng
+Reset Item	重置此项	항목 초기화	この項目をリセット	Đặt lại mục
+Reset All	全部重置	모두 초기화	すべてリセット	Đặt lại tất cả
+Reset all settings?	重置所有设置？	모든 설정을 초기화할까요?	すべての設定をリセットしますか？	Đặt lại tất cả cài đặt?
+Restore the default value for every item in Settings.	将设置中的每一项恢复为默认值。	설정의 모든 항목을 기본값으로 되돌립니다.	設定のすべての項目を既定値に戻します。	Khôi phục giá trị mặc định cho từng mục trong phần Cài đặt.
+Item reset	此项已重置	항목을 초기화했습니다	項目をリセットしました	Đã đặt lại mục
+All settings reset	所有设置均已重置	모든 설정을 초기화했습니다	すべての設定をリセットしました	Đã đặt lại tất cả cài đặt

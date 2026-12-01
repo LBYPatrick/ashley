@@ -718,7 +718,7 @@ impl Model {
         f.fill(l.x, l.y, l.w, l.h, text);
         f.box_at(l.x, l.y, l.w, l.h, text);
         f.line(l.x + 2, l.y + 1, l.w.saturating_sub(4), &title, bold);
-        let pos = self.scroll.min(l.max_scroll);
+        let pos = self.confirm_scroll.min(l.max_scroll);
         let w = l.w.saturating_sub(4);
         for (i, line) in wrapped(&body, w)
             .iter()
@@ -762,9 +762,11 @@ impl Model {
         if (l.x..l.x + l.w).contains(&x) && (l.y..l.y + l.h).contains(&y) {
             match k {
                 MouseEventKind::ScrollUp => {
-                    self.scroll = self.scroll.min(l.max_scroll).saturating_sub(3)
+                    self.confirm_scroll = self.confirm_scroll.min(l.max_scroll).saturating_sub(3)
                 }
-                MouseEventKind::ScrollDown => self.scroll = (self.scroll + 3).min(l.max_scroll),
+                MouseEventKind::ScrollDown => {
+                    self.confirm_scroll = (self.confirm_scroll + 3).min(l.max_scroll)
+                }
                 MouseEventKind::Down(MouseButton::Left) => {
                     for (i, (bx, by, s)) in l.buttons.into_iter().enumerate() {
                         if y == by && (bx..bx + s.width()).contains(&x) {
@@ -786,8 +788,8 @@ impl Model {
         } else {
             delta
         };
-        self.scroll = self
-            .scroll
+        self.confirm_scroll = self
+            .confirm_scroll
             .min(l.max_scroll)
             .saturating_add_signed(d)
             .min(l.max_scroll)
@@ -958,7 +960,7 @@ mod tests {
                 m.pending = Some("X".into());
                 if tiny {
                     m.accept = true;
-                    m.scroll = 1;
+                    m.confirm_scroll = 1;
                 }
             }
             if scene.starts_with("actions") {
