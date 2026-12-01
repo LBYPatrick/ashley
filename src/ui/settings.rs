@@ -217,7 +217,7 @@ impl Model {
                 self.notify("Toast position saved", "", None)
             }
         }
-        self.settings_choice = None;
+        self.settings_choice = Some(index);
         Ok(())
     }
 
