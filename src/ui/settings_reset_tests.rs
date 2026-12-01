@@ -264,3 +264,75 @@ fn settings_reset_actions() {
     check_responsive_settings();
     check_invalid_file();
 }
+
+#[test]
+fn saved_toast_preview_stays_in_place_while_browsing() {
+    let mut model = load_settings();
+    model.language = 0;
+    model.first_run = false;
+    model.prefs = json!({});
+    model.settings_cursor = 6;
+    for (w, h) in [(100, 32), (42, 50)] {
+        (model.w, model.h) = (w, h);
+        for (i, arrow) in ["↖", "↑", "↗", "↙", "↓", "↘"].into_iter().enumerate() {
+            let (_, keys, labels) = settings::OPTIONS[6];
+            model.settings_choice = Some((i + 1) % keys.len());
+            model.prefs["toast_position"] = json!(keys[i]);
+            let frame = model.view();
+            let rows: Vec<String> = frame
+                .cells()
+                .iter()
+                .map(|r| r.iter().map(|(ch, _)| *ch).collect())
+                .collect();
+            let saved = format!("{arrow} {}", labels[i]);
+            assert!(
+                rows.iter()
+                    .any(|r| r.contains("Toast position") && r.contains(&saved))
+            );
+            assert!(rows.iter().any(|r| r.contains(&saved) && r.contains('✓')));
+        }
+    }
+}
+
+#[test]
+fn accent_preview_uses_the_active_palette_color() {
+    let mut model = load_settings();
+    (model.w, model.h) = (100, 32);
+    model.language = 0;
+    model.first_run = false;
+    model.prefs = json!({});
+    model.settings_cursor = 2;
+    for mode in ["dark", "light"] {
+        for preset in settings::OPTIONS[2].1 {
+            model.theme = json!({"mode":mode, "preset":preset});
+            model.mono = false;
+            let frame = model.view();
+            let rows = frame.cells();
+            let row = rows
+                .iter()
+                .find(|r| {
+                    r.iter()
+                        .map(|(ch, _)| *ch)
+                        .collect::<String>()
+                        .contains("Accent color")
+                        && r.iter().any(|(ch, _)| *ch == '█')
+                })
+                .unwrap();
+            let (_, ink) = row.iter().find(|(ch, _)| *ch == '█').unwrap();
+            let mut sample = frame::Frame::new(1, 1, &model.palettes, &model.theme, false);
+            sample.put(0, 0, "█", frame::Style::Accent);
+            let accent = sample.cells()[0][0].1;
+            let foreground = |style: &str| {
+                style
+                    .split_once("38;2;")
+                    .unwrap()
+                    .1
+                    .split_once(";48;2;")
+                    .unwrap()
+                    .0
+                    .to_owned()
+            };
+            assert_eq!(foreground(ink), foreground(accent), "{mode}-{preset}");
+        }
+    }
+}

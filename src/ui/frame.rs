@@ -189,6 +189,10 @@ impl Frame {
             light,
         }
     }
+    pub(super) fn appearance(&self) -> &'static str {
+        if self.light { "light" } else { "dark" }
+    }
+
     fn dialog_foreground(&self) -> Rgb {
         let rgb = self.panel.map(|c| {
             let s = f64::from(c) / 255.;

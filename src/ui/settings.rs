@@ -88,18 +88,19 @@ const LABELS: [&str; 7] = [
     "Session filter",
     "Toast position",
 ];
-const SWATCHES: [[&str; 2]; 10] = [
-    ["#4A9EFF", "#4A9EFF"],
-    ["#3FB950", "#3FB950"],
-    ["#A371F7", "#A371F7"],
-    ["#FEA62B", "#FEA62B"],
-    ["#F85149", "#F85149"],
-    ["#39C5CF", "#39C5CF"],
-    ["#4A9EFF", "#39C5CF"],
-    ["#FEA62B", "#F85149"],
-    ["#A371F7", "#EC6CB9"],
-    ["#3FB950", "#2DD4BF"],
-];
+// Keep the same symbol beside the saved value and its entry in the choice list.
+fn preview(group: usize, choice: usize) -> &'static str {
+    match group {
+        0 => ["[CL]", "[CX]", "[GR]", "[OC]", "[KI]"][choice],
+        1 => ["◐", "●", "○"][choice],
+        2 => "██",
+        3 => ["›_", "EN", "ZH", "KO", "JA", "VI"][choice],
+        4 => ["▁", "≡", "∅"][choice],
+        5 => ["●○", "●", "○"][choice],
+        6 => ["↖", "↑", "↗", "↙", "↓", "↘"][choice],
+        _ => unreachable!(),
+    }
+}
 
 #[derive(Clone, Copy, Debug, PartialEq)]
 enum Target {
@@ -411,6 +412,19 @@ impl Model {
         Ok(())
     }
 
+    fn preview_style(&self, f: &mut Frame, group: usize, choice: usize, style: Style) -> Style {
+        if group != 2 {
+            return style;
+        }
+        let palette = format!("{}-{}", f.appearance(), OPTIONS[group].1[choice]);
+        f.control(
+            false,
+            false,
+            false,
+            self.palettes[palette]["accent"].as_str(),
+        )
+    }
+
     pub(super) fn settings(&self, f: &mut Frame) {
         let layout = self.settings_layout();
         let (x, y) = layout.title;
@@ -453,13 +467,22 @@ impl Model {
                     let style = if active { Selected } else { Base };
                     f.fill(x, y, width, 1, style);
                     let label = self.tr(LABELS[group]);
-                    let value = self.tr(OPTIONS[group].2[self.selected_choice(group)]);
+                    let choice = self.selected_choice(group);
+                    let value = self.tr(OPTIONS[group].2[choice]);
+                    let mark = preview(group, choice);
                     let space = width.saturating_sub(6);
                     let value_width = value
                         .width()
                         .min(space.saturating_sub(label.width().min(space * 3 / 5)));
                     let value_x = x + width.saturating_sub(value_width + 3);
-                    f.line(x + 2, y, value_x.saturating_sub(x + 3), label, style);
+                    let available = value_x.saturating_sub(x + 3);
+                    let show_mark = available > label.width() + mark.width();
+                    let mark_space = if show_mark { mark.width() + 1 } else { 0 };
+                    f.line(x + 2, y, available - mark_space, label, style);
+                    if show_mark {
+                        let ink = self.preview_style(f, group, choice, style);
+                        f.put(value_x - mark_space, y, mark, ink);
+                    }
                     f.line(
                         value_x,
                         y,
@@ -479,21 +502,14 @@ impl Model {
                         f.put(x, y, "›", style)
                     }
                     let mut left = x + 2;
-                    if group == 2 {
-                        for color in SWATCHES[i] {
-                            let ink = f.control(false, focus, false, Some(color));
-                            f.put(left, y, "█", ink);
-                            left += 1;
-                        }
-                        left += 1;
+                    let mark = preview(group, i);
+                    let label = self.tr(OPTIONS[group].2[i]);
+                    if width >= 6 + mark.width() + label.width() {
+                        let ink = self.preview_style(f, group, i, style);
+                        f.put(left, y, mark, ink);
+                        left += mark.width() + 1;
                     }
-                    f.line(
-                        left,
-                        y,
-                        (x + width).saturating_sub(left + 3),
-                        self.tr(OPTIONS[group].2[i]),
-                        style,
-                    );
+                    f.line(left, y, (x + width).saturating_sub(left + 3), label, style);
                     if selected {
                         f.put(x + width - 2, y, "✓", style)
                     }

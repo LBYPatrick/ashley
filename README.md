@@ -409,6 +409,8 @@ reporting for terminals that support it. On older terminals that cannot distingu
 Ctrl+number combinations, tap a tab or use `Ctrl+P`. `?` opens shortcut help outside text fields.
 
 Open **Settings** with `Ctrl+5`. Each preference shows its current value.
+Color swatches show the accent for the current appearance. Arrows show where notifications appear.
+The check mark identifies the saved choice.
 Wide windows show the choices beside the preference list. Tall windows show them below. Compact windows show one list at a time.
 Use the arrow keys to move. Press Enter to open the choices. Press Enter again to save the selected value. Press Esc to go back.
 
