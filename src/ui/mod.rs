@@ -108,6 +108,7 @@ struct Model {
     language: usize,
     first_run: bool,
     output: String,
+    about_skill_count: Option<usize>,
     settings_cursor: usize,
     settings_choice: Option<usize>,
     activity_filter: usize,
@@ -192,6 +193,7 @@ impl Model {
             language: 0,
             first_run: !home().join("theme.json").is_file(),
             output: String::new(),
+            about_skill_count: None,
             settings_cursor: 0,
             settings_choice: None,
             activity_filter,
@@ -279,6 +281,10 @@ impl Model {
     fn load(&mut self) -> Result<(), String> {
         match self.screen.as_str() {
             "hub" => self.rows = activity::recent(3).map_err(|e| e.to_string())?,
+            "about" => {
+                self.about_skill_count = None;
+                self.about_skill_count = Some(Catalog::new(self.root.as_deref()).names()?.len());
+            }
             "stats" => self.stats = self.query(&["history", "stats", "--json"])?,
             "vibe" => {
                 let cat = Catalog::new(self.root.as_deref());

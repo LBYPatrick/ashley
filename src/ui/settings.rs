@@ -173,7 +173,7 @@ impl Model {
         self.open(&screen);
         Ok(())
     }
-    fn selected_choice(&self, group: usize) -> usize {
+    pub(super) fn selected_choice(&self, group: usize) -> usize {
         let (key, values, _) = OPTIONS[group];
         let source = if matches!(group, 1 | 2) {
             &self.theme

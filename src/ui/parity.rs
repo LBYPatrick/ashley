@@ -118,7 +118,7 @@ fn terminal_cells_match_reference() {
             m.prefs = serde_json::json!({});
             m.activity_filter = 0;
             m.settings_cursor = 0;
-            if s == "vibe" {
+            if matches!(s, "vibe" | "about") {
                 m.refresh()
             }
             if scene.ends_with("-ja") {
@@ -186,11 +186,23 @@ fn terminal_cells_match_reference() {
             for (y, row) in reference.screens[scene].iter().enumerate() {
                 let mut x = 0;
                 for (style, txt) in row {
-                    let version_line;
-                    let expected_text = if txt.contains("<ver>") {
-                        let label = txt.trim_end().replace("<ver>", crate::VERSION.trim());
-                        version_line = format!("{label:<width$.width$}", width = txt.len());
-                        &version_line
+                    let expanded;
+                    let expected_text = if txt == "<pad>" {
+                        // Keep a right-aligned version in the same column when its length changes.
+                        let used: usize = row
+                            .iter()
+                            .filter(|(_, text)| text != "<pad>")
+                            .map(|(_, text)| {
+                                unicode_width::UnicodeWidthStr::width(
+                                    text.replace("<ver>", crate::VERSION.trim()).as_str(),
+                                )
+                            })
+                            .sum();
+                        expanded = " ".repeat(w.saturating_sub(used));
+                        &expanded
+                    } else if txt.contains("<ver>") {
+                        expanded = txt.replace("<ver>", crate::VERSION.trim());
+                        &expanded
                     } else {
                         txt
                     };

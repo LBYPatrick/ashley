@@ -401,8 +401,9 @@ appearance setup never blocks starting work.
 | **About Ashley** | Installed version, supported agents, project address, and license | Home or `Ctrl+P` → About Ashley |
 
 Open **About Ashley** from Home or the command palette. The header shows the installed version from `ash --version`.
-Wide windows show supported agents beside the project and license details. Narrow windows stack these sections.
-Press `c` to copy the project URL. Use the arrow keys or the mouse wheel to scroll.
+**Your installation** shows your default agent and the number of skills in your catalog.
+Wide windows show installation details beside the project and license. Narrow windows stack these sections.
+Click **Copy URL** or press `c` to copy the project URL. Use the arrow keys or the mouse wheel to scroll.
 
 The persistent navigation is **Ctrl+1 Home · Ctrl+2 New run · Ctrl+3 Activity · Ctrl+4 Library ·
 Ctrl+5 Settings** (`^1`–`^5` in the tab bar). The TUI enables enhanced keyboard

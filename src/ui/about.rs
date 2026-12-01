@@ -10,6 +10,7 @@ struct Line {
     width: usize,
     text: String,
     style: Style,
+    copy_url: bool,
 }
 
 // A line with a bold section title gets a rule. Body text wraps before scrolling.
@@ -32,6 +33,7 @@ fn paragraph(
             width,
             text: part.into_owned(),
             style,
+            copy_url: false,
         });
         next += 1;
     }
@@ -45,23 +47,27 @@ impl Model {
         let mut lines = Vec::new();
         let inset = 2;
         let inner = width - inset * 2;
-        let title = format!("Ashley  v{}  ·  Rust", crate::VERSION.trim());
-        let y = paragraph(&mut lines, x + inset, 1, inner, &title, PanelKey);
+        let version = format!("v{}  ·  Rust", crate::VERSION.trim());
+        let mut y = paragraph(&mut lines, x + inset, 1, inner, "Ashley", PanelKey);
+        if inner >= "Ashley".width() + version.width() + 4 {
+            paragraph(
+                &mut lines,
+                x + width - inset - version.width(),
+                1,
+                version.width(),
+                &version,
+                PanelMuted,
+            );
+        } else {
+            y = paragraph(&mut lines, x + inset, y, inner, &version, PanelMuted);
+        }
         let y = paragraph(
             &mut lines,
             x + inset,
             y + 1,
             inner,
-            self.tr("Ashley runs coding agents with shared skills."),
+            self.tr("Run coding agents with shared skills and resume their sessions."),
             Panel,
-        );
-        let y = paragraph(
-            &mut lines,
-            x + inset,
-            y,
-            inner,
-            self.tr("Start tasks, manage sessions, and resume conversations."),
-            PanelMuted,
         );
         let hero_height = y + 1;
         let top = hero_height + 1;
@@ -72,12 +78,55 @@ impl Model {
             x,
             top,
             left_width,
+            self.tr("Your installation"),
+            Bold,
+        );
+        let agent = AGENTS[self.selected_choice(0)].1;
+        let count = self
+            .about_skill_count
+            .map(|n| n.to_string())
+            .unwrap_or_else(|| "—".into());
+        for (label, value) in [
+            ("Default agent", agent),
+            ("Available skills", count.as_str()),
+        ] {
+            let label = self.tr(label);
+            if label.width() + value.width() + 2 <= left_width {
+                paragraph(&mut lines, x, row, label.width(), label, Muted);
+                row = paragraph(
+                    &mut lines,
+                    x + left_width - value.width(),
+                    row,
+                    value.width(),
+                    value,
+                    Base,
+                );
+            } else {
+                row = paragraph(&mut lines, x, row, left_width, label, Muted);
+                row = paragraph(&mut lines, x, row, left_width, value, Base);
+            }
+        }
+        row = paragraph(
+            &mut lines,
+            x,
+            row + 1,
+            left_width,
             self.tr("Supported agents"),
             Bold,
         );
+        let mut names = String::new();
         for (_, name) in AGENTS {
-            row = paragraph(&mut lines, x, row, left_width, name, Base);
+            if !names.is_empty() {
+                if names.width() + 3 + name.width() > left_width {
+                    row = paragraph(&mut lines, x, row, left_width, &names, Base);
+                    names.clear();
+                } else {
+                    names.push_str(" · ");
+                }
+            }
+            names.push_str(name);
         }
+        row = paragraph(&mut lines, x, row, left_width, &names, Base);
         let (left, start, right_width) = if side_by_side {
             let offset = left_width + 4;
             (x + offset, top, width - offset)
@@ -92,7 +141,13 @@ impl Model {
             self.tr("Project"),
             Bold,
         );
+        let first_link_line = lines.len();
         let row = paragraph(&mut lines, left, row, right_width, PROJECT_URL, Accent);
+        let button = format!("[c] {}", self.tr("Copy URL"));
+        let row = paragraph(&mut lines, left, row + 1, right_width, &button, PanelKey);
+        for line in &mut lines[first_link_line..] {
+            line.copy_url = true;
+        }
         let row = paragraph(
             &mut lines,
             left,
@@ -118,6 +173,27 @@ impl Model {
             Muted,
         );
         (lines, hero_height)
+    }
+
+    pub(super) fn about_copy_at(&self, x: usize, y: usize) -> bool {
+        let height = self.about_viewport();
+        if !(3..3 + height).contains(&y) {
+            return false;
+        }
+        let (lines, _) = self.about_lines();
+        let offset = self.scroll.min(
+            lines
+                .iter()
+                .map(|l| l.y + 1)
+                .max()
+                .unwrap_or(0)
+                .saturating_sub(height),
+        );
+        lines.iter().any(|line| {
+            line.copy_url
+                && line.y == y - 3 + offset
+                && (line.x..line.x + line.text.width()).contains(&x)
+        })
     }
 
     pub(super) fn copy_project_url(&mut self) {
@@ -194,6 +270,25 @@ impl Model {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn project_copy_targets_follow_wrapping_and_scroll() {
+        let mut model = Model::new(None, "about");
+        model.language = 0;
+        (model.w, model.h) = (36, 13);
+        let (lines, _) = model.about_lines();
+        for line in lines.iter().filter(|line| line.copy_url) {
+            model.scroll = line.y;
+            let offset = model
+                .scroll
+                .min(lines.last().unwrap().y + 1 - model.about_viewport());
+            let y = 3 + line.y - offset;
+            assert!(model.about_copy_at(line.x, y));
+            assert!(model.about_copy_at(line.x + line.text.width() - 1, y));
+            assert!(!model.about_copy_at(line.x + line.text.width(), y));
+        }
+        assert!(!model.about_copy_at(3, 1));
+    }
 
     #[test]
     fn about_reflows_and_scrolls_back_from_the_end() {

@@ -324,3 +324,7 @@ Copy URL	复制网址	URL 복사	URL をコピー	Sao chép URL
 Project URL copied	已复制项目网址	프로젝트 URL을 복사했습니다	プロジェクトの URL をコピーしました	Đã sao chép URL dự án
 Could not copy project URL	无法复制项目网址	프로젝트 URL을 복사할 수 없습니다	プロジェクトの URL をコピーできませんでした	Không thể sao chép URL dự án
 Clipboard request sent to your terminal	已向终端发送剪贴板请求	터미널에 클립보드 요청을 보냈습니다	端末にクリップボードの要求を送りました	Đã gửi yêu cầu sao chép đến thiết bị đầu cuối
+Your installation	当前安装	내 설치 환경	このインストール	Bản cài đặt của bạn
+Default agent	默认代理	기본 에이전트	既定のエージェント	Tác nhân mặc định
+Available skills	可用技能	사용 가능한 스킬	利用可能なスキル	Kỹ năng có sẵn
+Run coding agents with shared skills and resume their sessions.	使用共享技能运行编程代理，并恢复其会话。	공유 스킬로 코딩 에이전트를 실행하고 세션을 재개합니다.	共通のスキルでコーディングエージェントを実行し、セッションを再開できます。	Chạy tác nhân lập trình với các kỹ năng dùng chung và tiếp tục phiên làm việc.

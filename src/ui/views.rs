@@ -712,6 +712,10 @@ impl Model {
             return Ok(());
         }
         if self.screen == "about" {
+            if click && self.about_copy_at(x, y) {
+                self.copy_project_url();
+                return Ok(());
+            }
             let key = match kind {
                 MouseEventKind::ScrollUp => K::Up,
                 MouseEventKind::ScrollDown => K::Down,
