@@ -1,3 +1,4 @@
+import base64
 import json
 import sqlite3
 
@@ -35,6 +36,9 @@ class TerminalTests(Sandbox):
         p.expect("Search for commands")
         p.next_screen("version\r")
         p.expect(VERSION)
+        p.next_screen("c")
+        project_url = b"https://github.com/LBYPatrick/ashley"
+        p.expect_bytes(b"\x1b]52;c;" + base64.b64encode(project_url) + b"\x07")
         p.next_screen("\x1b")
         p.expect("What would you like")
         p.next_screen("\x1b[50;5u")

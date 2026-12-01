@@ -398,10 +398,11 @@ appearance setup never blocks starting work.
 | **Create** | Guided skill builder with preview and JSON editing | `ash create` |
 | **Stats** | Usage analytics (top skills, by agent) | `ash history stats` |
 | **Settings** | Default coding agent, theme & colour | Ctrl+5 |
-| **About Ashley** | Installed version, project address, and license | Home or `Ctrl+P` → About Ashley |
+| **About Ashley** | Installed version, supported agents, project address, and license | Home or `Ctrl+P` → About Ashley |
 
-Open **About Ashley** from Home or the command palette. Its version matches
-`ash --version`. Use arrow keys or the mouse wheel to scroll in small terminals.
+Open **About Ashley** from Home or the command palette. The header shows the installed version from `ash --version`.
+Wide windows show supported agents beside the project and license details. Narrow windows stack these sections.
+Press `c` to copy the project URL. Use the arrow keys or the mouse wheel to scroll.
 
 The persistent navigation is **Ctrl+1 Home · Ctrl+2 New run · Ctrl+3 Activity · Ctrl+4 Library ·
 Ctrl+5 Settings** (`^1`–`^5` in the tab bar). The TUI enables enhanced keyboard

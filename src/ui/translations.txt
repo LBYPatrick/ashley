@@ -318,3 +318,9 @@ No skill	无技能	스킬 없음	スキルなし	Không dùng kỹ năng
 Changes save automatically.	更改会自动保存。	변경 사항을 자동으로 저장합니다.	変更は自動で保存されます。	Các thay đổi được lưu tự động.
 Switch field	切换字段	필드 전환	入力欄を切り替え	Chuyển trường
 Previous field	上一个字段	이전 필드	前の入力欄	Trường trước
+Supported agents	支持的代理	지원하는 에이전트	対応エージェント	Tác nhân được hỗ trợ
+License	许可证	라이선스	ライセンス	Giấy phép
+Copy URL	复制网址	URL 복사	URL をコピー	Sao chép URL
+Project URL copied	已复制项目网址	프로젝트 URL을 복사했습니다	プロジェクトの URL をコピーしました	Đã sao chép URL dự án
+Could not copy project URL	无法复制项目网址	프로젝트 URL을 복사할 수 없습니다	プロジェクトの URL をコピーできませんでした	Không thể sao chép URL dự án
+Clipboard request sent to your terminal	已向终端发送剪贴板请求	터미널에 클립보드 요청을 보냈습니다	端末にクリップボードの要求を送りました	Đã gửi yêu cầu sao chép đến thiết bị đầu cuối

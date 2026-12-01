@@ -519,18 +519,7 @@ impl Model {
                     Base,
                 )
             }
-            "about" => self.reading(
-                &mut f,
-                &format!(
-                    concat!(
-                        "Ashley\nVersion: {}\n\nAshley runs coding agents with shared skills.\n",
-                        "Start tasks, manage sessions, and resume conversations.\n\nProject\n",
-                        "https://github.com/LBYPatrick/ashley\n\nLicense: MIT\n",
-                        "Copyright (c) 2025 Ashley Contributors"
-                    ),
-                    crate::VERSION.trim()
-                ),
-            ),
+            "about" => self.about(&mut f),
             "stats" => self.analytics(&mut f),
             "sync" => self.reading(&mut f, &self.sync_text()),
             "community" => self.community_view(&mut f),
@@ -720,6 +709,15 @@ impl Model {
                 }
                 _ => {}
             }
+            return Ok(());
+        }
+        if self.screen == "about" {
+            let key = match kind {
+                MouseEventKind::ScrollUp => K::Up,
+                MouseEventKind::ScrollDown => K::Down,
+                _ => return Ok(()),
+            };
+            self.about_scroll(key, 3);
             return Ok(());
         }
         if self.screen == "community" && self.community_mouse(kind, x, y)? {

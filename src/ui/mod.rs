@@ -1,3 +1,4 @@
+mod about;
 mod activity;
 mod activity_view;
 mod compose;
@@ -714,6 +715,15 @@ impl Model {
         }
         if self.screen == "settings" {
             return self.settings_key(k);
+        }
+        if self.screen == "about" {
+            if k.code == K::Char('c') && k.modifiers.is_empty() {
+                self.copy_project_url();
+                return Ok(());
+            }
+            if self.about_scroll(k.code, 1) {
+                return Ok(());
+            }
         }
         let activity = matches!(self.screen.as_str(), "activity" | "sessions" | "history");
         if activity && self.activity_key(k)? {

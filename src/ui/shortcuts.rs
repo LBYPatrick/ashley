@@ -146,7 +146,7 @@ impl Model {
                 split("enter Options  ↑↓ Move  esc Done  tab Next  r Reset Item  R Reset All")
             }
             "stats" => split("esc Back  r Refresh"),
-            "about" => split("esc Back  ↑↓ Scroll  pgup/pgdown Page  home/end Ends"),
+            "about" => split("esc Back  c Copy URL  ↑↓ Scroll  pgup/pgdown Page  home/end Ends"),
             "create" if self.creator.raw() => split("esc Back  ^s Save  ^r Preview"),
             "create" if self.creator.stage() == 3 => split("esc Back  ^s Save  ^e JSON  ↑↓ Scroll"),
             "create" => split("esc Back  ^n Next  ^s Save  ^e JSON"),
@@ -418,7 +418,7 @@ impl Model {
             return vec![row];
         } else if self.is_session_page() {
             vec![bindings[0], "/ Search", "t Tabs"]
-        } else if matches!(self.screen.as_str(), "compose" | "settings") {
+        } else if matches!(self.screen.as_str(), "compose" | "settings" | "about") {
             let mut row = String::new();
             for hint in bindings {
                 let text = self.local_hint(hint);
