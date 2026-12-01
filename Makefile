@@ -10,37 +10,38 @@ help: ## Show this help message
 INSTALL_DIR ?= $(HOME)/.local/bin
 
 install: build ## Build and install the native CLI and skills (AGENT=all|both|key, SKILLS_ONLY=1 skips agent installation)
-	@ASHLEY_DEFER_SHELL_SETUP=1 ./build/ash-go install $(if $(AGENT),--agent $(AGENT),) $(if $(SKILLS_ONLY),--skills-only,)
-	@bash scripts/dev/install-local.sh build/ash-go "$(INSTALL_DIR)"
+	@ASHLEY_DEFER_SHELL_SETUP=1 ./build/ash install $(if $(AGENT),--agent $(AGENT),) $(if $(SKILLS_ONLY),--skills-only,)
+	@bash scripts/dev/install-local.sh build/ash "$(INSTALL_DIR)"
 
 uninstall: build ## Remove Ashley skill links and the installed binary; retain user data
-	@./build/ash-go uninstall
+	@./build/ash uninstall
 	@rm -f "$(INSTALL_DIR)/ash"
 
 generate: build ## Generate skills with the native CLI
-	@./build/ash-go --root "$(CURDIR)" generate --output "$(CURDIR)"
+	@./build/ash --root "$(CURDIR)" generate --output "$(CURDIR)"
 
 list: build ## List available skill definitions
-	@./build/ash-go --root "$(CURDIR)" list
+	@./build/ash --root "$(CURDIR)" list
 
-format: ## Format Go source and validate shell syntax
+format: ## Format Rust and Go source and validate shell syntax
 	@bash tidy.sh
 tidy: format
 
 clean: ## Remove build outputs, release archives, generated skills and test caches
-	@rm -rf build/ dist/ generated/ test-results/
+	@rm -rf target/ build/ dist/ generated/ test-results/
 	@rm -f coverage.out build-coverage.out
 	@echo "Build outputs and caches removed."
 
 update: build ## Update an explicit developer checkout (BRANCH=main, SKIP_TOOL=1 skips agent updates)
-	@./build/ash-go --root "$(CURDIR)" update --branch $(or $(BRANCH),main)
+	@./build/ash --root "$(CURDIR)" update --branch $(or $(BRANCH),main)
 
 upgrade: build ## Upgrade coding-agent CLIs (AGENT=key, default: all)
-	@./build/ash-go upgrade $(if $(AGENT),$(AGENT),--all)
+	@./build/ash upgrade $(if $(AGENT),$(AGENT),--all)
 
 .PHONY: test test-go test-integration build gate format-check lint package publish release-check go-build go-test go-dist workflow-check
 
-test: ## Run all Go regression, race, coverage, and binary integration tests
+test: ## Run Rust tests, Go regression, race, coverage, and binary integration tests
+	cargo test --locked
 	@$(MAKE) --no-print-directory test-go
 	@$(MAKE) --no-print-directory test-integration
 
@@ -53,21 +54,20 @@ test-go: ## Run Go race tests, enforce 70% coverage, and vet
 
 go-test: test-go
 
-# Defaults follow the host; override for cross-compilation without a C compiler.
-GOOS ?= $(shell go env GOOS)
-GOARCH ?= $(shell go env GOARCH)
-BUILD_OUTPUT ?= build/ash-go$(if $(filter windows,$(GOOS)),.exe,)
+BUILD_OUTPUT ?= build/ash$(if $(filter windows,$(GOOS)),.exe,)
 
-build: ## Build a standalone CLI (GOOS=..., GOARCH=..., BUILD_OUTPUT=... optional)
-	@mkdir -p "$(dir $(BUILD_OUTPUT))"
-	CGO_ENABLED=0 GOOS="$(GOOS)" GOARCH="$(GOARCH)" go build -trimpath -ldflags='-s -w' -o "$(BUILD_OUTPUT)" ./cmd/ash
+build: ## Build the Rust executable (GOOS, GOARCH, and BUILD_OUTPUT are optional)
+	@bash scripts/dev/build-rust.sh "$(GOOS)" "$(GOARCH)" "$(BUILD_OUTPUT)"
 
-go-build: build
+go-build: ## Build the Go reference executable
+	@mkdir -p build
+	CGO_ENABLED=0 go build -trimpath -o build/ash-go ./cmd/ash
 
 test-integration: build ## Test the executable, terminal UI, package, installer, and migration
 	go test -race -tags=integration -timeout=5m ./tests/integration
 
-format-check: ## Check Go formatting and shell syntax without changing files
+format-check: ## Check Rust and Go formatting and shell syntax
+	cargo fmt --check
 	@test -z "$$(gofmt -l assets.go cmd internal scripts/release tests/integration)"
 	@bash -n tidy.sh
 	@while IFS= read -r -d '' script; do bash -n "$$script" || exit; done < <(find scripts -type f -name '*.sh' -print0)
@@ -76,6 +76,7 @@ workflow-check: ## Validate GitHub Actions syntax and expressions
 	go run github.com/rhysd/actionlint/cmd/actionlint@v1.7.7 -shellcheck= -pyflakes=
 
 lint: format-check workflow-check
+	cargo clippy --locked --all-targets
 
 gate: ## Full local/CI gate: formatting, tests, coverage, build and installation
 	@$(MAKE) --no-print-directory lint
@@ -92,7 +93,7 @@ go-dist: ## Build all four binary release archives and checksums
 	done
 
 release-check: ## Verify release identity and full parity for stable releases (TAG=vX.Y.Z)
-	go run ./scripts/release check "$(TAG)"
+	cargo run --quiet --locked --bin ash-release -- check "$(TAG)"
 
 publish: ## Gate, update versions, push/tag and draft a binary release (V=... NOTES=notes.md YES=1)
 	@V="$(V)" NOTES="$(NOTES)" YES="$(YES)" bash scripts/release/publish.sh

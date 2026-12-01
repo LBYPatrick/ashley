@@ -22,7 +22,7 @@ import (
 )
 
 var root, _ = filepath.Abs("../..")
-var binary = filepath.Join(root, "build", "ash-go")
+var binary = filepath.Join(root, "build", "ash")
 var version = strings.TrimSpace(readVersion())
 
 func readVersion() string { b, _ := os.ReadFile(filepath.Join(root, "VERSION")); return string(b) }

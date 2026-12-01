@@ -2,7 +2,7 @@ name: gate
 
 on:
   push:
-    branches: [main, feat/exp-go]
+    branches: [main, feat/exp-go, pl/exp-rust]
   pull_request:
   workflow_dispatch:
   workflow_call:
@@ -34,9 +34,15 @@ jobs:
               sudo apt-get install -y tmux
             fi
           fi
+      - name: Install the Linux archive toolchain
+        if: runner.os == 'Linux'
+        run: |
+          rustup target add "$(uname -m)-unknown-linux-musl"
+          sudo apt-get update
+          sudo apt-get install -y musl-tools
       - name: Install verified Zellij for session integration tests
         run: |
-          go run ./cmd/ash __ensure-zellij
+          cargo run --locked -- __ensure-zellij
           echo "$HOME/.local/bin" >> "$GITHUB_PATH"
       - name: Install Mosh for remote transport integration tests
         run: |

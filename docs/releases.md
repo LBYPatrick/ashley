@@ -1,23 +1,23 @@
 # Binary release development
 
-Ashley remains open source. Release users download a compiled executable;
-source checkouts, language toolchains and dependency resolution belong only
-on developer/CI machines. Feature acceptance is recorded in
-[migration acceptance](migration/assessment.md). The default `ash` command
-runs Go, including the interactive screens, agent execution, history, sessions,
-installation and updates. Development, tests, and release validation use Go.
+This branch builds the standalone `ash` executable in Rust. It includes the terminal interface, agent execution, history, sessions, installation, and updates.
+The Go implementation supplies reference behavior for comparison tests. Release users need only the executable.
 
 ## Verification
 
 | Command | Checks |
 | --- | --- |
 | `make gate` | Formatting, lint, workflow validation, all tests, build and binary integration |
-| `make test` | Go regressions/release tests, race/coverage/vet, build, binary and terminal integration |
+| `make test` | Rust unit and release tests, Go reference checks, and integration tests |
 | `make test-go` | Go tests with race detection and aggregate coverage ≥70%, then vet |
-| `make build` | Pure-Go native executable at `build/ash-go` |
+| `make build` | Native Rust executable at `build/ash` |
 | `make test-integration` | Built binary, no-runtime execution, archive contents, checksum installation and failure preservation; builds the executable first |
+| `make go-build` | Go reference executable at `build/ash-go` |
 | `make go-dist` | All four macOS/Linux × arm64/amd64 release packages |
 | `make package PLATFORM=linux ARCH=amd64` | One selected binary archive plus checksum |
+
+Linux release archives use musl for static linking. Install the matching Rust musl target and musl compiler for native Linux packaging.
+For Linux cross-compilation from macOS, install the Rust target, Zig, and `cargo-zigbuild`. macOS targets require the Apple SDK and linker.
 
 `tests/fixtures/parity/python.json` freezes Python outputs for every bundled skill and
 prompt, custom inheritance/globs/resources, representative Jinja templates and
@@ -68,7 +68,7 @@ launcher after setup succeeds. It never invokes the old Python environment.
 
 The repository skill lives at `.agents/skills/publish-release/SKILL.md`, with a
 Claude-compatible link. Publishing is a maintainer operation, not an installation
-step. It requires Go, Make, Bash, Git and authenticated GitHub CLI on the maintainer
+step. It requires Rust, Cargo, Go, Make, Bash, Git and authenticated GitHub CLI on the maintainer
 machine; none are included in the release downloads.
 
 1. Merge tested implementation and changelog changes to `main`.
@@ -77,7 +77,7 @@ machine; none are included in the release downloads.
 3. Commit the dated changelog section and leave an empty Unreleased section.
 4. Write release notes to a temporary Markdown file, then run:
    `make publish V=X.Y.Z NOTES=/absolute/path/notes.md YES=1`.
-5. Monitor `.github/workflows/release.yaml`. It checks tag/VERSION/README agreement, reruns the full gate, builds all four platforms, verifies
+5. Monitor `.github/workflows/release.yaml`. It checks the release version and tag, reruns the full gate, builds all four platforms, verifies
    checksums, retains draft notes, and publishes only the complete artifact set.
 
 Omit `YES=1` to prepare versions and run checks without committing or pushing.

@@ -1,26 +1,26 @@
-# Test layout
+# Tests
 
-- `integration/`: Go tests against the built executable, real terminals, release archives, installers, and Python-to-Go migration.
-- `fixtures/parity/python.json`: frozen compatibility outputs from the former Python runtime, read directly by Go tests.
+Run `make gate` from the repository root. The gate checks formatting, runs tests, and builds the executable.
+Linux integration tests package a release. Install the Rust musl target and musl compiler for the host architecture.
 
-Go unit tests live beside their packages in `internal/`. Release validation and
-publisher tests live in `scripts/release/`. Run `make gate` from the repository
-root for the complete suite; `make test-integration` builds the binary and runs
-the integration suite with the `integration` build tag and race detection.
+| Command | Coverage |
+| --- | --- |
+| `cargo test --locked --all-targets` | Rust commands, runtime functions, terminal screens, and release helper |
+| `make test-go` | Go reference tests, race detection, coverage, and static checks |
+| `make test-integration` | Built Rust executable, real terminals, Go comparisons, release archives, installation, and migration |
 
-Fixtures are reviewed test inputs. The Python implementation and capture tools
-have been removed; intended behavior changes need an explicit fixture review and
-focused Go regression tests. Screen tests cover responsive geometry, content,
-and interaction. Real-terminal integration copies only the binary into an
-isolated directory with an empty PATH and verifies Sync for all five agents.
-The Go migration tests preserve legacy launchers, custom skills, and history,
-including verified downloads and failures that must leave the launcher intact.
+Rust tests compare terminal cells with Go reference screens in `src/ui/testdata/`.
+The tests check text, geometry, colors, and styles at different terminal sizes.
+Integration tests in `tests/integration/` also run the executable in isolation and check skill installation for all five agents.
 
-Put optional visual exports under `test-results/`, for example:
+Go unit tests live beside the reference packages in `internal/`. Publisher tests live in `scripts/release/`.
+The file `tests/fixtures/parity/python.json` records outputs from the former Python runtime.
+Review changes to reference files with the corresponding behavior changes.
+
+To export Go reference screens, run the following command.
 
 ```sh
 ASHLEY_UI_EXPORT="$PWD/test-results/ui" go test ./internal/tui
 ```
 
-Binaries, archives, coverage output, generated skills, caches, and visual exports
-must remain untracked. `make clean` removes disposable build/test outputs.
+Use `make clean` to remove disposable build and test outputs.

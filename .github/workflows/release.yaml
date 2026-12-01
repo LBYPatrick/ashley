@@ -19,14 +19,11 @@ jobs:
       prerelease: ${{ steps.check.outputs.prerelease }}
     steps:
       - uses: actions/checkout@v7
-      - uses: actions/setup-go@v7
-        with:
-          go-version-file: go.mod
       - id: check
         env:
           TAG: ${{ github.ref_name }}
         run: |
-          version="$(go run ./scripts/release check "$TAG")"
+          version="$(cargo run --quiet --locked --bin ash-release -- check "$TAG")"
           echo "version=$version" >> "$GITHUB_OUTPUT"
           if [[ "$version" == *-* ]]; then
             echo "prerelease=true" >> "$GITHUB_OUTPUT"
@@ -40,8 +37,8 @@ jobs:
 
   package:
     needs: [version, gate]
-    runs-on: ubuntu-latest
-    timeout-minutes: 15
+    runs-on: ${{ matrix.platform == 'darwin' && 'macos-latest' || matrix.arch == 'arm64' && 'ubuntu-24.04-arm' || 'ubuntu-latest' }}
+    timeout-minutes: 25
     strategy:
       fail-fast: false
       matrix:
@@ -49,10 +46,16 @@ jobs:
         arch: [arm64, amd64]
     steps:
       - uses: actions/checkout@v7
-      - uses: actions/setup-go@v7
-        with:
-          go-version-file: go.mod
-          cache-dependency-path: go.sum
+      - name: Install the Intel macOS target
+        if: matrix.platform == 'darwin' && matrix.arch == 'amd64'
+        run: rustup target add x86_64-apple-darwin
+      - name: Install the static Linux target
+        if: matrix.platform == 'linux'
+        run: |
+          target="$(uname -m)-unknown-linux-musl"
+          rustup target add "$target"
+          sudo apt-get update
+          sudo apt-get install -y musl-tools
       - name: Build binary archive and checksum
         env:
           PLATFORM: ${{ matrix.platform }}

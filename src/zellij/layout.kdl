@@ -1,0 +1,6 @@
+layout {
+ pane focus=true name="Ctrl+B: d Detach / Search s Scroll | Drag Copy | Terminal Paste"
+ pane size=1 borderless=true {
+  plugin location="zellij:status-bar"
+ }
+}

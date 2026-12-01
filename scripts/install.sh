@@ -55,7 +55,7 @@ known_wrapper() {
     [[ -f "$1" ]] || return 1
     [[ "$(head -c 2 "$1")" == '#!' ]] || return 1
     # Match repository launcher commands without invoking an old runtime.
-    head -c 8192 "$1" | grep -Fqx -e 'exec uv run --project "$ASHLEY_ROOT" ash "$@"' -e 'exec "$ASHLEY_ROOT/build/ash-go" "$@"'
+    head -c 8192 "$1" | grep -Fqx -e 'exec uv run --project "$ASHLEY_ROOT" ash "$@"' -e 'exec "$ASHLEY_ROOT/build/ash-go" "$@"' -e 'exec "$ASHLEY_ROOT/build/ash" "$@"'
 }
 prepare_migration() {
     source_dir=""

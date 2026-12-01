@@ -5,7 +5,7 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Go-native_binary-00ADD8?logo=go&logoColor=white" alt="Go" />
+  <img src="https://img.shields.io/badge/Rust-native_binary-70472B?logo=rust&logoColor=white" alt="Rust" />
   <img src="https://img.shields.io/badge/version-1.8.0-blue" alt="Version" />
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-green" alt="License" /></a>
 </p>
@@ -27,10 +27,9 @@ Ashley provides 14 composable, production-ready skills that encode software engi
 
 ## Native binary
 
-Ashley ships as one Go executable for macOS and Linux on arm64 and amd64.
-Skills, components, and resources are embedded: users need no Go, Python, uv,
-or source checkout. Coding-agent CLIs and Zellij are installed automatically during full setup.
-The project stays open source; development and release tooling use Go.
+This branch builds Ashley as one Rust executable. The executable contains the skills, components, and resources.
+Full setup installs the coding agent CLIs and Zellij. Published installers download a release.
+To run this branch from its checkout, use `make build` and start `./build/ash`.
 
 Existing YAML settings, JSON preferences, SQLite history, and tmux sessions
 remain compatible. See [Migrating from Python](#migrating-from-python) for the
@@ -128,7 +127,7 @@ installer then performs the requested agent setup. Use `--skills-only --codex`
 to skip agent CLI installation, or `--binary-only` to skip subsequent setup
 while still preserving an existing skill installation.
 
-The installer also backs up and redirects recognized Python or Go wrappers
+The installer also backs up and redirects recognized checkout launchers
 that take precedence on PATH. An unwritable shadowing launcher produces an
 error before replacement and instructions to put the install directory first
 on PATH. Unrelated executables (including a system shell named `ash`) are never
@@ -150,7 +149,7 @@ bash scripts/migrate-python.sh --binary /path/to/ash --source ~/code/ashley
 
 Start a new shell (or run `hash -r`), then check `ash --version`, `ash history show`,
 and `ash list`. After verifying your custom skills and old history, you can
-remove the old checkout and its `.venv`; the Go installation no longer needs them.
+remove the old checkout and its `.venv`.
 Do not run the old checkout's `make uninstall`, which would remove the new links.
 To restore the previous launcher, retain its old checkout, remove the new
 launcher, and copy the saved `ash` back with `cp -Pp BACKUP/ash ~/.local/bin/ash`.
@@ -159,26 +158,26 @@ launcher, and copy the saved `ash` back with `cp -Pp BACKUP/ash ~/.local/bin/ash
 <summary>Build from source (developers)</summary>
 
 ```bash
-git clone https://github.com/LBYPatrick/ashley.git
-cd ashley
-make build           # Standalone executable: build/ash-go
-./build/ash-go --version
-make install         # Optional: install the CLI and skills
+make build
+./build/ash --version
+./build/ash
 ```
 
-Requires the Go version specified in `go.mod`, Make, and Bash. Dependencies download
-on the first build; all skill assets are embedded automatically. No Python or uv
-is needed. Cross-compile with Go's target variables:
+Run these commands from the checkout. Install Rust, Cargo, a C compiler, Make, and Bash on the build host.
+Cargo downloads dependencies during the first build. To build directly with Cargo, use `cargo build --release --locked --bin ash`.
+The default Cargo output is `target/release/ash`. Make copies the executable to `build/ash`.
+Use `make install` to install the local build and its skills.
+
+Use `GOOS`, `GOARCH`, and `BUILD_OUTPUT` to select a different target or output path.
 
 ```bash
 make build GOOS=linux GOARCH=arm64 BUILD_OUTPUT=build/ash-linux-arm64
-make build GOOS=windows GOARCH=amd64  # build/ash-go.exe
+make build GOOS=windows GOARCH=amd64  # build/ash.exe
 ```
 
-Without Make, `go build -o ash ./cmd/ash` builds directly from the repository root
-(use `-o ash.exe` on Windows). Full agent, hook, and Zellij workflows are supported
-on macOS and Linux; use WSL for those workflows on Windows. A successful Windows
-build does not imply native Windows support for Unix tools.
+Cross-compilation requires the Rust target and its linker. Use MinGW for the Windows GNU target.
+Use WSL for agent, hook, and Zellij workflows on Windows.
+For reference tests, install the Go version specified in `go.mod`. Use `make go-build` to build `build/ash-go`.
 
 </details>
 
@@ -857,18 +856,19 @@ ash --version                    Print version
 skills/             JSONC skill definitions
 components/         Reusable markdown instruction blocks
 res/                Code templates and reference docs
-cmd/ash/            Native executable entry point
-internal/           Go CLI, TUI, generation, sessions, history, and updates
-tests/integration/  Go binary, terminal, package, installer, and migration tests
+src/                Rust command line, terminal interface, and runtime
+src/ui/testdata/    Go reference screens for Rust interface tests
+cmd/ash/            Go reference executable entry point
+internal/           Go reference implementation and tests
+tests/integration/  Command, terminal, package, installer, and migration tests
 tests/fixtures/     Reviewed regression reference outputs
 scripts/release/    Packaging, version validation, and publishing
 scripts/dev/        Local development helpers
 docs/migration/     Migration acceptance and release parity checklist
 ```
 
-`assets.go` stays at the module root so Go can embed the shared skill sources
-directly, without a generated copy. Build outputs (`build/`, `dist/`, and
-`generated/`) and test caches are ignored; `make clean` removes them.
+The Rust build embeds the shared skill sources through `src/catalog/build.rs`.
+The Go reference embeds the same sources through `assets.go`.
 
 For new projects without an explicit stack, coding guidance selects Rust for
 edge workloads requiring extreme performance, Python for ML/data analytics when
@@ -918,12 +918,10 @@ operations, such as merging or OCR, can use suitable tools.
 ## Development
 
 ```bash
-git clone https://github.com/LBYPatrick/ashley.git
-cd ashley
 make build          # Build the standalone executable
 make generate       # Regenerate skills
 make test           # Run tests
-make format         # Format Go and check shell syntax
+make format         # Format Rust and Go and check shell syntax
 ```
 
 ### Makefile Targets
@@ -931,13 +929,13 @@ make format         # Format Go and check shell syntax
 | Target | Description |
 |--------|-------------|
 | `make help` | Show all targets |
-| `make build` | Build `build/ash-go`; supports `GOOS`, `GOARCH`, and `BUILD_OUTPUT` |
+| `make build` | Build `build/ash` with `GOOS`, `GOARCH`, and `BUILD_OUTPUT` |
 | `make install` | Build native CLI and install skills (`AGENT=claude\|codex\|grok\|opencode\|kilo\|both\|all`) |
 | `make uninstall` | Remove skills and CLI |
 | `make generate` | Regenerate skill markdown files |
 | `make list` | List skill definitions |
-| `make format` | Format Go and check shell syntax |
-| `make test` | Go unit/release tests, race/coverage/vet, and binary/terminal integration |
+| `make format` | Format Rust and Go and check shell syntax |
+| `make test` | Rust tests, Go reference checks, and binary and terminal integration tests |
 | `make clean` | Remove build outputs, release archives, generated skills, and test caches |
 | `make update` | Update an explicit developer checkout |
 | `make upgrade` | Detect + upgrade the agent CLIs (`AGENT=<agent key>`) |

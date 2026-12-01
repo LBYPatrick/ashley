@@ -3,6 +3,9 @@
 package main
 
 import (
+	"bufio"
+	"bytes"
+	"encoding/json"
 	"os"
 	"os/exec"
 	"path/filepath"
@@ -11,9 +14,23 @@ import (
 )
 
 func TestPublisher(t *testing.T) {
-	helper := filepath.Join(t.TempDir(), "version")
-	if out, err := exec.Command("go", "build", "-o", helper, ".").CombinedOutput(); err != nil {
-		t.Fatal(err, string(out))
+	build := exec.Command("cargo", "build", "--locked", "--bin", "ash-release", "--message-format=json")
+	build.Dir = "../.."
+	var diagnostics bytes.Buffer
+	build.Stderr = &diagnostics
+	output, err := build.Output()
+	if err != nil {
+		t.Fatalf("build release helper: %v\n%s", err, diagnostics.Bytes())
+	}
+	var helper string
+	for lines := bufio.NewScanner(bytes.NewReader(output)); lines.Scan(); {
+		var artifact struct{ Executable string }
+		if json.Unmarshal(lines.Bytes(), &artifact) == nil && artifact.Executable != "" {
+			helper = artifact.Executable
+		}
+	}
+	if helper == "" {
+		t.Fatal("Cargo did not report the release executable")
 	}
 	for _, tc := range []struct {
 		name   string
@@ -38,6 +55,8 @@ func TestPublisher(t *testing.T) {
 			}
 			put("scripts/release/publish.sh", string(script), 0755)
 			put("VERSION", "0.4.0\n", 0644)
+			put("Cargo.toml", "[package]\nname = \"ashley\"\nversion = \"0.4.0\"\n", 0644)
+			put("Cargo.lock", "version = 4\n[[package]]\nname = \"ashley\"\nversion = \"0.4.0\"\n", 0644)
 			put("README.md", badge("0.4.0"), 0644)
 			put("docs/migration/status.json", `{"feature":false}`, 0644)
 			notes := filepath.Join(dir, "notes with spaces.md")
@@ -59,11 +78,11 @@ case "$name" in
    diff) exit 1;;
   esac;;
  gh) if [[ "$1" == repo ]]; then echo https://github.com/example/ashley; fi;;
- go) [[ "$1" == run && "$2" == ./scripts/release ]]; shift 2; exec "$VERSION_HELPER" "$@";;
+ cargo) [[ "$1" == run && "$2" == --quiet && "$3" == --locked && "$4" == --bin && "$5" == ash-release && "$6" == -- ]]; shift 6; exec "$VERSION_HELPER" "$@";;
  make) exit "${FAIL_GATE:-0}";;
 esac
 `, 0755)
-			for _, name := range []string{"git", "gh", "go", "make"} {
+			for _, name := range []string{"git", "gh", "cargo", "make"} {
 				if err := os.Symlink("runner", filepath.Join(dir, "tools", name)); err != nil {
 					t.Fatal(err)
 				}
@@ -86,6 +105,9 @@ esac
 					t.Fatal(commands)
 				}
 				return
+			}
+			if !strings.Contains(commands, "git\tadd\tVERSION\tREADME.md\tCargo.toml\tCargo.lock") {
+				t.Fatal("release files were not staged", commands)
 			}
 			gate := strings.Index(commands, "make\tgate")
 			push := strings.Index(commands, "git\tpush\torigin\tmain")
