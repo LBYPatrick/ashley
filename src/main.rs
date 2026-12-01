@@ -51,6 +51,10 @@ fn run_skills(cmd: &mut Command) -> Result<(), String> {
 }
 fn dispatch(root: Option<&str>, name: &str, args: &[String]) -> Result<(), String> {
     match name {
+        "__runtime" if args.is_empty() => {
+            println!("rust");
+            Ok(())
+        }
         "help" => {
             print!("{HELP}");
             Ok(())

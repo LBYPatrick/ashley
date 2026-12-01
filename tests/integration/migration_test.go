@@ -6,6 +6,7 @@ import (
 	"context"
 	"encoding/json"
 	"os"
+	"os/exec"
 	"path/filepath"
 	"reflect"
 	"strings"
@@ -41,7 +42,7 @@ func TestMigrationPreservesDataAndWorksWithoutCheckout(t *testing.T) {
 	if isLink(dest) || read(t, dest) != read(t, binary) {
 		t.Fatal("launcher not replaced")
 	}
-	backups, _ := filepath.Glob(filepath.Join(s.home, ".ashley/migrations/python-to-go-*/ash"))
+	backups, _ := filepath.Glob(filepath.Join(s.home, ".ashley/migrations/ashley-to-rust-*/ash"))
 	if len(backups) != 1 || !isLink(backups[0]) {
 		t.Fatal("missing launcher backup", backups)
 	}
@@ -125,7 +126,7 @@ func TestMigrationRejectsInvalidInputWithoutReplacingLauncher(t *testing.T) {
 			if kind == "script" {
 				requireContains(t, out, "native Ashley release binary")
 			} else {
-				backups, _ := filepath.Glob(filepath.Join(s.home, ".ashley/migrations/python-to-go-*/ash"))
+				backups, _ := filepath.Glob(filepath.Join(s.home, ".ashley/migrations/ashley-to-rust-*/ash"))
 				if len(backups) == 0 {
 					t.Fatal("missing recovery backup")
 				}
@@ -158,19 +159,19 @@ func TestMigrationExplicitSourceAndUserOverrides(t *testing.T) {
 	if e != nil || !filepath.IsLocal(rel) {
 		t.Fatal("old source link retained")
 	}
-	backups, _ := filepath.Glob(filepath.Join(s.home, ".ashley/migrations/python-to-go-*/ash"))
+	backups, _ := filepath.Glob(filepath.Join(s.home, ".ashley/migrations/ashley-to-rust-*/ash"))
 	if len(backups) != 1 || read(t, backups[0]) != "old Python entrypoint" {
 		t.Fatal("missing original launcher backup")
 	}
 }
 
-func TestRemoteAutomaticallyMigratesPython(t *testing.T) {
+func TestRemoteAutomaticallyMigratesCheckout(t *testing.T) {
 	for _, mode := range []string{"symlink", "copied", "go", "binary-only", "corrupt", "protected"} {
 		t.Run(mode, func(t *testing.T) {
 			s, source, dest := legacyInstall(t)
 			copyFile(t, filepath.Join(root, "tests/integration/testdata/python-launcher.sh"), filepath.Join(source, "bin/ash"))
 			if mode == "go" {
-				copyFile(t, filepath.Join(root, "bin/ash"), filepath.Join(source, "bin/ash"))
+				write(t, filepath.Join(source, "bin/ash"), "#!/bin/bash\nexec \"$ASHLEY_ROOT/build/ash-go\" \"$@\"\n", 0755)
 			}
 			os.Chmod(filepath.Join(source, "bin/ash"), 0755)
 			archive := releaseArchive(t)
@@ -240,7 +241,7 @@ func TestRemoteAutomaticallyMigratesPython(t *testing.T) {
 			if read(t, filepath.Join(s.home, ".ashley/config.yaml")) != "custom: retained\n" {
 				t.Fatal("config changed")
 			}
-			backups, _ := filepath.Glob(filepath.Join(s.home, ".ashley/migrations/python-to-go-*/path-ash"))
+			backups, _ := filepath.Glob(filepath.Join(s.home, ".ashley/migrations/ashley-to-rust-*/path-ash"))
 			if len(backups) != 1 {
 				t.Fatal("missing PATH backup", backups)
 			}
@@ -252,7 +253,7 @@ func TestRemoteAutomaticallyMigratesPython(t *testing.T) {
 			// A native reinstall must not create another migration backup.
 			s.env["PATH"] = filepath.Dir(dest) + ":" + s.env["PATH"]
 			s.must("/bin/bash", filepath.Join(root, "scripts/remote-install.sh"), "--version", version, "--binary-only")
-			backups, _ = filepath.Glob(filepath.Join(s.home, ".ashley/migrations/python-to-go-*"))
+			backups, _ = filepath.Glob(filepath.Join(s.home, ".ashley/migrations/ashley-to-rust-*"))
 			if len(backups) != 1 {
 				t.Fatal("native reinstall migrated again", backups)
 			}
@@ -289,8 +290,119 @@ func TestAutomaticMigrationSkillFailureRetainsLauncherAndPreference(t *testing.T
 	if read(t, filepath.Join(s.home, ".ashley/prefs.json")) != prefs {
 		t.Fatal("failed migration changed preference")
 	}
-	backups, _ := filepath.Glob(filepath.Join(s.home, ".ashley/migrations/python-to-go-*/ash"))
+	backups, _ := filepath.Glob(filepath.Join(s.home, ".ashley/migrations/ashley-to-rust-*/ash"))
 	if len(backups) != 1 || !isLink(backups[0]) {
 		t.Fatal("missing recovery backup", backups)
+	}
+}
+
+func TestInstallersMigrateGoRelease(t *testing.T) {
+	goRelease := filepath.Join(t.TempDir(), "ash")
+	build := exec.Command("go", "build", "-trimpath", "-ldflags=-s -w", "-o", goRelease, "./cmd/ash")
+	build.Dir = root
+	if out, err := build.CombinedOutput(); err != nil {
+		t.Fatalf("build Go release: %v\n%s", err, out)
+	}
+	archive := releaseArchive(t)
+	script := filepath.Join(root, "scripts/remote-install.sh")
+	args := []string{script, "--version", version, "--binary-only"}
+	for _, location := range []string{"destination", "first on PATH", "offline", "local build"} {
+		t.Run(location, func(t *testing.T) {
+			s := newSandbox(t)
+			installerEnv(t, s, archive)
+			dest := filepath.Join(s.home, ".local/bin/ash")
+			old := dest
+			backupName := "ash"
+			if location == "first on PATH" {
+				old = filepath.Join(s.home, "go bin/ash")
+				backupName = "path-ash"
+			}
+			copyFile(t, goRelease, old)
+			s.env["PATH"] = filepath.Dir(old) + ":" + s.env["PATH"]
+			// A release with the same version must still migrate.
+			if s.must(old, "--version") != s.must(binary, "--version") {
+				t.Fatal("test releases report different versions")
+			}
+			// Seed actual Go skill links, preferences and SQLite history.
+			s.must(old, "install", "--codex", "--skills-only")
+			legacyDB(t, s)
+			// A leftover Python checkout belongs to an earlier installation.
+			write(t, filepath.Join(s.home, ".ashley/repo/skills/stale.jsonc"), "stale checkout", 0644)
+			config := filepath.Join(s.home, ".ashley/config.yaml")
+			write(t, config, "custom: retained\n", 0600)
+			skill := filepath.Join(s.home, ".codex/skills/personal/SKILL.md")
+			write(t, skill, "My own skill.\n", 0644)
+			prefs := filepath.Join(s.home, ".ashley/prefs.json")
+			originalPrefs, originalHistory := read(t, prefs), read(t, historyPath(s))
+			migrationArgs := args
+			switch location {
+			case "offline":
+				migrationArgs = []string{filepath.Join(root, "scripts/migrate-python.sh"), "--binary", binary}
+			case "local build":
+				migrationArgs = []string{filepath.Join(root, "scripts/dev/install-local.sh"), binary, filepath.Dir(dest)}
+			}
+			s.must("/bin/bash", migrationArgs...)
+			if s.must(old, "__runtime") != "rust\n" || s.must(dest, "__runtime") != "rust\n" {
+				t.Fatal("the installed command must select Rust at both locations")
+			}
+			if old != dest {
+				if target, e := os.Readlink(old); e != nil || target != dest {
+					t.Fatalf("unexpected PATH link %q: %v", target, e)
+				}
+			}
+			if read(t, prefs) != originalPrefs || read(t, historyPath(s)) != originalHistory ||
+				read(t, config) != "custom: retained\n" || read(t, skill) != "My own skill.\n" {
+				t.Fatal("migration changed Go user data")
+			}
+			checkSkills(t, s, []string{".codex"})
+			if exists(filepath.Join(s.home, ".ashley/skills/stale.jsonc")) {
+				t.Fatal("installer imported an unrelated checkout")
+			}
+			if exists(filepath.Join(s.home, ".claude/skills")) {
+				t.Fatal("migration configured an additional agent")
+			}
+			s.must("/bin/bash", args...)
+			backups, err := filepath.Glob(filepath.Join(s.home, ".ashley/migrations/ashley-to-rust-*"))
+			if err != nil || len(backups) != 1 {
+				t.Fatalf("expected one migration backup after reinstall, got %v: %v", backups, err)
+			}
+			if read(t, filepath.Join(backups[0], backupName)) != read(t, goRelease) {
+				t.Fatal("backup differs from the original Go release")
+			}
+		})
+	}
+	t.Run("offline candidate is Go", func(t *testing.T) {
+		s, _, dest := legacyInstall(t)
+		out, err := s.run("/bin/bash", filepath.Join(root, "scripts/migrate-python.sh"), "--binary", goRelease)
+		if err == nil || !isLink(dest) || exists(filepath.Join(s.home, ".ashley/migrations")) {
+			t.Fatalf("offline migration accepted Go or changed the Python installation: %s", out)
+		}
+	})
+	t.Run("download contains Go", func(t *testing.T) {
+		s, _, dest := legacyInstall(t)
+		installerEnv(t, s, releaseArchiveFrom(t, goRelease))
+		out, err := s.run("/bin/bash", args...)
+		if err == nil || !isLink(dest) || exists(filepath.Join(s.home, ".ashley/migrations")) {
+			t.Fatalf("installer accepted the wrong runtime or changed the Python installation: %s", out)
+		}
+	})
+}
+
+func TestRemoteLeavesUnrelatedNativeAshOnPATH(t *testing.T) {
+	s := newSandbox(t)
+	installerEnv(t, s, releaseArchive(t))
+	old := filepath.Join(s.home, "other bin/ash")
+	source := filepath.Join(t.TempDir(), "other.go")
+	write(t, source, "package main\nfunc main() { println(\"other command\") }\n", 0644)
+	build := exec.Command("go", "build", "-trimpath", "-o", old, source)
+	if out, err := build.CombinedOutput(); err != nil {
+		t.Fatalf("build other Go executable: %v\n%s", err, out)
+	}
+	original := read(t, old)
+	s.env["PATH"] = filepath.Dir(old) + ":" + s.env["PATH"]
+	out := s.must("/bin/bash", filepath.Join(root, "scripts/remote-install.sh"), "--version", version, "--binary-only")
+	requireContains(t, out, "Another executable is first on PATH")
+	if read(t, old) != original || isLink(old) || exists(filepath.Join(s.home, ".ashley/migrations")) {
+		t.Fatal("installer treated another native executable as Go Ashley")
 	}
 }

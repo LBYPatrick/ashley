@@ -4,11 +4,13 @@ set -euo pipefail
 version="${ASHLEY_VERSION:-}"
 install_dir="${ASHLEY_INSTALL_DIR:-$HOME/.local/bin}"
 repo="${ASHLEY_REPO:-LBYPatrick/ashley}"
+binary=""
 while [[ $# -gt 0 ]]; do
     case "$1" in
-        --version | --install-dir)
+        --version | --install-dir | --binary)
             [[ $# -ge 2 ]] || { echo "$1 requires a value" >&2; exit 1; }
             case "$1" in
+                --binary) binary="$2" ;;
                 --version) version="$2" ;;
                 --install-dir) install_dir="$2" ;;
             esac
@@ -19,7 +21,7 @@ while [[ $# -gt 0 ]]; do
             shift
             ;;
         --help)
-            echo "Usage: install.sh [--version X.Y.Z] [--install-dir DIR]"
+            echo "Usage: install.sh [--version X.Y.Z] [--binary LOCAL_RUST_EXECUTABLE] [--install-dir DIR]"
             exit 0
             ;;
         *) echo "Unknown option: $1" >&2; exit 1 ;;
@@ -44,6 +46,11 @@ native_launcher() {
         *) return 1 ;;
     esac
 }
+go_ashley_launcher() {
+    # The released Go binaries retain their main package path in Go build info.
+    # Inspect the file without running it or requiring the Go toolchain.
+    LC_ALL=C grep -aq $'path\tgithub[.]com/LBYPatrick/ashley/cmd/ash$' "$1"
+}
 legacy_checkout() {
     local resolved parent
     resolved="$(resolve_launcher "$1")" || return 1
@@ -65,9 +72,18 @@ prepare_migration() {
     if [[ -n "$path_launcher" ]]; then
         path_launcher="$(cd "$(dirname "$path_launcher")" && pwd -P)/$(basename "$path_launcher")"
     fi
-    local old detected migrate=false
+    local old detected migrate=false native_go=false
+    import_skills=false
     for old in "$launcher" "$path_launcher"; do
         [[ -n "$old" ]] || continue
+        if native_launcher "$old"; then
+            if go_ashley_launcher "$old"; then
+                migrate=true
+                native_go=true
+                if [[ "$old" != "$launcher" ]]; then shadow="$old"; fi
+            fi
+            continue
+        fi
         detected=""
         if [[ -L "$old" ]]; then detected="$(legacy_checkout "$old")"; fi
         if [[ -n "$detected" ]]; then
@@ -78,14 +94,15 @@ prepare_migration() {
             source_dir="$detected"
         fi
         if [[ -n "$detected" ]] || known_wrapper "$old"; then
+            import_skills=true
             migrate=true
             if [[ "$old" != "$launcher" ]]; then shadow="$old"; fi
         fi
     done
-    if [[ -e "$launcher" || -L "$launcher" ]] && ! native_launcher "$launcher"; then migrate=true; fi
-    if [[ -z "$source_dir" && ( "$migrate" == true || ! -e "$launcher" ) ]]; then
+    if [[ -e "$launcher" || -L "$launcher" ]] && ! native_launcher "$launcher"; then migrate=true; import_skills=true; fi
+    if [[ -z "$source_dir" && ( "$import_skills" == true || ( "$native_go" == false && ! -e "$launcher" ) ) ]]; then
         local parent="${ASHLEY_DIR:-$HOME/.ashley/repo}"
-        if [[ -d "$parent/skills" ]]; then source_dir="$(cd "$parent" && pwd -P)"; migrate=true; fi
+        if [[ -d "$parent/skills" ]]; then source_dir="$(cd "$parent" && pwd -P)"; migrate=true; import_skills=true; fi
     fi
     [[ "$migrate" == true ]] || return 0
     if [[ -n "$shadow" && ! -w "$(dirname "$shadow")" ]]; then
@@ -93,9 +110,9 @@ prepare_migration() {
         printf 'Put the install directory first on PATH before rerunning:\n  export PATH=%q:"$PATH"\n' "$install_dir" >&2
         exit 1
     fi
-    # Downloads and version validation have succeeded before any backups/writes.
+    # Validate the candidate before backing up the current installation.
     (umask 077; mkdir -p "$HOME/.ashley/migrations")
-    backup="$(mktemp -d "$HOME/.ashley/migrations/python-to-go-XXXXXX")"
+    backup="$(mktemp -d "$HOME/.ashley/migrations/ashley-to-rust-XXXXXX")"
     if [[ -e "$launcher" || -L "$launcher" ]]; then cp -Pp "$launcher" "$backup/ash"; fi
     if [[ -n "$shadow" ]]; then cp -Pp "$shadow" "$backup/path-ash"; fi
     printf 'Legacy source: %s\nLauncher: %s\nPATH launcher: %s\n' "$source_dir" "$launcher" "$shadow" > "$backup/origin.txt"
@@ -109,7 +126,7 @@ repair_migration_path() {
         mv -f "$stage/ash" "$shadow"
         rmdir "$stage"
     fi
-    if [[ -n "$path_launcher" && "$path_launcher" != "$launcher" && -z "$shadow" ]]; then
+    if [[ -n "$path_launcher" && "$path_launcher" != "$launcher" && -z "$shadow" && ! "$path_launcher" -ef "$launcher" ]]; then
         printf '  Another executable is first on PATH: %s\n  Prefer this installation: export PATH=%q:"$PATH"\n' "$path_launcher" "$install_dir"
     fi
     if [[ -n "$backup" ]]; then
@@ -128,39 +145,50 @@ case "$(uname -m)" in
     x86_64 | amd64) arch=amd64 ;;
     *) echo "Unsupported CPU architecture." >&2; exit 1 ;;
 esac
-if [[ -z "$version" ]]; then
-    latest="$(curl --retry 3 -fsSL -o /dev/null -w '%{url_effective}' "https://github.com/$repo/releases/latest")"
-    version="${latest##*/}"
-fi
-version="${version#v}"
-[[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+(-[a-z]+\.[0-9]+)?$ ]] || { echo "Invalid release version: $version" >&2; exit 1; }
-printf '\n  Ashley / Download\n\n  Version      %s\n  Platform     %s / %s\n  Downloading and verifying binary…\n' "$version" "$platform" "$arch"
-archive="ashley-$version-$platform-$arch.tar.gz"
-url="https://github.com/$repo/releases/download/v$version"
 tmp="$(mktemp -d)"
 candidate=""
 trap 'rm -rf "$tmp"; if [[ -n "$candidate" ]]; then rm -f "$candidate"; fi' EXIT
-# The bootstrap is commonly piped into bash, so detect the terminal on stderr.
-# Only the archive transfer has meaningful progress; metadata stays quiet.
-download_flags=(-fsSL)
-if [[ -t 2 ]]; then download_flags=(-fSL --progress-bar); fi
-curl --retry 3 "${download_flags[@]}" "$url/$archive" -o "$tmp/$archive"
-curl --retry 3 -fsSL "$url/$archive.sha256" -o "$tmp/$archive.sha256"
-(
-    cd "$tmp"
-    read -r expected checksum_file < "$archive.sha256"
-    [[ "$checksum_file" == "$archive" && "$expected" =~ ^[0-9a-fA-F]{64}$ ]] || { echo "Invalid checksum manifest" >&2; exit 1; }
-    if command -v sha256sum >/dev/null; then
-        actual="$(sha256sum "$archive")"
-    else
-        actual="$(shasum -a 256 "$archive")"
+if [[ -n "$binary" ]]; then
+    cp "$binary" "$tmp/ash"
+else
+    if [[ -z "$version" ]]; then
+        latest="$(curl --retry 3 -fsSL -o /dev/null -w '%{url_effective}' "https://github.com/$repo/releases/latest")"
+        version="${latest##*/}"
     fi
-    [[ "${actual%% *}" == "$expected" ]] || { echo "Checksum mismatch" >&2; exit 1; }
-)
-tar -xzf "$tmp/$archive" -C "$tmp" ash
+    version="${version#v}"
+    [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+(-[a-z]+\.[0-9]+)?$ ]] || { echo "Invalid release version: $version" >&2; exit 1; }
+    printf '\n  Ashley / Download\n\n  Version      %s\n  Platform     %s / %s\n  Downloading and verifying binary…\n' "$version" "$platform" "$arch"
+    archive="ashley-$version-$platform-$arch.tar.gz"
+    url="https://github.com/$repo/releases/download/v$version"
+    # The bootstrap is commonly piped into bash, so detect the terminal on stderr.
+    # Only the archive transfer has meaningful progress; metadata stays quiet.
+    download_flags=(-fsSL)
+    if [[ -t 2 ]]; then download_flags=(-fSL --progress-bar); fi
+    curl --retry 3 "${download_flags[@]}" "$url/$archive" -o "$tmp/$archive"
+    curl --retry 3 -fsSL "$url/$archive.sha256" -o "$tmp/$archive.sha256"
+    (
+        cd "$tmp"
+        read -r expected checksum_file < "$archive.sha256"
+        [[ "$checksum_file" == "$archive" && "$expected" =~ ^[0-9a-fA-F]{64}$ ]] || { echo "Invalid checksum manifest" >&2; exit 1; }
+        if command -v sha256sum >/dev/null; then
+            actual="$(sha256sum "$archive")"
+        else
+            actual="$(shasum -a 256 "$archive")"
+        fi
+        [[ "${actual%% *}" == "$expected" ]] || { echo "Checksum mismatch" >&2; exit 1; }
+    )
+    tar -xzf "$tmp/$archive" -C "$tmp" ash
+fi
 [[ -f "$tmp/ash" && ! -L "$tmp/ash" ]] || { echo "Archive does not contain an ash executable" >&2; exit 1; }
 chmod +x "$tmp/ash"
+native_launcher "$tmp/ash" && [[ "$("$tmp/ash" __runtime 2>/dev/null)" == rust ]] || {
+    echo 'Installation requires a Rust Ashley release.' >&2
+    exit 1
+}
 actual="$("$tmp/ash" --version)"
+if [[ -n "$binary" && -z "$version" ]]; then version="${actual#ashley }"; fi
+version="${version#v}"
+[[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+(-[a-z]+\.[0-9]+)?$ ]] || { echo "Invalid release version: $version" >&2; exit 1; }
 [[ "$actual" == "ashley $version" ]] || { echo "Downloaded binary version mismatch: $actual" >&2; exit 1; }
 case "${ASHLEY_AUTOMATED:-}" in
     1|true|yes) "$tmp/ash" __validate-automation ;;
@@ -169,9 +197,9 @@ mkdir -p "$install_dir"
 install_dir="$(cd "$install_dir" && pwd -P)"
 launcher="$install_dir/ash"
 [[ ! -d "$launcher" ]] || { echo "Launcher is a directory: $launcher" >&2; exit 1; }
-source_dir=""; shadow=""; backup=""; path_launcher=""
+source_dir=""; shadow=""; backup=""; path_launcher=""; import_skills=false
 if [[ "${ASHLEY_MIGRATION_STAGING:-}" != 1 ]]; then prepare_migration; fi
-if [[ -n "$backup" ]]; then
+if [[ "$import_skills" == true ]]; then
     # Snapshot only user skill data, never the checkout's .venv or live SQLite files.
     for directory in skills components res generated; do
         destination="$HOME/.ashley/$directory"

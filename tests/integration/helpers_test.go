@@ -171,6 +171,11 @@ func legacyDB(t *testing.T, s *sandbox) {
 }
 func releaseArchive(t *testing.T) string {
 	t.Helper()
+	return releaseArchiveFrom(t, binary)
+}
+
+func releaseArchiveFrom(t *testing.T, executable string) string {
+	t.Helper()
 	dir := t.TempDir()
 	name := fmt.Sprintf("ashley-%s-%s-%s.tar.gz", version, runtime.GOOS, runtime.GOARCH)
 	path := filepath.Join(dir, name)
@@ -180,7 +185,7 @@ func releaseArchive(t *testing.T) string {
 	}
 	gz := gzip.NewWriter(f)
 	tw := tar.NewWriter(gz)
-	for _, item := range []struct{ name, path string }{{"ash", binary}, {"LICENSE", filepath.Join(root, "LICENSE")}} {
+	for _, item := range []struct{ name, path string }{{"ash", executable}, {"LICENSE", filepath.Join(root, "LICENSE")}} {
 		data := read(t, item.path)
 		if err := tw.WriteHeader(&tar.Header{Name: item.name, Mode: 0755, Size: int64(len(data))}); err != nil {
 			t.Fatal(err)

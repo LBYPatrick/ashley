@@ -182,7 +182,15 @@ fn go_terminal_cells() {
             for (y, row) in reference.screens[scene].iter().enumerate() {
                 let mut x = 0;
                 for (style, txt) in row {
-                    for c in txt.chars() {
+                    let version_line;
+                    let expected_text = if txt.contains("<ver>") {
+                        let label = txt.trim_end().replace("<ver>", crate::VERSION.trim());
+                        version_line = format!("{label:<width$.width$}", width = txt.len());
+                        &version_line
+                    } else {
+                        txt
+                    };
+                    for c in expected_text.chars() {
                         let (g, a) = actual[y][x];
                         let expected = styles[*style].as_str();
                         if c != g || expected != a {

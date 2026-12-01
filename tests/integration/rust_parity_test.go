@@ -26,7 +26,7 @@ func TestRustCommandParity(t *testing.T) {
 		{"run"}, {"run", "--bad-option"}, {"pipe"}, {"sessions", "--list"},
 		{"history", "show"}, {"history", "stats"}, {"history", "show", "--json"},
 		{"agent"}, {"agent", "not-an-agent"}, {"agent", "codex"}, {"config", "extra"},
-		{"upgrade", "--all", "--check"}, {"install", "--check"}, {"update", "--version", "1.8.0", "--check"},
+		{"upgrade", "--all", "--check"}, {"install", "--check"}, {"update", "--version", version, "--check"},
 		{"update", "--help"}, {"update", "--check=maybe"}, {"update", "--branch"},
 		{"history", "show", "--help"}, {"sessions", "--help"}, {"sessions", "--json=false"},
 		{"__validate-automation"}, {"__setup-shell", "--check"},

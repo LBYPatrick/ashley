@@ -6,7 +6,7 @@
 
 <p align="center">
   <img src="https://img.shields.io/badge/Rust-native_binary-70472B?logo=rust&logoColor=white" alt="Rust" />
-  <img src="https://img.shields.io/badge/version-1.8.0-blue" alt="Version" />
+  <img src="https://img.shields.io/badge/version-2.0.0-blue" alt="Version" />
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-green" alt="License" /></a>
 </p>
 
@@ -32,7 +32,7 @@ Full setup installs the coding agent CLIs and Zellij. Published installers downl
 To run this branch from its checkout, use `make build` and start `./build/ash`.
 
 Existing YAML settings, JSON preferences, SQLite history, and tmux sessions
-remain compatible. See [Migrating from Python](#migrating-from-python) for the
+remain compatible. See [Migrating from Python or Go](#migrating-from-python-or-go) for the
 launcher replacement and custom-skill import procedure. Development and release
 commands are documented in [binary release development](docs/releases.md).
 
@@ -105,54 +105,45 @@ The installer asks which coding agent to set up. Skip the question with a flag:
 curl -fsSL .../remote-install.sh | bash -s -- --codex   # or --claude, --grok, --opencode, --kilo, --all
 ```
 
-### Migrating from Python
+<a id="migrating-from-python"></a>
 
-The normal remote installer automatically migrates Python installations; no separate migration command is needed:
+### Migrating from Python or Go
+
+When the Rust release is available, run the normal installer to migrate an existing Python or Go installation.
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/LBYPatrick/ashley/main/scripts/remote-install.sh \
-  | bash -s -- --version 1.1.0
+  | bash -s -- --version 2.0.0
 ```
 
-It finds the old checkout through launcher symlinks or `~/.ashley/repo`
-(`ASHLEY_DIR` is also supported), verifies the native release, and imports skill
-definitions, components, resources, and generated packages into `~/.ashley`.
-Existing user files win over imported files. Imported files remain local
-overrides of the embedded defaults, preserving customizations.
+For a source installation, run `make install` from this checkout. It uses the same migration procedure with the locally built executable.
 
-Before replacing the launcher, migration backs it up and moves existing agent
-skill links off the checkout using the native executable. This preservation step
-runs without Python, uv, dependency installation, or prompts. The normal remote
-installer then performs the requested agent setup. Use `--skills-only --codex`
-to skip agent CLI installation, or `--binary-only` to skip subsequent setup
-while still preserving an existing skill installation.
+For a downloaded release, the installer checks the archive checksum, version, and runtime before it replaces the launcher.
+It saves the previous launcher under `~/.ashley/migrations/ashley-to-rust-*`.
 
-The installer also backs up and redirects recognized checkout launchers
-that take precedence on PATH. An unwritable shadowing launcher produces an
-error before replacement and instructions to put the install directory first
-on PATH. Unrelated executables (including a system shell named `ash`) are never
-redirected. `--install-dir DIR` selects a custom destination.
+- **Standalone Go executable.** The Rust executable uses the existing skill directories, preferences, SQLite history, and session files directly.
+- **Python or Go checkout launcher.** The installer finds the checkout through the launcher or `~/.ashley/repo`. Set `ASHLEY_DIR` for a different checkout location. The installer copies missing skills, components, resources, and generated packages into `~/.ashley`. Existing user files take precedence. It then updates existing agent skill links.
+- **Launcher on PATH.** The installer can back up and redirect a recognized Ashley launcher that precedes the installation directory on PATH. If that launcher requires administrator permission, put the installation directory first on PATH and run the installer again. Unrelated commands such as the system shell `ash` keep their original paths.
 
-Backups live under `~/.ashley/migrations/python-to-go-*`. Settings, SQLite
-history, session logs, the old checkout/virtualenv, and shared Python/uv
-installations are retained. If verification or migration skill setup fails,
-the launcher stays unchanged; any imported files and backups remain available
-for inspection. Symlinked skill data is rejected rather than copied through.
-Subsequent native installs do not repeat migration.
+Use `--binary-only` to migrate the launcher and existing skills without additional agent setup.
+Use `--skills-only --codex` to set up the Codex skills without installing the agent CLI.
+Use `--install-dir DIR` to select a different installation directory.
 
-For offline or explicit-source recovery, the standalone compatibility helper
-is still available:
+For offline migration, supply a trusted Rust executable to the compatibility script.
+From this branch, build the executable first.
 
 ```bash
-bash scripts/migrate-python.sh --binary /path/to/ash --source ~/code/ashley
+make build
+bash scripts/migrate-python.sh --binary ./build/ash
 ```
 
-Start a new shell (or run `hash -r`), then check `ash --version`, `ash history show`,
-and `ash list`. After verifying your custom skills and old history, you can
-remove the old checkout and its `.venv`.
-Do not run the old checkout's `make uninstall`, which would remove the new links.
-To restore the previous launcher, retain its old checkout, remove the new
-launcher, and copy the saved `ash` back with `cp -Pp BACKUP/ash ~/.local/bin/ash`.
+Add `--source /path/to/checkout` to import skills from a specific checkout.
+A failed download or skill import leaves the previous launcher in place. Backups and any imported files remain available for inspection.
+
+Start a new shell. Run `ash --version`, `ash history show`, and `ash list` to check the installation.
+Keep the old checkout if you need to restore its launcher. An old checkout's `make uninstall` can remove current skill links.
+To restore a launcher, read `origin.txt` in the migration backup. Use `cp -Pp` to copy the saved launcher to its original path.
+Remove a replacement symlink before copying the saved launcher back to that path.
 
 <details>
 <summary>Build from source (developers)</summary>

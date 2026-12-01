@@ -37,32 +37,24 @@ Each package is `ashley-X.Y.Z-OS-ARCH.tar.gz`, containing `ash` and `LICENSE`.
 A matching `.tar.gz.sha256` verifies the downloaded archive. Assets are embedded
 from the source tree at compile time; no Python sources or checkout are needed.
 
-After a release exists:
+After publication, install the Rust release with the following command.
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/LBYPatrick/ashley/main/scripts/install.sh | bash
-# Explicit experimental release, without replacing the regular ash installation:
 curl -fsSL https://raw.githubusercontent.com/LBYPatrick/ashley/main/scripts/install.sh | \
-  bash -s -- --version 0.4.0-alpha.1 --install-dir "$HOME/.local/ashley-experimental/bin"
+  bash -s -- --version 2.0.0
 ```
 
-The prerelease version above is an example, not a currently published release.
-The installer defaults to the latest stable tag. `ASHLEY_VERSION`,
-`ASHLEY_INSTALL_DIR`, and `ASHLEY_REPO` provide equivalent configuration; a fork
-can set `ASHLEY_REPO=owner/repository`. A corrupt download or wrong binary version
-leaves the previous executable intact. The remote installer downloads release
-binaries; `make install` builds and copies a standalone executable locally.
+Without a version argument, the installer selects the latest stable tag. Use `--version` to select a published Rust prerelease.
+Use `ASHLEY_VERSION`, `ASHLEY_INSTALL_DIR`, and `ASHLEY_REPO` to set the version, installation directory, and release repository.
+The installer verifies the archive checksum, version, and Rust runtime before replacing the executable.
+Use `make build` to test a local build before publication.
 
-## Python migration rollout
+## Python and Go migration
 
-`scripts/remote-install.sh` automatically upgrades existing Python installations
-through the binary installer, including user skill import and launcher backups.
-The standalone `scripts/migrate-python.sh` remains an offline recovery option.
-Legacy Python tags have no binary assets. The migration command and offline
-`--binary` path are documented in the [README](../README.md#migrating-from-python).
-The script uses `ash install --legacy-root CHECKOUT --skills-only` to recognize
-links owned by that particular old checkout, import user files, and replace the
-launcher after setup succeeds. It never invokes the old Python environment.
+The remote installer backs up the previous Python or Go launcher.
+For checkout launchers, it imports missing user files and updates existing agent skill links before replacing the launcher.
+For standalone Go installations, the Rust executable uses the same data files.
+The offline helper accepts a locally built Rust executable. See [Migrating from Python or Go](../README.md#migrating-from-python-or-go).
 
 ## Publishing
 

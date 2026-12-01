@@ -7,6 +7,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [2.0.0] - 2026-11-30
+
+### Changed
+
+- Ashley now uses Rust for the command line, terminal interface, and agent sessions.
+- The installer migrates existing Python and Go installations to the Rust executable and retains user data.
+
 ## [1.8.0] - 2026-11-30
 
 ### Added
