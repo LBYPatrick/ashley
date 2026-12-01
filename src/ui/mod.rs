@@ -1,5 +1,6 @@
 mod activity;
 mod activity_view;
+mod agent_logos;
 mod compose;
 mod creator;
 mod data;
