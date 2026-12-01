@@ -302,44 +302,71 @@ fn saved_toast_preview_stays_in_place_while_browsing() {
 }
 
 #[test]
-fn accent_preview_uses_the_active_palette_color() {
+fn accent_preview_shows_both_palette_colors_in_the_summary_and_choices() {
+    fn foreground(style: &str) -> &str {
+        style
+            .split_once("38;2;")
+            .unwrap()
+            .1
+            .split_once(";48;2;")
+            .unwrap()
+            .0
+    }
+
     let mut model = load_settings();
-    (model.w, model.h) = (100, 32);
+    (model.w, model.h) = (40, 24);
     model.language = 0;
     model.first_run = false;
     model.prefs = json!({});
     model.settings_cursor = 2;
+    model.mono = false;
+    let (_, presets, labels) = settings::OPTIONS[2];
     for mode in ["dark", "light"] {
-        for preset in settings::OPTIONS[2].1 {
-            model.theme = json!({"mode":mode, "preset":preset});
-            model.mono = false;
-            let frame = model.view();
-            let rows = frame.cells();
-            let row = rows
-                .iter()
-                .find(|r| {
-                    r.iter()
-                        .map(|(ch, _)| *ch)
-                        .collect::<String>()
-                        .contains("Accent color")
-                        && r.iter().any(|(ch, _)| *ch == '█')
-                })
-                .unwrap();
-            let (_, ink) = row.iter().find(|(ch, _)| *ch == '█').unwrap();
-            let mut sample = frame::Frame::new(1, 1, &model.palettes, &model.theme, false);
-            sample.put(0, 0, "█", frame::Style::Accent);
-            let accent = sample.cells()[0][0].1;
-            let foreground = |style: &str| {
-                style
-                    .split_once("38;2;")
-                    .unwrap()
-                    .1
-                    .split_once(";48;2;")
-                    .unwrap()
-                    .0
-                    .to_owned()
+        for (i, &preset) in presets.iter().enumerate() {
+            let primary = match preset {
+                "ocean" => "blue",
+                "sunset" => "orange",
+                "grape" => "purple",
+                "forest" => "green",
+                solid => solid,
             };
-            assert_eq!(foreground(ink), foreground(accent), "{mode}-{preset}");
+            let expected = [primary, preset].map(|name| {
+                let theme = json!({"mode": mode, "preset": name});
+                let mut sample = frame::Frame::new(1, 1, &model.palettes, &theme, false);
+                sample.put(0, 0, "█", frame::Style::Accent);
+                foreground(sample.cells()[0][0].1).to_owned()
+            });
+
+            model.theme = json!({"mode": mode, "preset": preset});
+            for focus in [None, Some(i)] {
+                model.settings_choice = focus;
+                let frame = model.view();
+                let rows = frame.cells();
+                let label = if focus.is_some() {
+                    labels[i]
+                } else {
+                    "Accent color"
+                };
+                let row = rows
+                    .iter()
+                    .find(|row| {
+                        row.iter()
+                            .map(|(ch, _)| *ch)
+                            .collect::<String>()
+                            .contains(label)
+                            && row.iter().any(|(ch, _)| *ch == '█')
+                    })
+                    .unwrap();
+                let swatch = row
+                    .windows(2)
+                    .find(|pair| pair[0].0 == '█' && pair[1].0 == '█')
+                    .unwrap();
+                assert_eq!(
+                    [foreground(swatch[0].1), foreground(swatch[1].1)],
+                    expected,
+                    "{mode}-{preset}, field {label}",
+                );
+            }
         }
     }
 }

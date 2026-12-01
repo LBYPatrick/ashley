@@ -412,17 +412,32 @@ impl Model {
         Ok(())
     }
 
-    fn preview_style(&self, f: &mut Frame, group: usize, choice: usize, style: Style) -> Style {
+    fn draw_preview(
+        &self,
+        f: &mut Frame,
+        at: (usize, usize),
+        group: usize,
+        choice: usize,
+        style: Style,
+    ) {
+        let (x, y) = at;
         if group != 2 {
-            return style;
+            f.put(x, y, preview(group, choice), style);
+            return;
         }
-        let palette = format!("{}-{}", f.appearance(), OPTIONS[group].1[choice]);
-        f.control(
-            false,
-            false,
-            false,
-            self.palettes[palette]["accent"].as_str(),
-        )
+        let preset = OPTIONS[group].1[choice];
+        let base = match preset {
+            "ocean" => "blue",
+            "sunset" => "orange",
+            "grape" => "purple",
+            "forest" => "green",
+            _ => preset,
+        };
+        for (offset, tone) in [base, preset].iter().enumerate() {
+            let key = format!("{}-{tone}", f.appearance());
+            let ink = f.control(false, false, false, self.palettes[key]["accent"].as_str());
+            f.put(x + offset, y, "█", ink);
+        }
     }
 
     pub(super) fn settings(&self, f: &mut Frame) {
@@ -480,8 +495,7 @@ impl Model {
                     let mark_space = if show_mark { mark.width() + 1 } else { 0 };
                     f.line(x + 2, y, available - mark_space, label, style);
                     if show_mark {
-                        let ink = self.preview_style(f, group, choice, style);
-                        f.put(value_x - mark_space, y, mark, ink);
+                        self.draw_preview(f, (value_x - mark_space, y), group, choice, style);
                     }
                     f.line(
                         value_x,
@@ -505,8 +519,7 @@ impl Model {
                     let mark = preview(group, i);
                     let label = self.tr(OPTIONS[group].2[i]);
                     if !mark.is_empty() && width >= 6 + mark.width() + label.width() {
-                        let ink = self.preview_style(f, group, i, style);
-                        f.put(left, y, mark, ink);
+                        self.draw_preview(f, (left, y), group, i, style);
                         left += mark.width() + 1;
                     }
                     f.line(left, y, (x + width).saturating_sub(left + 3), label, style);
