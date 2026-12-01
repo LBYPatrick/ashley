@@ -83,10 +83,7 @@ class InstallTests(Sandbox):
         with tarfile.open(path) as tar:
             self.assertEqual(set(tar.getnames()), {"ash", "LICENSE"})
             self.assertEqual(
-                tar.extractfile("LICENSE").read(),
-                (ROOT / "LICENSE").read_bytes()
-                + b"\n"
-                + (ROOT / "LICENSE-Lobe-Icons").read_bytes(),
+                tar.extractfile("LICENSE").read(), (ROOT / "LICENSE").read_bytes()
             )
             info = tar.getmember("ash")
             self.assertTrue(info.isfile() and info.mode & 0o111)

@@ -16,8 +16,7 @@ mkdir -p dist
 staging="$(mktemp -d)"
 trap 'rm -rf "$staging"' EXIT
 ASHLEY_LINUX_ABI=musl bash scripts/dev/build-rust.sh "$platform" "$arch" "$staging/ash"
-# Older Ashley updaters accept only ash and LICENSE in an archive.
-{ cat LICENSE; echo; cat LICENSE-Lobe-Icons; } > "$staging/LICENSE"
+cp LICENSE "$staging/LICENSE"
 COPYFILE_DISABLE=1 tar -czf "dist/$archive" -C "$staging" ash LICENSE
 (
     cd dist

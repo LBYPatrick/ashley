@@ -222,77 +222,6 @@ fn check_responsive_settings() {
     assert_eq!(load_settings().prefs["toast_position"], "bottom-right");
 }
 
-fn check_agent_logo_controls() {
-    seed();
-    let mut model = load_settings();
-    model.language = 0;
-    (model.w, model.h) = (110, 34);
-    let frame = model.view();
-    let cells = frame.cells();
-    let braille = |ch: char| ('\u{2801}'..='\u{28ff}').contains(&ch);
-    let mut logos = Vec::new();
-    let choice_column = cells
-        .iter()
-        .find_map(|row| {
-            let text: String = row.iter().map(|(ch, _)| *ch).collect();
-            let (start, _) = text.rsplit_once("Coding agent")?;
-            start
-                .contains("Coding agent")
-                .then(|| start.chars().count())
-        })
-        .unwrap();
-    // The choice list is on the right. Each logo occupies two terminal rows.
-    let logo_rows: Vec<_> = cells
-        .iter()
-        .enumerate()
-        .filter_map(|(y, row)| {
-            let x = row
-                .iter()
-                .enumerate()
-                .skip(choice_column)
-                .find_map(|(x, (ch, _))| braille(*ch).then_some(x))?;
-            let pixels: String = row[choice_column..]
-                .iter()
-                .map(|(ch, _)| *ch)
-                .filter(|ch| ('\u{2800}'..='\u{28ff}').contains(ch))
-                .collect();
-            Some((x, y, pixels))
-        })
-        .collect();
-    let (_, keys, _) = settings::OPTIONS[0];
-    assert_eq!(logo_rows.len(), keys.len() * 2);
-    for (i, pair) in logo_rows.as_chunks::<2>().0.iter().enumerate() {
-        let (x, y, _) = pair[1];
-        assert_eq!(pair[0].1 + 1, y);
-        logos.push(format!("{}\n{}", pair[0].2, pair[1].2));
-        model
-            .mouse(MouseEventKind::Down(MouseButton::Left), x, y)
-            .unwrap();
-        assert_eq!(model.prefs["agent"], keys[i]);
-        assert_eq!(load_settings().agent, i);
-    }
-    logos.sort();
-    logos.dedup();
-    assert_eq!(logos.len(), keys.len());
-    model.w = 40;
-    model.h = 18;
-    press(&mut model, K::Enter);
-    let frame = model.view();
-    let cells = frame.cells();
-    let choices: Vec<String> = cells
-        .iter()
-        .map(|r| r.iter().map(|(ch, _)| *ch).collect())
-        .collect();
-    assert!(
-        choices
-            .iter()
-            .any(|line| line.contains("[KI] Kilo Code") && line.contains('✓'))
-    );
-    press(&mut model, K::Home);
-    press(&mut model, K::Enter);
-    assert_eq!(load_settings().agent, 0);
-}
-
 fn check_invalid_file() {
     seed();
     let mut model = load_settings();
@@ -333,7 +262,6 @@ fn settings_reset_actions() {
     check_narrow_mouse_controls();
     check_first_run();
     check_responsive_settings();
-    check_agent_logo_controls();
     check_invalid_file();
 }
 

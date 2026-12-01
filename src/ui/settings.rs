@@ -2,7 +2,6 @@ use super::frame::Style;
 use super::settings_reset::DEFAULTS;
 use super::{
     Model,
-    agent_logos::AGENT_LOGOS,
     data::*,
     frame::{Frame, Style::*},
 };
@@ -92,7 +91,7 @@ const LABELS: [&str; 7] = [
 // Keep the same symbol beside the saved value and its entry in the choice list.
 fn preview(group: usize, choice: usize) -> &'static str {
     match group {
-        0 => ["[CL]", "[CX]", "[GR]", "[OC]", "[KI]"][choice],
+        0 => "",
         1 => ["◐", "●", "○"][choice],
         2 => "██",
         3 => ["›_", "EN", "ZH", "KO", "JA", "VI"][choice],
@@ -119,32 +118,6 @@ struct Row {
     x: usize,
     y: usize,
     width: usize,
-    height: usize,
-}
-
-impl Row {
-    fn marks(self, group: usize, choice: usize, available: usize) -> [&'static str; 2] {
-        if group == 0 && self.height >= 2 && AGENT_LOGOS[choice][0].width() <= available {
-            AGENT_LOGOS[choice]
-        } else {
-            [preview(group, choice), ""]
-        }
-    }
-
-    fn draw_mark(
-        self,
-        f: &mut Frame,
-        left: usize,
-        marks: [&str; 2],
-        ink: Style,
-        background: Style,
-    ) {
-        f.put(left, self.y, marks[0], ink);
-        if !marks[1].is_empty() {
-            f.fill(self.x, self.y + 1, self.width, 1, background);
-            f.put(left, self.y + 1, marks[1], ink);
-        }
-    }
 }
 
 struct Layout {
@@ -172,7 +145,6 @@ impl Layout {
                 target: target(i),
                 x,
                 y: top + (i - first) * pitch,
-                height: pitch,
                 width,
             });
         }
@@ -322,7 +294,6 @@ impl Model {
                 target: Target::Back,
                 x,
                 y: layout.title.1,
-                height: 1,
                 width,
             });
         } else {
@@ -347,7 +318,6 @@ impl Model {
                 target,
                 x: left,
                 y: actions_y,
-                height: 1,
                 width: w,
             });
         }
@@ -409,7 +379,7 @@ impl Model {
         let Some(row) = layout
             .rows
             .iter()
-            .find(|r| (r.y..r.y + r.height).contains(&y) && (r.x..r.x + r.width).contains(&x))
+            .find(|r| r.y == y && (r.x..r.x + r.width).contains(&x))
         else {
             return Ok(());
         };
@@ -499,20 +469,19 @@ impl Model {
                     let label = self.tr(LABELS[group]);
                     let choice = self.selected_choice(group);
                     let value = self.tr(OPTIONS[group].2[choice]);
+                    let mark = preview(group, choice);
                     let space = width.saturating_sub(6);
                     let value_width = value
                         .width()
                         .min(space.saturating_sub(label.width().min(space * 3 / 5)));
                     let value_x = x + width.saturating_sub(value_width + 3);
                     let available = value_x.saturating_sub(x + 3);
-                    let marks =
-                        row.marks(group, choice, available.saturating_sub(label.width() + 1));
-                    let show_mark = available > label.width() + marks[0].width();
-                    let mark_space = if show_mark { marks[0].width() + 1 } else { 0 };
+                    let show_mark = !mark.is_empty() && available > label.width() + mark.width();
+                    let mark_space = if show_mark { mark.width() + 1 } else { 0 };
                     f.line(x + 2, y, available - mark_space, label, style);
                     if show_mark {
                         let ink = self.preview_style(f, group, choice, style);
-                        row.draw_mark(f, value_x - mark_space, marks, ink, style);
+                        f.put(value_x - mark_space, y, mark, ink);
                     }
                     f.line(
                         value_x,
@@ -533,12 +502,12 @@ impl Model {
                         f.put(x, y, "›", style)
                     }
                     let mut left = x + 2;
+                    let mark = preview(group, i);
                     let label = self.tr(OPTIONS[group].2[i]);
-                    let marks = row.marks(group, i, width.saturating_sub(6 + label.width()));
-                    if width >= 6 + marks[0].width() + label.width() {
+                    if !mark.is_empty() && width >= 6 + mark.width() + label.width() {
                         let ink = self.preview_style(f, group, i, style);
-                        row.draw_mark(f, left, marks, ink, style);
-                        left += marks[0].width() + 1;
+                        f.put(left, y, mark, ink);
+                        left += mark.width() + 1;
                     }
                     f.line(left, y, (x + width).saturating_sub(left + 3), label, style);
                     if selected {
