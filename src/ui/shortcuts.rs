@@ -129,7 +129,7 @@ impl Model {
             }
             "skills.sh" => split("esc Back  ↑↓ Move  enter Open / Submit"),
             "vibe" => split("enter Use skill  / Search  pgdn Preview  esc Back"),
-            "compose" => split("^R Start  ^N Name  ^S Skill  tab Options  esc Home"),
+            "compose" => split("tab Switch field  ^R Start  ^N Name  ^S Skill  esc Home"),
             "activity" => split(
                 "enter Attach/Resume  f Session filter  ↑↓ Move  / Search  ^F Scope  ^U Clear  n/p Pages  N Rename  l Log  c Copy ID  s Sort  r Refresh  i Metadata  K Stop  X Stop all  D Clean finished  d Delete  pgup/pgdown Preview  esc Back",
             ),
@@ -225,7 +225,7 @@ impl Model {
                 }
                 "compose" => {
                     b = split(
-                        "^R Start  ^N Name  ^S Skill  ^D Clear skill  tab/shift+tab Options  esc Home  ^P Commands",
+                        "tab Switch field  ^R Start  ^N Name  ^S Skill  ^D Clear skill  shift+tab Previous field  esc Home  ^P Commands",
                     );
                     b.push(match self.compose_focus {
                         0 => "enter New line",
@@ -418,7 +418,7 @@ impl Model {
             return vec![row];
         } else if self.is_session_page() {
             vec![bindings[0], "/ Search", "t Tabs"]
-        } else if self.screen == "settings" {
+        } else if matches!(self.screen.as_str(), "compose" | "settings") {
             let mut row = String::new();
             for hint in bindings {
                 let text = self.local_hint(hint);
@@ -807,6 +807,19 @@ impl Model {
 mod tests {
     use super::*;
     #[test]
+    fn new_run_shows_field_switch_on_first_footer_page() {
+        let mut model = Model::new(None, "compose");
+        model.language = 0;
+        for mode in ["standard", "full"] {
+            model.prefs = serde_json::json!({"shortcut_bar": mode});
+            for (w, h) in [(100, 30), (40, 24), (32, 12)] {
+                (model.w, model.h) = (w, h);
+                assert!(model.footer()[0].starts_with("tab Switch field"));
+            }
+        }
+    }
+
+    #[test]
     fn session_footer_sizes() {
         let mut model = Model::new(Some(env!("CARGO_MANIFEST_DIR")), "activity");
         model.language = 0;
@@ -858,7 +871,7 @@ mod tests {
                 0,
                 "",
                 false,
-                "3b48a8554a0e1851d0655618cf2d423aba0782455498f528601c0170241019e8",
+                "2062d3c51413b13839c20e9232b8ff1c5a9807b62384ae28fcb14d7e5acfb117",
             ),
             (
                 "narrow",

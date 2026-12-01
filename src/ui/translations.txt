@@ -316,3 +316,5 @@ Task	任务	작업	タスク	Tác vụ
 Run options	运行选项	실행 옵션	実行オプション	Tùy chọn chạy
 No skill	无技能	스킬 없음	スキルなし	Không dùng kỹ năng
 Changes save automatically.	更改会自动保存。	변경 사항을 자동으로 저장합니다.	変更は自動で保存されます。	Các thay đổi được lưu tự động.
+Switch field	切换字段	필드 전환	入力欄を切り替え	Chuyển trường
+Previous field	上一个字段	이전 필드	前の入力欄	Trường trước

@@ -14,7 +14,7 @@ New run
 ^N Name
 ^S Choose a skill
 ^D Clear skill
-tab Options
+tab Switch field
 enter Select or add a line
 
 Activity
