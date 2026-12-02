@@ -7,7 +7,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
-## [2.0.0] - 2026-11-30
+## [2.0.0] - 2026-12-01
 
 ### Added
 
@@ -15,6 +15,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- About shows the installed version, default agent, skill count, and project address. Click **Copy URL** or press `c` to copy the address.
+- Settings shows both colors in two-tone palettes. Saving a choice keeps the choice list open.
 - New Run and Settings adapt to wide, tall, and compact terminals. Resizing preserves the current task and selection.
 - The build and test suite no longer require the Go implementation or toolchain.
 - Ashley now uses Rust for the command line, terminal interface, and agent sessions.
