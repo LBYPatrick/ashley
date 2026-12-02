@@ -19,6 +19,12 @@ jobs:
       prerelease: ${{ steps.check.outputs.prerelease }}
     steps:
       - uses: actions/checkout@v7
+      - name: Restore Cargo dependencies
+        uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+        with:
+          shared-key: build-${{ runner.os }}-${{ runner.arch }}
+          cache-bin: false
+          save-if: 'false'
       - id: check
         env:
           TAG: ${{ github.ref_name }}
@@ -46,6 +52,12 @@ jobs:
         arch: [arm64, amd64]
     steps:
       - uses: actions/checkout@v7
+      - name: Restore Cargo dependencies
+        uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+        with:
+          shared-key: build-${{ runner.os }}-${{ runner.arch }}
+          cache-bin: false
+          save-if: 'false'
       - name: Install the Intel macOS target
         if: matrix.platform == 'darwin' && matrix.arch == 'amd64'
         run: rustup target add x86_64-apple-darwin
