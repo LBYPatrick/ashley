@@ -1,9 +1,9 @@
 #!/bin/bash
 set -euo pipefail
 cd "$(dirname "${BASH_SOURCE[0]}")"
-gofmt -w assets.go cmd internal scripts/release tests/integration
+cargo fmt
 bash -n tidy.sh
 while IFS= read -r -d '' script; do
     bash -n "$script"
 done < <(find scripts -type f -name '*.sh' -print0)
-echo "Go formatting and shell syntax checks complete."
+echo "Rust formatting and shell syntax checks complete."

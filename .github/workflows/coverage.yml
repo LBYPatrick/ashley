@@ -1,0 +1,27 @@
+name: coverage
+
+on:
+  push:
+    branches: [main, pl/exp-rust]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  coverage:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - name: Install Rust coverage tools
+        run: |
+          rustup component add llvm-tools-preview
+          cargo install --locked --version 0.9.2 cargo-llvm-cov
+      - run: scripts/dev/coverage.sh
+      - uses: actions/upload-artifact@v7
+        with:
+          name: rust-coverage
+          path: target/coverage/lcov.info
+          if-no-files-found: error

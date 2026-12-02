@@ -1,26 +1,28 @@
-# Test layout
+# Tests
 
-- `integration/`: Go tests against the built executable, real terminals, release archives, installers, and Python-to-Go migration.
-- `fixtures/parity/python.json`: frozen compatibility outputs from the former Python runtime, read directly by Go tests.
+Run `make gate` from the repository root. The gate checks formatting, builds Ashley, and runs the test suites.
 
-Go unit tests live beside their packages in `internal/`. Release validation and
-publisher tests live in `scripts/release/`. Run `make gate` from the repository
-root for the complete suite; `make test-integration` builds the binary and runs
-the integration suite with the `integration` build tag and race detection.
+| Command | Coverage |
+| --- | --- |
+| `cargo test --locked --all-targets` | Rust commands, session management, terminal cells, and release checks |
+| `make test-integration` | Standalone executable, installation, migration, packages, publisher, and terminal interactions |
 
-Fixtures are reviewed test inputs. The Python implementation and capture tools
-have been removed; intended behavior changes need an explicit fixture review and
-focused Go regression tests. Screen tests cover responsive geometry, content,
-and interaction. Real-terminal integration copies only the binary into an
-isolated directory with an empty PATH and verifies Sync for all five agents.
-The Go migration tests preserve legacy launchers, custom skills, and history,
-including verified downloads and failures that must leave the launcher intact.
+The integration suite uses Python 3.9 or later and the standard library. Each test uses a private home directory.
+The suite uses local fixtures for downloads and agents. Release publishing tests intercept Git and GitHub commands.
+Tests for Zellij, tmux, Mosh, and SSH use local sessions when the corresponding tools are available.
+Linux packaging tests require the native Rust musl target and compiler.
 
-Put optional visual exports under `test-results/`, for example:
+The tests compare command output with historical records in `tests/fixtures/parity/commands.json`.
+Placeholders represent paths, the temporary project name, and the Ashley version.
+The tests also use skill outputs in `tests/fixtures/parity/python.json`.
+Terminal snapshots in `src/ui/testdata/` record text, positions, colors, and styles.
+Review fixture changes with the behavior they describe.
 
-```sh
-ASHLEY_UI_EXPORT="$PWD/test-results/ui" go test ./internal/tui
-```
+## Rust coverage
 
-Binaries, archives, coverage output, generated skills, caches, and visual exports
-must remain untracked. `make clean` removes disposable build/test outputs.
+Install the coverage tools with `rustup component add llvm-tools-preview` and `cargo install --locked --version 0.9.2 cargo-llvm-cov`.
+Run `scripts/dev/coverage.sh` from the repository root.
+
+The script runs the Rust tests and measures the compiled program during command, pipeline, and terminal integration tests.
+It prints the line coverage and writes an LCOV report to `target/coverage/lcov.info`.
+The coverage workflow uploads this file as the `rust-coverage` artifact.

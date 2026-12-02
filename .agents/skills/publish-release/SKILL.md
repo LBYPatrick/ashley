@@ -33,8 +33,7 @@ LICENSE. End users must not need a checkout, Go, Python, or uv to run Ashley.
    and build result. If a publish step fails, inspect remote tag/release state
    before retrying; do not delete a published release or overwrite its tag.
 
-`make gate` runs Go formatting, workflow validation, Go regression/release tests,
-race/coverage/vet checks, frozen compatibility fixtures, builds, and binary,
-terminal, installer, and migration tests. Neither Python nor uv is required.
+`make gate` checks Rust formatting, shell syntax, and workflow definitions. It runs Rust tests and builds the executable.
+The integration suite uses Python 3 to test the executable, terminal, installer, and migration paths.
 
 Adding or editing this skill is not authorization to publish a release.

@@ -18,3 +18,7 @@ Thumbs.db
 
 # Logs
 *.log
+/target/
+
+# Local integration test cache
+__pycache__/

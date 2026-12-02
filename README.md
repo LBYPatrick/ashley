@@ -5,8 +5,8 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Go-native_binary-00ADD8?logo=go&logoColor=white" alt="Go" />
-  <img src="https://img.shields.io/badge/version-1.8.0-blue" alt="Version" />
+  <img src="https://img.shields.io/badge/Rust-native_binary-70472B?logo=rust&logoColor=white" alt="Rust" />
+  <img src="https://img.shields.io/badge/version-2.0.0-blue" alt="Version" />
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-green" alt="License" /></a>
 </p>
 
@@ -27,13 +27,12 @@ Ashley provides 14 composable, production-ready skills that encode software engi
 
 ## Native binary
 
-Ashley ships as one Go executable for macOS and Linux on arm64 and amd64.
-Skills, components, and resources are embedded: users need no Go, Python, uv,
-or source checkout. Coding-agent CLIs and Zellij are installed automatically during full setup.
-The project stays open source; development and release tooling use Go.
+This branch builds Ashley as one Rust executable. The executable contains the skills, components, and resources.
+Full setup installs the coding agent CLIs and Zellij. Published installers download a release.
+To run this branch from its checkout, use `make build` and start `./build/ash`.
 
 Existing YAML settings, JSON preferences, SQLite history, and tmux sessions
-remain compatible. See [Migrating from Python](#migrating-from-python) for the
+remain compatible. See [Migrating from Python or Go](#migrating-from-python-or-go) for the
 launcher replacement and custom-skill import procedure. Development and release
 commands are documented in [binary release development](docs/releases.md).
 
@@ -106,79 +105,70 @@ The installer asks which coding agent to set up. Skip the question with a flag:
 curl -fsSL .../remote-install.sh | bash -s -- --codex   # or --claude, --grok, --opencode, --kilo, --all
 ```
 
-### Migrating from Python
+<a id="migrating-from-python"></a>
 
-The normal remote installer automatically migrates Python installations; no separate migration command is needed:
+### Migrating from Python or Go
+
+When the Rust release is available, run the normal installer to migrate an existing Python or Go installation.
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/LBYPatrick/ashley/main/scripts/remote-install.sh \
-  | bash -s -- --version 1.1.0
+  | bash -s -- --version 2.0.0
 ```
 
-It finds the old checkout through launcher symlinks or `~/.ashley/repo`
-(`ASHLEY_DIR` is also supported), verifies the native release, and imports skill
-definitions, components, resources, and generated packages into `~/.ashley`.
-Existing user files win over imported files. Imported files remain local
-overrides of the embedded defaults, preserving customizations.
+For a source installation, run `make install` from this checkout. It uses the same migration procedure with the locally built executable.
 
-Before replacing the launcher, migration backs it up and moves existing agent
-skill links off the checkout using the native executable. This preservation step
-runs without Python, uv, dependency installation, or prompts. The normal remote
-installer then performs the requested agent setup. Use `--skills-only --codex`
-to skip agent CLI installation, or `--binary-only` to skip subsequent setup
-while still preserving an existing skill installation.
+For a downloaded release, the installer checks the archive checksum, version, and runtime before it replaces the launcher.
+It saves the previous launcher under `~/.ashley/migrations/ashley-to-rust-*`.
 
-The installer also backs up and redirects recognized Python or Go wrappers
-that take precedence on PATH. An unwritable shadowing launcher produces an
-error before replacement and instructions to put the install directory first
-on PATH. Unrelated executables (including a system shell named `ash`) are never
-redirected. `--install-dir DIR` selects a custom destination.
+- **Standalone Go executable.** The Rust executable uses the existing skill directories, preferences, SQLite history, and session files directly.
+- **Python or Go checkout launcher.** The installer finds the checkout through the launcher or `~/.ashley/repo`. Set `ASHLEY_DIR` for a different checkout location. The installer copies missing skills, components, resources, and generated packages into `~/.ashley`. Existing user files take precedence. It then updates existing agent skill links.
+- **Launcher on PATH.** The installer can back up and redirect a recognized Ashley launcher that precedes the installation directory on PATH. If that launcher requires administrator permission, put the installation directory first on PATH and run the installer again. Unrelated commands such as the system shell `ash` keep their original paths.
 
-Backups live under `~/.ashley/migrations/python-to-go-*`. Settings, SQLite
-history, session logs, the old checkout/virtualenv, and shared Python/uv
-installations are retained. If verification or migration skill setup fails,
-the launcher stays unchanged; any imported files and backups remain available
-for inspection. Symlinked skill data is rejected rather than copied through.
-Subsequent native installs do not repeat migration.
+Use `--binary-only` to migrate the launcher and existing skills without additional agent setup.
+Use `--skills-only --codex` to set up the Codex skills without installing the agent CLI.
+Use `--install-dir DIR` to select a different installation directory.
 
-For offline or explicit-source recovery, the standalone compatibility helper
-is still available:
+For offline migration, supply a trusted Rust executable to the compatibility script.
+From this branch, build the executable first.
 
 ```bash
-bash scripts/migrate-python.sh --binary /path/to/ash --source ~/code/ashley
+make build
+bash scripts/migrate-python.sh --binary ./build/ash
 ```
 
-Start a new shell (or run `hash -r`), then check `ash --version`, `ash history show`,
-and `ash list`. After verifying your custom skills and old history, you can
-remove the old checkout and its `.venv`; the Go installation no longer needs them.
-Do not run the old checkout's `make uninstall`, which would remove the new links.
-To restore the previous launcher, retain its old checkout, remove the new
-launcher, and copy the saved `ash` back with `cp -Pp BACKUP/ash ~/.local/bin/ash`.
+Add `--source /path/to/checkout` to import skills from a specific checkout.
+A failed download or skill import leaves the previous launcher in place. Backups and any imported files remain available for inspection.
+
+Start a new shell. Run `ash --version`, `ash history show`, and `ash list` to check the installation.
+Keep the old checkout if you need to restore its launcher. An old checkout's `make uninstall` can remove current skill links.
+To restore a launcher, read `origin.txt` in the migration backup. Use `cp -Pp` to copy the saved launcher to its original path.
+Remove a replacement symlink before copying the saved launcher back to that path.
 
 <details>
 <summary>Build from source (developers)</summary>
 
 ```bash
-git clone https://github.com/LBYPatrick/ashley.git
-cd ashley
-make build           # Standalone executable: build/ash-go
-./build/ash-go --version
-make install         # Optional: install the CLI and skills
+make build
+./build/ash --version
+./build/ash
 ```
 
-Requires the Go version specified in `go.mod`, Make, and Bash. Dependencies download
-on the first build; all skill assets are embedded automatically. No Python or uv
-is needed. Cross-compile with Go's target variables:
+Run these commands from the checkout. Install Rust, Cargo, a C compiler, Make, and Bash on the build host.
+Cargo downloads dependencies during the first build. To build directly with Cargo, use `cargo build --release --locked --bin ash`.
+The default Cargo output is `target/release/ash`. Make copies the executable to `build/ash`.
+Use `make install` to install the local build and its skills.
+
+Use `PLATFORM`, `ARCH`, and `BUILD_OUTPUT` to select a different target or output path.
 
 ```bash
-make build GOOS=linux GOARCH=arm64 BUILD_OUTPUT=build/ash-linux-arm64
-make build GOOS=windows GOARCH=amd64  # build/ash-go.exe
+make build PLATFORM=linux ARCH=arm64 BUILD_OUTPUT=build/ash-linux-arm64
+make build PLATFORM=windows ARCH=amd64  # build/ash.exe
 ```
 
-Without Make, `go build -o ash ./cmd/ash` builds directly from the repository root
-(use `-o ash.exe` on Windows). Full agent, hook, and Zellij workflows are supported
-on macOS and Linux; use WSL for those workflows on Windows. A successful Windows
-build does not imply native Windows support for Unix tools.
+Cross-compilation requires the Rust target and its linker. Use MinGW for the Windows GNU target.
+Use WSL for agent, hook, and Zellij workflows on Windows.
+The integration tests use Python 3 and its standard library.
 
 </details>
 
@@ -408,17 +398,29 @@ appearance setup never blocks starting work.
 | **Create** | Guided skill builder with preview and JSON editing | `ash create` |
 | **Stats** | Usage analytics (top skills, by agent) | `ash history stats` |
 | **Settings** | Default coding agent, theme & colour | Ctrl+5 |
-| **About Ashley** | Installed version, project address, and license | Home or `Ctrl+P` → About Ashley |
+| **About Ashley** | Installed version, supported agents, project address, and license | Home or `Ctrl+P` → About Ashley |
 
-Open **About Ashley** from Home or the command palette. Its version matches
-`ash --version`. Use arrow keys or the mouse wheel to scroll in small terminals.
+Open **About Ashley** from Home or the command palette. The header shows the installed version from `ash --version`.
+**Your installation** shows your default agent and the number of skills in your catalog.
+Wide windows show installation details beside the project and license. Narrow windows stack these sections.
+Click **Copy URL** or press `c` to copy the project URL. Use the arrow keys or the mouse wheel to scroll.
 
 The persistent navigation is **Ctrl+1 Home · Ctrl+2 New run · Ctrl+3 Activity · Ctrl+4 Library ·
 Ctrl+5 Settings** (`^1`–`^5` in the tab bar). The TUI enables enhanced keyboard
 reporting for terminals that support it. On older terminals that cannot distinguish
 Ctrl+number combinations, tap a tab or use `Ctrl+P`. `?` opens shortcut help outside text fields.
 
-Open **Settings** with `Ctrl+5` to change the **Shortcut bar**.
+Open **Settings** with `Ctrl+5`. Each preference shows its current value.
+Accent color includes six solid colors and four two-tone presets. Ocean, Sunset, Grape, and Forest show both colors in the swatch. Arrows show where notifications appear.
+The check mark identifies the saved choice.
+Wide windows show the choices beside the preference list. Tall windows show them below. Compact windows show one list at a time.
+Use the arrow keys to move. Press Enter to open the choices. Press Enter again to save the selected value. The choice list stays open. Press Esc or Left to return to the settings list.
+
+Press `r` (**Reset Item**) to restore the selected preference. For example, resetting **Accent color** restores Blue.
+Press `Shift+R` (**Reset All**) and confirm to restore all seven preferences.
+Ashley saves the new values immediately.
+
+Use **Shortcut bar** to choose which shortcuts appear.
 
 - **Standard** shows the main actions for the current page in one row. This is the default.
   In Activity, `N` names or renames a session, `K` stops the selected session, and `X` stops all sessions.
@@ -437,12 +439,11 @@ In **Language**, select **Terminal**, **English**, **简体中文**, **한국어
 or **Tiếng Việt**. Changes take effect immediately. **Terminal** uses the terminal
 language when Ashley supports it. Ashley uses English as the fallback.
 
-In **New run**, write a multiline task. `Ctrl+S` opens the searchable skill
-chooser; Enter selects a skill and returns to your draft. `Ctrl+D` removes the
-skill for a direct conversation. Tab moves between the task, agent, permissions,
-and Start; Enter changes an option, while Enter in the task inserts a newline.
-`Ctrl+R` launches using the options shown. Drafts and browser positions survive
-workspace navigation for the lifetime of the TUI.
+In **New run**, write the task in the editor. Wide windows show run options beside the editor. Tall windows show them below it.
+Tab moves through the task, agent, permissions, name, skill, and start button. Enter in the editor inserts a new line.
+Use the left and right arrows to change the agent or permissions.
+Press `Ctrl+S` to select a skill. Press `Ctrl+D` to remove it. Press `Ctrl+R` to start the run.
+The editor keeps your draft and cursor position when you resize the window.
 
 `Ctrl+N` names a draft; `Shift+N` renames a selected session or history entry.
 The CLI accepts `-n NAME` or `--name NAME`. Names are saved in the local SQLite
@@ -857,18 +858,16 @@ ash --version                    Print version
 skills/             JSONC skill definitions
 components/         Reusable markdown instruction blocks
 res/                Code templates and reference docs
-cmd/ash/            Native executable entry point
-internal/           Go CLI, TUI, generation, sessions, history, and updates
-tests/integration/  Go binary, terminal, package, installer, and migration tests
+src/                Rust command line, terminal interface, and runtime
+src/ui/testdata/    Terminal screen regression fixtures
+tests/integration/  Command, terminal, package, installer, and migration tests
 tests/fixtures/     Reviewed regression reference outputs
 scripts/release/    Packaging, version validation, and publishing
 scripts/dev/        Local development helpers
 docs/migration/     Migration acceptance and release parity checklist
 ```
 
-`assets.go` stays at the module root so Go can embed the shared skill sources
-directly, without a generated copy. Build outputs (`build/`, `dist/`, and
-`generated/`) and test caches are ignored; `make clean` removes them.
+The Rust build embeds the shared skill sources through `src/catalog/build.rs`.
 
 For new projects without an explicit stack, coding guidance selects Rust for
 edge workloads requiring extreme performance, Python for ML/data analytics when
@@ -918,12 +917,10 @@ operations, such as merging or OCR, can use suitable tools.
 ## Development
 
 ```bash
-git clone https://github.com/LBYPatrick/ashley.git
-cd ashley
 make build          # Build the standalone executable
 make generate       # Regenerate skills
 make test           # Run tests
-make format         # Format Go and check shell syntax
+make format         # Format Rust and check shell syntax
 ```
 
 ### Makefile Targets
@@ -931,13 +928,13 @@ make format         # Format Go and check shell syntax
 | Target | Description |
 |--------|-------------|
 | `make help` | Show all targets |
-| `make build` | Build `build/ash-go`; supports `GOOS`, `GOARCH`, and `BUILD_OUTPUT` |
+| `make build` | Build `build/ash` with `PLATFORM`, `ARCH`, and `BUILD_OUTPUT` |
 | `make install` | Build native CLI and install skills (`AGENT=claude\|codex\|grok\|opencode\|kilo\|both\|all`) |
 | `make uninstall` | Remove skills and CLI |
 | `make generate` | Regenerate skill markdown files |
 | `make list` | List skill definitions |
-| `make format` | Format Go and check shell syntax |
-| `make test` | Go unit/release tests, race/coverage/vet, and binary/terminal integration |
+| `make format` | Format Rust and check shell syntax |
+| `make test` | Rust tests and binary and terminal integration tests |
 | `make clean` | Remove build outputs, release archives, generated skills, and test caches |
 | `make update` | Update an explicit developer checkout |
 | `make upgrade` | Detect + upgrade the agent CLIs (`AGENT=<agent key>`) |

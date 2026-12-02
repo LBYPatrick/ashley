@@ -1,4 +1,6 @@
-# Go migration acceptance
+# Historical Python-to-Go migration acceptance
+
+This assessment describes the Go release. Paths and build commands below refer to that revision. [Go source at v1.8.0](https://github.com/LBYPatrick/ashley/tree/v1.8.0)
 
 The Go migration is complete and merged into `main`. Ashley's runtime is a
 standalone executable; the old Python runtime and development tooling have been

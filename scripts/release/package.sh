@@ -2,8 +2,9 @@
 # Build one self-contained release archive. No interpreter or checkout is shipped.
 set -euo pipefail
 cd "$(dirname "${BASH_SOURCE[0]}")/../.."
-platform="${1:-$(go env GOOS)}"
-arch="${2:-$(go env GOARCH)}"
+platform="${1:-$(uname -s | tr '[:upper:]' '[:lower:]')}"
+arch="${2:-$(uname -m)}"
+case "$arch" in x86_64) arch=amd64 ;; aarch64) arch=arm64 ;; esac
 case "$platform/$arch" in
     darwin/arm64 | darwin/amd64 | linux/arm64 | linux/amd64) ;;
     *) echo "Unsupported release platform: $platform/$arch" >&2; exit 1 ;;
@@ -14,7 +15,7 @@ archive="ashley-$version-$platform-$arch.tar.gz"
 mkdir -p dist
 staging="$(mktemp -d)"
 trap 'rm -rf "$staging"' EXIT
-CGO_ENABLED=0 GOOS="$platform" GOARCH="$arch" go build -trimpath -ldflags='-s -w' -o "$staging/ash" ./cmd/ash
+ASHLEY_LINUX_ABI=musl bash scripts/dev/build-rust.sh "$platform" "$arch" "$staging/ash"
 cp LICENSE "$staging/LICENSE"
 COPYFILE_DISABLE=1 tar -czf "dist/$archive" -C "$staging" ash LICENSE
 (

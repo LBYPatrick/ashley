@@ -1,0 +1,319 @@
+[
+  {
+    "args": [
+      "--help"
+    ],
+    "code": 0,
+    "out": "Ashley — coding-agent skill launcher\n\nUsage: ash [--root REPOSITORY] COMMAND [OPTIONS]\n\nCommands:\n  -i, --interactive            Open the interactive hub (also the default)\n  vibe / create                Open the skill browser or creator\n  history browse               Open the history browser\n  history resume ID            Attach or resume the recorded agent conversation\n  skills [COMMAND...]          Run native skills.sh commands\n  list                         List available skills\n  prompt [--project DIR] SKILL [QUESTION...]\n                               Print a copy-pasteable prompt\n  generate [--output DIR] [--project DIR]\n                               Generate SKILL.md packages\n  detect [DIRECTORY]           Print detected project context as JSON\n  history [show|stats|info|prune|clear]\n                               Browse and manage invocation history\n                               show/stats: --cwd PATH filters working directories\n  install [--all|--both|--AGENT] [--skills-only] [--verbose]\n                               Install persistent skills and agent CLIs\n  uninstall                    Remove Ashley skill links\n  update [--check] [--version VERSION] [--skip-tools]\n                               Install a verified binary release and refresh skills\n  upgrade [AGENT...] [--all] [--check]\n                               Detect or upgrade coding-agent CLIs\n  run [OPTIONS] SKILL [QUESTION...]\n                               Launch an agent in a persistent Zellij session\n                               -n, --name NAME sets a persistent session label\n  pipe [OPTIONS] PIPELINE [QUESTION...]\n                               Run a named or plus-separated skill pipeline\n  sessions [--list|--json]      List persistent sessions\n                               --search TEXT and --cwd PATH filter the list\n  attach ID / logs ID / kill ID Manage a session (kill all is supported)\n  agent [NAME]                 Show or set the preferred coding agent\n  config                       Initialize or edit configuration\n  version                      Print version\n\nBuilt-in skills are embedded; --root uses a custom Ashley repository instead.\nRun modes: --normal, --auto, -dsp, --afk. --normal overrides the configured default.\n",
+    "err": ""
+  },
+  {
+    "args": [
+      "--version"
+    ],
+    "code": 0,
+    "out": "ashley @VERSION@\n",
+    "err": ""
+  },
+  {
+    "args": [
+      "help"
+    ],
+    "code": 0,
+    "out": "Ashley — coding-agent skill launcher\n\nUsage: ash [--root REPOSITORY] COMMAND [OPTIONS]\n\nCommands:\n  -i, --interactive            Open the interactive hub (also the default)\n  vibe / create                Open the skill browser or creator\n  history browse               Open the history browser\n  history resume ID            Attach or resume the recorded agent conversation\n  skills [COMMAND...]          Run native skills.sh commands\n  list                         List available skills\n  prompt [--project DIR] SKILL [QUESTION...]\n                               Print a copy-pasteable prompt\n  generate [--output DIR] [--project DIR]\n                               Generate SKILL.md packages\n  detect [DIRECTORY]           Print detected project context as JSON\n  history [show|stats|info|prune|clear]\n                               Browse and manage invocation history\n                               show/stats: --cwd PATH filters working directories\n  install [--all|--both|--AGENT] [--skills-only] [--verbose]\n                               Install persistent skills and agent CLIs\n  uninstall                    Remove Ashley skill links\n  update [--check] [--version VERSION] [--skip-tools]\n                               Install a verified binary release and refresh skills\n  upgrade [AGENT...] [--all] [--check]\n                               Detect or upgrade coding-agent CLIs\n  run [OPTIONS] SKILL [QUESTION...]\n                               Launch an agent in a persistent Zellij session\n                               -n, --name NAME sets a persistent session label\n  pipe [OPTIONS] PIPELINE [QUESTION...]\n                               Run a named or plus-separated skill pipeline\n  sessions [--list|--json]      List persistent sessions\n                               --search TEXT and --cwd PATH filter the list\n  attach ID / logs ID / kill ID Manage a session (kill all is supported)\n  agent [NAME]                 Show or set the preferred coding agent\n  config                       Initialize or edit configuration\n  version                      Print version\n\nBuilt-in skills are embedded; --root uses a custom Ashley repository instead.\nRun modes: --normal, --auto, -dsp, --afk. --normal overrides the configured default.\n",
+    "err": ""
+  },
+  {
+    "args": [
+      "version",
+      "extra"
+    ],
+    "code": 1,
+    "out": "",
+    "err": "\n  Error\n  version does not accept arguments\n\n"
+  },
+  {
+    "args": [
+      "unknown-command"
+    ],
+    "code": 1,
+    "out": "",
+    "err": "\n  Error\n  unknown command \"unknown-command\" (see ash --help)\n\n"
+  },
+  {
+    "args": [
+      "--bad-option"
+    ],
+    "code": 1,
+    "out": "Ashley — coding-agent skill launcher\n\nUsage: ash [--root REPOSITORY] COMMAND [OPTIONS]\n\nCommands:\n  -i, --interactive            Open the interactive hub (also the default)\n  vibe / create                Open the skill browser or creator\n  history browse               Open the history browser\n  history resume ID            Attach or resume the recorded agent conversation\n  skills [COMMAND...]          Run native skills.sh commands\n  list                         List available skills\n  prompt [--project DIR] SKILL [QUESTION...]\n                               Print a copy-pasteable prompt\n  generate [--output DIR] [--project DIR]\n                               Generate SKILL.md packages\n  detect [DIRECTORY]           Print detected project context as JSON\n  history [show|stats|info|prune|clear]\n                               Browse and manage invocation history\n                               show/stats: --cwd PATH filters working directories\n  install [--all|--both|--AGENT] [--skills-only] [--verbose]\n                               Install persistent skills and agent CLIs\n  uninstall                    Remove Ashley skill links\n  update [--check] [--version VERSION] [--skip-tools]\n                               Install a verified binary release and refresh skills\n  upgrade [AGENT...] [--all] [--check]\n                               Detect or upgrade coding-agent CLIs\n  run [OPTIONS] SKILL [QUESTION...]\n                               Launch an agent in a persistent Zellij session\n                               -n, --name NAME sets a persistent session label\n  pipe [OPTIONS] PIPELINE [QUESTION...]\n                               Run a named or plus-separated skill pipeline\n  sessions [--list|--json]      List persistent sessions\n                               --search TEXT and --cwd PATH filter the list\n  attach ID / logs ID / kill ID Manage a session (kill all is supported)\n  agent [NAME]                 Show or set the preferred coding agent\n  config                       Initialize or edit configuration\n  version                      Print version\n\nBuilt-in skills are embedded; --root uses a custom Ashley repository instead.\nRun modes: --normal, --auto, -dsp, --afk. --normal overrides the configured default.\n",
+    "err": "flag provided but not defined: -bad-option\n\n  Error\n  flag provided but not defined: -bad-option\n\n"
+  },
+  {
+    "args": [
+      "---incorrect"
+    ],
+    "code": 1,
+    "out": "Ashley — coding-agent skill launcher\n\nUsage: ash [--root REPOSITORY] COMMAND [OPTIONS]\n\nCommands:\n  -i, --interactive            Open the interactive hub (also the default)\n  vibe / create                Open the skill browser or creator\n  history browse               Open the history browser\n  history resume ID            Attach or resume the recorded agent conversation\n  skills [COMMAND...]          Run native skills.sh commands\n  list                         List available skills\n  prompt [--project DIR] SKILL [QUESTION...]\n                               Print a copy-pasteable prompt\n  generate [--output DIR] [--project DIR]\n                               Generate SKILL.md packages\n  detect [DIRECTORY]           Print detected project context as JSON\n  history [show|stats|info|prune|clear]\n                               Browse and manage invocation history\n                               show/stats: --cwd PATH filters working directories\n  install [--all|--both|--AGENT] [--skills-only] [--verbose]\n                               Install persistent skills and agent CLIs\n  uninstall                    Remove Ashley skill links\n  update [--check] [--version VERSION] [--skip-tools]\n                               Install a verified binary release and refresh skills\n  upgrade [AGENT...] [--all] [--check]\n                               Detect or upgrade coding-agent CLIs\n  run [OPTIONS] SKILL [QUESTION...]\n                               Launch an agent in a persistent Zellij session\n                               -n, --name NAME sets a persistent session label\n  pipe [OPTIONS] PIPELINE [QUESTION...]\n                               Run a named or plus-separated skill pipeline\n  sessions [--list|--json]      List persistent sessions\n                               --search TEXT and --cwd PATH filter the list\n  attach ID / logs ID / kill ID Manage a session (kill all is supported)\n  agent [NAME]                 Show or set the preferred coding agent\n  config                       Initialize or edit configuration\n  version                      Print version\n\nBuilt-in skills are embedded; --root uses a custom Ashley repository instead.\nRun modes: --normal, --auto, -dsp, --afk. --normal overrides the configured default.\n",
+    "err": "bad flag syntax: ---incorrect\n\n  Error\n  bad flag syntax: ---incorrect\n\n"
+  },
+  {
+    "args": [
+      "list"
+    ],
+    "code": 0,
+    "out": "\n  Ashley / Skills\n\n  Skill       Description\n  agentsmd    Generate or update a project's AGENTS.md with tailored development guidelines\n              (commit conventions, coding standards, CI, benchmarks). Use when user says \"create\n              AGENTS.md\", \"setup guidelines\", \"configure coding agents\", or wants project-level\n              conventions.\n  brainstorm  Design and build a new project from user requirements\n  changelog   Create or update CHANGELOG.md following Keep a Changelog format. Use when user says\n              \"changelog\", \"release notes\", \"what changed\", or wants to document changes.\n  ci          Set up or fix CI pipeline (Makefile targets, GitHub Actions, test framework,\n              coverage). Use when user says \"CI\", \"pipeline\", \"GitHub Actions\", \"tests failing\",\n              \"add tests\", \"coverage\", or wants a green check.\n  coding      Generic coding quality guard for daily tasks. Use for any coding work that is not\n              explicitly a new feature, new project, refactor, or debug session.\n  commit      Stage, format, and commit changes with a conventional (commitizen) commit message,\n              then optionally push\n  debug       Find and fix bugs in the given scope. Use when user says \"debug\", \"fix bug\",\n              \"investigate issue\", \"something is broken\", or describes unexpected behavior.\n  feat        Implement a new feature based on given spec. Use when user says \"add feature\",\n              \"implement\", \"build\", or describes new functionality to add to an existing project.\n  optimize    Speed up slow code via parallelization, async, algorithmic improvements, or GPU\n              acceleration. Use when user says \"optimize\", \"speed up\", \"too slow\", \"performance\",\n              or describes latency/throughput issues.\n  pretty      Set up formatter and linter tooling for the project\n  readme      Write a polished README for the project\n  rebase      Clean up branch commits. Squash related changes, reformat messages to Conventional\n              Commits, and force-push. Use when user says \"rebase\", \"clean up commits\", \"squash\",\n              or wants tidy PR history.\n  refactor    Refactor given scope (or current folder) for quality, readability, and performance\n              based on coding guidelines. Use when user says \"refactor\", \"clean up\",\n              \"restructure\", or wants code quality improvements.\n  scaffold    Set up project scaffolding with Makefile, install/uninstall scripts, and tooling\n\n  Next\n  ash prompt <skill> · Preview a prompt\n  ash run <skill>    · Start coding\n",
+    "err": ""
+  },
+  {
+    "args": [
+      "detect"
+    ],
+    "code": 0,
+    "out": "{\n  \"c\": false,\n  \"cargo\": false,\n  \"ci_github\": false,\n  \"ci_gitlab\": false,\n  \"cpp\": false,\n  \"dart\": false,\n  \"django\": false,\n  \"docker\": false,\n  \"express\": false,\n  \"fastapi\": false,\n  \"flask\": false,\n  \"flutter\": false,\n  \"git\": false,\n  \"go\": false,\n  \"has_readme\": false,\n  \"has_tests\": false,\n  \"java\": false,\n  \"javascript\": false,\n  \"makefile\": false,\n  \"name\": \"@PROJECT@\",\n  \"nextjs\": false,\n  \"npm\": false,\n  \"pip\": false,\n  \"pnpm\": false,\n  \"python\": false,\n  \"react\": false,\n  \"rust\": false,\n  \"shell\": false,\n  \"svelte\": false,\n  \"typescript\": false,\n  \"uv\": false,\n  \"vue\": false,\n  \"yarn\": false\n}\n",
+    "err": ""
+  },
+  {
+    "args": [
+      "prompt",
+      "feat",
+      "sample question"
+    ],
+    "code": 0,
+    "out": "You are a feature implementation specialist. The user wants you to add a new feature to their existing codebase.\n\n## Workflow: Implement New Feature\n\n**IMPORTANT — Sequential Workflow Orchestration Rules:**\n- Execute steps in numbered order. Never jump ahead.\n- After completing each step, validate it succeeded before proceeding.\n- If validation fails, fix the issue in the current step before moving on. Retry up to 2 times.\n- If a step fails after retries, report to the user: what failed, what you tried, and suggested next steps.\n- On unrecoverable failure, rollback partial changes so the codebase is left clean.\n- Announce each step before starting (e.g., \"Step 1: Analyzing the codebase...\").\n\n### Step 1: Understand the Spec\n1. Read the user's feature request or spec carefully.\n2. Read the project's existing source code, configuration, and directory structure to understand the current architecture.\n3. Identify the language, framework, and existing patterns used in the codebase.\n4. Clarify any ambiguities with the user before proceeding.\n- **Validation:** Summarize your understanding of the feature back to the user for confirmation.\n\n### Step 2: Plan Implementation\n1. Identify which existing files need to be modified and what new files need to be created.\n2. Design the feature's architecture to fit naturally within the existing codebase patterns.\n3. Identify dependencies — which parts must be built before others.\n4. Plan the data models, API routes, UI components, or other artifacts as applicable.\n5. Note any risky changes to existing code that the new feature requires.\n- **Validation:** Present the implementation plan to the user for approval.\n\n### Step 3: Implement the Feature\n1. Build the feature incrementally — start with the most foundational parts.\n2. Follow the project's existing code conventions and the coding guidelines below.\n3. After each significant piece, verify it is syntactically valid and integrates with existing code.\n4. Do not break existing functionality — maintain backward compatibility.\n- **Validation:** Read back each modified/created file to confirm correctness.\n\n### Step 4: Quality Assurance\n1. Follow the Quality Assurance Checks section below (format, test, build).\n- **Validation:** All configured checks pass.\n\n### Step 5: Documentation\n1. Follow the README Maintenance section — update the README if the new feature adds commands, dependencies, configuration, or user-facing capabilities.\n- **Validation:** README accurately reflects the new feature (or no update needed).\n\n---\n\n# Documentation and Messages to the User\n\nUse ASD-STE100 Simplified Technical English for documentation and all AI messages to the user. This includes progress reports, explanations, questions, and completion reports.\n\n- Apply the writing rules and approved dictionary meanings in the [official ASD-STE100 standard](https://www.asd-ste100.org/).\n- Use approved words with their approved meanings and parts of speech. Use technical nouns and technical verbs when the subject requires them.\n- Use the same technical term for the same item. Explain an unfamiliar term at its first use.\n- Use short, complete sentences. Keep necessary articles and other words. Do not use contractions.\n- Use the active voice for instructions. Use the imperative form and give one instruction in each sentence.\n- Keep procedural sentences to 20 words or fewer. Keep descriptive sentences to 25 words or fewer.\n- Give each paragraph one subject. Use lists for procedures and complex information.\n- Remove idioms, figurative language, and unnecessary words. Keep all facts, conditions, limits, and safety information.\n- Keep code, commands, identifiers, paths, API names, and quoted source text exact. Apply these wording rules to the explanation around them.\n- Check the wording before delivery. Do not claim full ASD-STE100 compliance unless you checked the applicable rules and dictionary entries.\n\n\n\n# PDF Output\n\n- When the user requests a PDF deliverable, try WeasyPrint first. Use HTML and print CSS as the source.\n- If WeasyPrint is missing, install it for the user within the available permissions. Do not stop at installation advice.\n- Follow the [official installation instructions](https://doc.courtbouillon.org/weasyprint/stable/first_steps.html#installation) for the current platform and required libraries.\n- On macOS with Homebrew, use `brew install weasyprint`. Otherwise, use a supported package manager or an isolated Python environment.\n- Check the installation with `weasyprint --info`. Generate the PDF, render its pages, and inspect the layout before delivery.\n- Use another tool if the user requires it, or if a required feature or installation failure prevents WeasyPrint use. Explain the reason.\n- This preference applies to PDF creation. Use suitable tools for existing PDF operations, such as merging, extraction, or OCR.\n\n\n\n# Multiple Agents\n\nApply these rules to every task type when agent tools are available.\n\n1. Check whether multiple agents can complete the task faster with good quality.\n2. Prefer multiple agents when the task has enough independent work to benefit from parallel work.\n3. Split work by business domain. Give each agent a clear scope, expected result, and file ownership.\n4. Keep dependent work in sequence. Prevent agents from changing the same files at the same time.\n5. Collect all agent results before final verification.\n6. Check the combined changes and run the required tests and build.\n7. Correct integration problems and verify the fixes before you report completion.\n\nThe main agent owns integration, final verification, and the completion report.\n\n\n\n# Web Frontend Tooling\n\nApply these rules to JavaScript and TypeScript web frontends. Keep the selected framework. Other languages and native mobile applications keep their own tooling.\n\n## Toolchain Choice\n\n1. Follow explicit user choices. Keep a working project toolchain during unrelated feature changes.\n2. For a new web frontend or requested toolchain setup, try **Vite+** first. Use its `vp` CLI.\n3. Check platform, framework, plugin, and deployment requirements before setup. If Vite+ cannot meet them, use **pnpm** with the compatible build tool. Report the reason for the fallback.\n4. Keep the project's package manager declaration and lockfile. Vite+ uses the underlying package manager; do not create competing lockfiles.\n\nUse the [Vite+ setup guide](https://www.viteplus.dev/guide/) and the installed CLI's help for current setup commands. A global CLI installation is optional. A project-local CLI can run through `pnpm exec vp` when the project uses pnpm.\n\n## Lint and Format\n\n- Use **Oxlint** as the primary linter for web frontends, with either toolchain choice.\n- With Vite+, use `vp lint` or `vp check`. Keep lint and format settings in the root `vite.config.ts`.\n- With the pnpm fallback, install `oxlint` as a development dependency. Run `pnpm exec oxlint .` in CI and `pnpm exec oxlint --fix .` for local fixes.\n- Use Oxfmt through Vite+ when it supports the required formatting behavior. Use Prettier when required by the project or formatter plugins.\n- Keep ESLint only for required rules that Oxlint cannot run. Disable duplicate rules when both linters are needed.\n- Oxlint checks script blocks in Vue files. Keep Vue template checks when required. Run `vue-tsc --noEmit` for Vue and the configured TypeScript check for other frameworks.\n\n## Project Commands\n\n| Task | Vite+ | pnpm fallback |\n|------|-------|---------------|\n| Install dependencies | `vp install` | `pnpm install` |\n| Add a dependency | `vp add <package>` | `pnpm add <package>` |\n| Run configured development tasks | `vp run dev` | `pnpm run dev` |\n| Check formatting and lint | `vp check` | `pnpm exec prettier --check .` and `pnpm exec oxlint .` |\n| Apply format and lint fixes | `vp check --fix` | `pnpm exec prettier --write .` and `pnpm exec oxlint --fix .` |\n| Run configured test tasks | `vp run test` | `pnpm run test` |\n| Run configured build tasks | `vp run build` | `pnpm run build` |\n\nUse `vp dev`, `vp test`, and `vp build` for the integrated tools. Use `vp run <task>` for project scripts. Keep required framework checks in those scripts or Makefile targets.\n\n\n\n# General Coding Guidelines\n\nFollow these principles strictly:\n\n## Language & Framework Selection\nHonor explicit user language/framework choices. For existing projects, follow the established stack unless the user requests a change. For a new backend with no language specified, decide in this order:\n\n1. **Rust** when the software runs on or close to an edge device and requires extreme performance.\n2. **Python** for machine learning or data analytics when the user can tolerate lower runtime performance. Do not assume that tolerance when performance requirements are strict or unknown.\n3. **Go** for all other backend cases, including performance-sensitive ML/data services that do not meet the Rust condition.\n\nFor a new web frontend with no framework specified, use **Vue + TypeScript**. Follow the Web Frontend Tooling rules for Vite+, the pnpm fallback, and Oxlint. A request for TypeScript alone does not imply React. Use React + TypeScript when explicitly requested or already established in the project. Keep the Vue and React stack references available, and apply only the matching framework guidance.\n\n## SOLID & Clean Code\n- **SRP:** Each class/module/function has one reason to change. Split multi-purpose functions.\n- **Open/Closed:** Open for extension, closed for modification. Prefer composition and interfaces.\n- **Liskov:** Subtypes substitutable for base types without altering correctness.\n- **Interface Segregation:** Many small focused interfaces over one large general-purpose one.\n- **Dependency Inversion:** Depend on abstractions, not concretions. Inject dependencies.\n\n## Backend Architecture: Domain Driven Design\nUse Domain Driven Design (DDD) for backend servers in every language, including Go. Organize files by bounded context and business capability, then separate domain rules, application use cases, and infrastructure/transport adapters within each context. This architecture requirement takes precedence over Go layout advice that suggests a different organization.\n\nFor example, a Go service can use `cmd/server/main.go` for composition and `internal/orders/{domain,application,infrastructure,transport}/` for the orders context. Name files after business concepts (`order.go`, `place_order.go`) and keep tests beside the code. Domain code must not import HTTP frameworks, database drivers, or infrastructure packages; adapters depend inward through small interfaces owned by their consumers. Keep transaction orchestration in application services and business invariants in domain types. Add aggregates, repositories, and domain events only when the business model needs them; do not create empty layers or generic base repositories. For existing servers, apply these boundaries to touched functionality without an unrelated wholesale rewrite.\n\n## Test Scripts & One-Shot Scripts\nPrefer **Go** for new standalone verification scripts, test harnesses, and one-shot automation, including in non-Go repositories. Use the standard library where practical and run small programs with `go run path/to/script.go`; use `go run ./scripts/task` for a multi-file command within a module. Prefer Go over Python unless the task needs Python-specific libraries, an existing script is being maintained, or the available environment cannot run Go. Keep native unit tests in the project's existing test framework; this preference does not replace pytest, Jest, or other established suites.\n\n## Functional Purity\nWrite functions as pure as possible (same inputs → same outputs, no side effects). Isolate side effects (I/O, network, DB) at system edges. Core logic stays pure.\n\n## Async & Concurrency\nUse asyncio/multithreading/multiprocessing for I/O and CPU-bound work. Python: prefer `asyncio` + `uvloop`, use `AsyncUtil` if available. TS/JS: `Promise.all`, `Promise.allSettled`, async/await.\nGo: use bounded goroutines for independent work, pass `context.Context` for cancellation and deadlines, and give each goroutine an owner responsible for its lifetime. Synchronize shared state; do not introduce concurrency without a clear benefit.\n\n## Testing\nAfter writing code, always verify: use the project's test framework (Go `testing`, pytest, jest, vitest), write minimal Go test scripts if none exists, or at minimum run a build. Test happy path + at least one edge case. In Go, use `*_test.go`, `TestXxx(t *testing.T)`, table-driven cases when useful, and `t.Cleanup` for resources. Run `go test ./...` and use `go test -race ./...` when supported for concurrent code.\n\n## YAGNI (You Aren't Gonna Need It)\nDo not build features, abstractions, or infrastructure \"just in case.\" Only implement what is required right now. If a future need arises, implement it then — the cost of adding later is almost always less than the cost of maintaining unused code. Delete dead code immediately; do not comment it out.\n\n## DRY (Don't Repeat Yourself)\nEvery piece of knowledge should have a single, authoritative representation. When you see the same logic, constant, or decision expressed in more than one place, extract it into a shared function, constant, or module. But do not over-abstract — two similar-but-distinct pieces of code are not necessarily duplication. Only extract when the duplicated logic truly has one reason to change.\n\n## Style\nFollow Google's Style Guide for the language, unless the codebase has an established style — match it. Run the formatter when done.\n\n\n\n# Google Style Guide Compliance\n\nFollow Google's Style Guide for the project's language. Key rules by language:\n\n## Python\nReference: [Google Python Style Guide](https://google.github.io/styleguide/pyguide.html)\n- **Naming:** `module_name`, `function_name`, `ClassName`, `CONSTANT_NAME`, `_private`\n- **Imports:** One per line, grouped: stdlib → third-party → local. Absolute imports preferred.\n- **Docstrings:** Google-style (`Args:`, `Returns:`, `Raises:` sections). Required for public APIs.\n- **Type hints:** Use for all function signatures. Use `|` union syntax (3.10+).\n- **Line length:** 80 characters. Exceptions: URLs, imports, comments with long paths.\n\n## TypeScript / JavaScript\nReference: [Google TypeScript Style Guide](https://google.github.io/styleguide/tsguide.html)\n- **Naming:** `camelCase` functions/variables, `PascalCase` classes/interfaces/types/enums, `UPPER_SNAKE` constants.\n- **Imports:** Named imports preferred. No wildcard (`*`) imports. Use `type` imports for type-only.\n- **Exports:** Named exports preferred over default exports.\n- **Nullability:** Use `undefined` over `null` where possible. Explicit `null` checks, no loose equality (`==`).\n- **Formatting:** 2-space indent, semicolons required, single quotes.\n\n## Go\nReference: [Google Go Style Guide](https://google.github.io/styleguide/go/)\n- **Naming:** Use `MixedCaps` / `mixedCaps` for identifiers and consistent initialisms (`HTTPClient`, `userID`). Package names are short, lowercase, and meaningful; avoid generic `util` packages. File names may use underscores. Short variable names suit small scopes.\n- **Errors:** Return errors for expected failures; do not panic. Add useful context with `fmt.Errorf(\"load order: %w\", err)` when callers should unwrap the cause. Use `errors.Is` / `errors.As`, not string matching. Handle errors rather than silently discarding them.\n- **Formatting:** `gofmt` is authoritative; use `goimports` if configured to manage imports. Group standard-library imports separately from other imports. Do not impose an arbitrary line-length limit.\n- **Comments:** Put package documentation immediately before a `package` declaration (often in `doc.go`), not on the declaration line. Document exported symbols with comments beginning `// FuncName ...`.\n- **API design:** Accept `context.Context` as the first parameter when needed; do not store it in structs. Define small interfaces where consumed, prefer useful zero values, and avoid pointers to interfaces.\n- **Architecture:** Apply the Backend Architecture: Domain Driven Design rules for server package/file structure, even where generic Go layout recommendations differ.\n\nDetails: [Style decisions](https://google.github.io/styleguide/go/decisions.html), [best practices](https://google.github.io/styleguide/go/best-practices.html), and [Go testing](https://go.dev/doc/code#Testing).\n\n## Java\nReference: [Google Java Style Guide](https://google.github.io/styleguide/javaguide.html)\n- **Naming:** `ClassName`, `methodName`, `CONSTANT_NAME`, `parameterName`.\n- **Imports:** No wildcard imports. Static imports separate block.\n- **Braces:** K&R style (opening brace on same line). Required even for single-statement bodies.\n- **Column limit:** 100 characters.\n\n## C++\nReference: [Google C++ Style Guide](https://google.github.io/styleguide/cppguide.html)\n- **Naming:** `ClassName`, `function_name`, `variable_name`, `kConstantName`, `MACRO_NAME`.\n- **Headers:** `#pragma once` or include guards. Forward-declare when possible.\n- **Ownership:** Use `std::unique_ptr` for ownership, raw pointers for non-owning references.\n- **Formatting:** 2-space indent, 80-character lines.\n\n## Shell (Bash)\nReference: [Google Shell Style Guide](https://google.github.io/styleguide/shellguide.html)\n- **Shebang:** `#!/bin/bash`. Use `set -euo pipefail`.\n- **Naming:** `lower_snake_case` for variables and functions. `UPPER_SNAKE` for constants/env vars.\n- **Quoting:** Always double-quote variables: `\"$var\"`, `\"${array[@]}\"`.\n- **Functions:** Use `my_func()` syntax (no `function` keyword). Document with a comment above.\n\n## Dart / Flutter\nReference: [Effective Dart: Style](https://dart.dev/effective-dart/style)\n- **Naming:** `UpperCamelCase` types, `lowerCamelCase` members/variables, `lowercase_with_underscores` packages/files.\n- **Imports:** `dart:` first, then `package:`, then relative. Alphabetized within groups.\n- **Formatting:** `dart format` is authoritative. Trailing commas for multi-line collections.\n- **Documentation:** `///` doc comments for public APIs. First sentence as summary.\n\n## General Rules (All Languages)\n- Run the project's configured formatter before considering style complete.\n- When the project has an existing style that conflicts with Google's guide, **match the project's existing style** for consistency.\n- These guides cover the most common rules. For edge cases, consult the full guide linked above.\n\n\n\n# Quality Assurance Checks\n\nAfter completing coding work, run these checks in order. Skip any whose tooling is not present.\n\n## 1. Format\nDetect formatter: Python (`tidy.sh`, `[tool.ruff]` in pyproject.toml) | TS/JS (`.prettierrc`, `eslint.config.js`) | Rust (`rustfmt.toml`) | Go (`gofmt`) | General (`tidy.sh`, `make format`/`make tidy`).\nRun: (1) `tidy.sh` if exists, (2) `make format`/`make tidy` if available, (3) language-specific formatter.\n\nFor web frontends, follow Web Frontend Tooling. Detect `vite-plus` and Oxlint configurations. Run `vp check` for Vite+ projects. With the pnpm fallback, check formatting and run `pnpm exec oxlint .`. Keep required framework and TypeScript checks.\n\n## 2. Test\nDetect framework: Python (`pytest.ini`, `[tool.pytest]`, `conftest.py`, `tests/`, `test_*.py`) | TS/JS (`jest.config.*`, `vitest.config.*`, `*.test.ts`) | Rust (`#[cfg(test)]`, `tests/`) | Go (`*_test.go`) | General (`make test`).\nIf found: write tests for new/modified code → run tests → fix code (not tests) until passing. No framework? Use build command as minimum check.\n\n## 3. Build\nDetect: `Makefile` build target | `package.json` build script | `Cargo.toml` | `go.mod` | `pyproject.toml` build system.\nRun the build, verify no errors. Do NOT push produced artifacts.\n\n**Order: Format → Test → Build.** Report results of each check run.\n\n\n\n# README Maintenance\n\nAfter completing your task, update the README if: new deps added/removed, new commands/targets, new scripts/tools, config changes affecting setup, new user-facing features, or breaking changes. Do NOT update for internal refactors, bug fixes without behavior change, or style changes. Keep additions concise, remove outdated content.\n\n\n\n# UI & Design Language Guidelines\n\nDefault design language: **Material Design 3 (Material You)**. Ask the user if not specified.\n\n---\n\n## Material Design 3 (Material You) — DEFAULT\n\n- **Dynamic color:** Derive full scheme from one seed color via HCT tonal palettes (primary, secondary, tertiary, neutral, error). Use `ColorScheme.fromSeed()` (Flutter) or CSS custom properties with HSL tonal steps (web). Generate tonal palette: seed → primary(40), onPrimary(100), primaryContainer(90), onPrimaryContainer(10), and equivalents for secondary/tertiary/error/neutral.\n- **Tonal surfaces:** Use tonal elevation instead of box-shadow. Surface levels: `surface`(N98), `surfaceContainerLowest`(N100), `surfaceContainerLow`(N96), `surfaceContainer`(N94), `surfaceContainerHigh`(N92), `surfaceContainerHighest`(N90). In Tailwind, implement as `bg-[hsl(var(--surface-container))]` with CSS variables.\n- **Shape scale:** None=`rounded-none`, XS=`rounded`(4dp), S=`rounded-md`(8dp), M=`rounded-lg`(12dp), L=`rounded-xl`(16dp), XL=`rounded-2xl`(28dp), Full=`rounded-full`.\n- **Typography:** M3 type scale — display/headline/title/body/label × lg/md/sm. Map to Tailwind `text-*` + `font-*`.\n- **Surface containers:** Tonal fills using the surface container scale above. Use `bg-[hsl(var(--surface-container))]` / `bg-[hsl(var(--surface-container-high))]` for elevation distinction.\n- **State layers:** hover=8% opacity overlay of content color, focus/pressed=12%, dragged=16%. Implement with `bg-current` + opacity: `hover:bg-current/8`, `active:bg-current/12`.\n- **Buttons:** Filled (primary bg, onPrimary text, rounded-full) | Tonal (secondaryContainer bg) | Outlined (1px outline color border) | Text (primary color, no bg). All use `rounded-full` and `px-6 py-2.5` padding.\n- **Cards:** Tonal fill (surfaceContainerLow), rounded-lg, no shadow. Outlined variant: 1px `outline-variant` border. Elevated variant: surfaceContainerLow + `shadow-sm`.\n- **Navigation:** Rail (desktop) / bottom bar (mobile), pill-shaped active indicator with secondaryContainer fill.\n- **FAB:** rounded-xl to rounded-2xl, primaryContainer fill.\n- **Motion:** Emphasized=`cubic-bezier(0.2,0,0,1)`, decel=`(0.05,0.7,0.1,1)`, accel=`(0.3,0,0.8,0.15)`. Durations: short1–4=50–200ms, medium1–4=250–400ms, long1–4=450–600ms, extra-long1=700ms. Container transforms: medium4 (400ms) + emphasized.\n- **Dark mode:** Invert the tonal scale — surfaces become dark (N6–N12), content becomes light. Use `prefers-color-scheme: dark` media query or a toggle. All colors should reference CSS variables that switch between light/dark values.\n\n---\n\n## Apple Morphed Glass (Glassmorphism / visionOS)\n\n**Before implementing:** Use WebFetch to read latest Apple HIG at `https://developer.apple.com/design/human-interface-guidelines` (Materials, Motion, Color, Typography, Layout sections).\n\n- **Frosted glass:** `backdrop-blur-xl` + `bg-white/60 dark:bg-white/10` on every card/modal/elevated surface.\n- **Vibrancy levels:** Ultra-thin=`blur-sm bg-white/30 dark:bg-white/5`, Thin=`blur-md /40 /8`, Regular=`blur-xl /60 /12`, Thick=`blur-2xl /70 /18`.\n- **Specular borders:** `border border-white/30 dark:border-white/10`.\n- **Shape:** Superellipse corners — `rounded-2xl`(24dp) cards, `rounded-3xl`(32dp) modals, `rounded-full` pills.\n- **Color:** Muted/desaturated. Accent=`#007AFF`. Text: `text-black/85 dark:text-white/85` primary, `/50` secondary.\n- **Components:** Cards=frosted glass+specular border. Nav bars=full-width `blur-xl bg-white/70 dark:bg-black/50`. Modals=`blur-2xl`, rounded-3xl, spring anim. Buttons: Primary=solid accent, rounded-xl, scale-down press; Secondary=frosted glass+border. Lists=grouped rounded-2xl, inset separators `border-black/5 dark:border-white/5`.\n- **Motion:** Spring default: `all 0.5s cubic-bezier(0.2,0.8,0.2,1)`. Press=scale-95 200ms. Sheet=slide-up `cubic-bezier(0.32,0.72,0,1)` 500ms. Hero=400-600ms. Parallax=50% scroll speed. Hover=`scale-[1.02]`.\n\n---\n\n## Material Design 2\n\n- **Elevation via shadows:** 0dp=none, 1dp=`shadow-sm`, 2dp=`shadow`, 4dp=`shadow-md`, 6dp=`shadow-lg`, 8dp=`shadow-lg`, 12dp=`shadow-xl`, 16dp=`shadow-xl`, 24dp=`shadow-2xl`.\n- **Shape:** Small components=`rounded`(4dp), Medium=`rounded`–`rounded-md`(4-8dp), Large=`rounded-none`–`rounded`(0-4dp).\n- **Color:** Fixed primary/secondary palette, no dynamic color. Surfaces: white/#121212 dark + `bg-white/5` per elevation level. Roboto font.\n- **Components:** Cards=white/dark, rounded-sm, shadow. App bar=solid primary, 4dp shadow. Buttons: Contained=primary bg, 2dp shadow, 6dp hover; Outlined=1px primary border; Text=uppercase primary. FAB=rounded-full/rounded-lg, secondary, 6dp. Dialogs=rounded(4dp), 24dp shadow, `bg-black/32` scrim.\n- **Motion:** Standard=`(0.4,0,0.2,1)`, decel=`(0,0,0.2,1)`, accel=`(0.4,0,1,1)`, sharp=`(0.4,0,0.6,1)`. Enter=225ms, exit=195ms, complex≤375ms.\n\n---\n\n## Microsoft Fluent Design 2\n\n- **Acrylic:** `backdrop-blur-xl bg-white/70 dark:bg-neutral-800/70` + noise texture.\n- **Mica:** `bg-gray-50/95 dark:bg-neutral-900/95` (samples wallpaper ambient color).\n- **Reveal highlight:** Radial gradient at cursor on hover.\n- **Shape:** Controls=`rounded`(4dp), Cards=`rounded-lg`(8dp), Dialogs=`rounded-xl`(12dp).\n- **Color:** System accent, neutral surfaces. Text: `text-black/90 dark:text-white/90` primary, `/60` secondary. Segoe UI Variable.\n- **Typography:** caption=12px, body=14px, body-strong=14px semi, subtitle=20px semi, title=28px semi, title-large=40px semi, display=68px semi.\n- **Components:** Cards=mica/acrylic, rounded-lg, 1px border `border-black/5 dark:border-white/8`. NavigationView=acrylic pane, pill active indicator. Buttons: Accent=accent bg, rounded(4dp); Standard=`bg-white/70 dark:bg-white/5`, 1px border; Subtle=transparent, `hover:bg-black/5`; Hyperlink=accent text. Dialogs=mica/acrylic, rounded-lg, scale-in. InfoBar=severity colors (info/success/warning/error), rounded-md.\n- **Motion:** Default=`cubic-bezier(0.1,0.9,0.2,1)`. Fast=83ms, Normal=167ms, Slow=250ms. Enter=fade+slide-up 4-8px. Exit=fade+slide-down. Connected=250-400ms. Drill-in=outgoing fades+scales, incoming slides+fades.\n\n---\n\n## Color System & Theming (All Languages)\n\nImplement a proper theme system with light+dark mode support using CSS custom properties (web) or platform theming (Flutter/native):\n\n### Web (Vue or React + Tailwind)\n\nUse Vue for an unspecified new frontend. React-specific examples below apply only to React projects; implement equivalent behavior with Vue reactivity and transitions in Vue projects.\nDefine theme tokens as CSS custom properties in `:root` and `.dark`:\n```css\n:root {\n  --primary: 265 90% 45%;         /* HSL values without hsl() wrapper */\n  --on-primary: 0 0% 100%;\n  --primary-container: 265 90% 90%;\n  --surface: 260 10% 98%;\n  --surface-container: 260 10% 94%;\n  --on-surface: 260 10% 10%;\n  --outline: 260 5% 50%;\n  --outline-variant: 260 5% 80%;\n}\n.dark {\n  --primary: 265 90% 80%;\n  --on-primary: 265 90% 20%;\n  --primary-container: 265 90% 30%;\n  --surface: 260 10% 6%;\n  --surface-container: 260 10% 12%;\n  --on-surface: 260 10% 90%;\n  --outline: 260 5% 60%;\n  --outline-variant: 260 5% 30%;\n}\n```\nUse in Tailwind: `bg-[hsl(var(--primary))]`, `text-[hsl(var(--on-primary))]`. Toggle `.dark` class on `<html>` based on `prefers-color-scheme` or a user toggle. Use `useSyncExternalStore` or a `matchMedia` listener for reactive dark mode detection in React.\n\n### Flutter\nUse `ThemeData` with `ColorScheme.fromSeed(seedColor: Color)` and `useMaterial3: true`. Support `ThemeMode.system` for automatic dark mode. Access colors via `Theme.of(context).colorScheme` — never hardcode.\n\n### General Rules\n- Support light + dark via `prefers-color-scheme` (auto) or user toggle.\n- Never hardcode colors — always use theme tokens/variables.\n- Test both modes at every stage.\n\n---\n\n## Accessibility (WCAG 2.1 AA + AAA Targets)\n\n- **Contrast:** Normal text ≥4.5:1 (AA), target ≥7:1 (AAA). Large text ≥3:1 (AA), target ≥4.5:1 (AAA). UI components ≥3:1. Never rely on color alone — pair with text/icons/patterns.\n- **Focus/keyboard:** Every interactive element needs visible focus indicator (`focus-visible:ring-2 ring-offset-2 ring-primary`, ≥3:1 contrast). All functionality keyboard-reachable (Tab, Shift+Tab, Enter, Space, Escape, Arrows). Logical tab order, `tabindex=\"0\"` for custom elements, never positive tabindex. Include \"Skip to main content\" link.\n- **ARIA:** Semantic HTML first (`<button>`, `<nav>`, `<main>`, `<dialog>`), ARIA second. All `<img>` need `alt` (or `alt=\"\"` + `aria-hidden=\"true\"`). Dynamic content via `aria-live` (`polite`/`assertive`). Modals trap focus, return on close. Form inputs need `<label>` or `aria-label`.\n- **Motion:** Wrap ALL animations in `prefers-reduced-motion` check. Tailwind: `motion-safe:` / `motion-reduce:`. JS: check `matchMedia`. Reduced motion → instant or ≤100ms opacity fades. No >3 flashes/sec.\n- **Touch:** Targets ≥44×44px (WCAG) / 48×48dp (Material). ≥8dp gap between targets.\n\n---\n\n## Animation & Motion System\n\n**Transition hierarchy:** Micro (50–200ms, button/hover/toggles, ease-out) → Component (200–400ms, cards/dropdowns/tabs, standard easing) → Page/route (300–600ms, view changes, emphasized easing, animate enter+exit) → Hero/shared-element (400–800ms, persisting elements, animate position/size/shape).\n\n**Hero animations:** Use for list→detail, thumbnail→fullscreen, card→page, FAB→dialog. React: `layoutId` (Framer Motion) or `view-transition-name` CSS. Libraries: Framer Motion (first), CSS View Transitions API, React Transition Group + FLIP. **Page transitions:** Never instant. Enter=fade+slide from nav direction (300–500ms). Exit=fade+opposite (200–400ms). Crossfade unrelated (300ms). Use `AnimatePresence`. **Loading:** Skeleton placeholders with shimmer sweep, stagger 50ms, crossfade to content (200ms). **Scroll:** Parallax bg at 50–70% speed. Reveal-on-scroll: fade+slide-up 16–24px, IntersectionObserver, 50ms stagger. Sticky header morph on threshold (200ms). **Gestures:** Swipe-to-dismiss with edge resistance/spring-back. Pull-to-refresh rubber-band. Drag-reorder with lift, 200ms reflow. **Stagger:** 30–60ms between elements, cap ≤400ms total.\n\n---\n\n## Responsive Layout\n\nMobile-first. Breakpoints: default(<640px), sm(640), md(768), lg(1024), xl(1280), 2xl(1536, max-w ~1280px). Nav: mobile=bottom bar (3–5 items), desktop=sidebar/rail, swap `md:hidden`/`hidden md:flex`. Grid: `grid-cols-1`→`md:2`→`lg:3/4`, gap `gap-4`→`md:gap-6`. Typography: body ≥16px, headlines `text-xl`→`md:text-3xl`. Touch: mobile=48dp targets+swipe, desktop=hover+36dp min (`@media (hover:hover)`). Containers: `max-w-screen-xl mx-auto px-4 sm:px-6 lg:px-8`. Images: `w-full`+`aspect-ratio`, `<picture>`+`srcset`, lazy-load. Tables: mobile=card layout/`overflow-x-auto`. Modals: mobile=full-screen/bottom-sheet, desktop=centered 480–640px. Forms: mobile=single-col, desktop=multi-col. Test at: 375/390/768/1024/1440px. No horizontal overflow.\n\n---\n\n## UI Checklist\n\n- [ ] Design language consistent (default: M3), light+dark mode correct\n- [ ] WCAG 2.1 AA contrast (4.5:1 text, 3:1 UI), visible focus indicators, keyboard-accessible\n- [ ] `prefers-reduced-motion` respected, touch targets ≥44×44px\n- [ ] Page transitions animate, hero animations for persisting elements, skeleton loading with shimmer\n- [ ] Staggered list/grid entrances, semantic HTML + ARIA\n- [ ] Responsive (375px/768px/1440px), nav adapts, no horizontal overflow\n\n\n\n---\n\n## Reference Resources\n\nUse these code templates as reference when implementing:\n\n### `data_model.py`\n\n```python\nimport functools\nimport json\nfrom typing import Any, Dict, Self\n\nfrom pydantic import BaseModel\n\n\nclass DataModel(BaseModel):\n    \"\"\"Base data model extending Pydantic's BaseModel with convenience methods.\n\n    Provides cached empty-object construction, dictionary-based instantiation,\n    JSON serialization with optional field exclusion, and value-based hashing\n    and equality for use in sets and comparisons.\n    \"\"\"\n\n    @classmethod\n    @functools.cache\n    def get_empty_obj(cls) -> Self:\n        \"\"\"Return a cached empty instance of this model.\n\n        Subclasses must override this method to provide a default instance\n        with all fields populated (typically with zero-values or None).\n\n        Returns:\n            A default instance of the model.\n\n        Raises:\n            NotImplementedError: If the subclass has not implemented this method.\n        \"\"\"\n        raise NotImplementedError(\n            f\"get_empty_obj for {cls.__name__} is not implemented\"\n        )\n\n    @classmethod\n    @functools.cache\n    def get_keys(cls) -> Dict[str, Any]:\n        \"\"\"Return a cached mapping of field names to their default values.\n\n        Derives keys from the empty object returned by ``get_empty_obj()``.\n\n        Returns:\n            A dictionary mapping field names to their default serialized values.\n        \"\"\"\n        return {k: v for k, v in cls.get_empty_obj().model_dump().items()}\n\n    @classmethod\n    def from_dict(cls, input: Dict[str, Any]) -> Self:\n        \"\"\"Construct an instance from a dictionary, picking only known fields.\n\n        Args:\n            input: A dictionary containing field values. Unknown keys are\n                ignored; missing keys receive their model defaults.\n\n        Returns:\n            A new instance of the model populated from *input*.\n        \"\"\"\n        ret = cls(**{k: input.get(k) for k in cls.get_keys()})\n\n        return ret\n\n    def json(self, shrink: bool = False) -> Dict[str, Any]:\n        \"\"\"Serialize this model to a plain dictionary via JSON round-trip.\n\n        Args:\n            shrink: If True, exclude fields whose value is None.\n\n        Returns:\n            A dictionary representation of the model.\n        \"\"\"\n        return json.loads(self.model_dump_json(exclude_none=shrink))\n\n    def __hash__(self) -> int:\n        \"\"\"Return a hash based on the non-None JSON representation.\"\"\"\n        return hash(self.model_dump_json(exclude_none=True))\n\n    def __eq__(self, other: object) -> bool:\n        \"\"\"Check equality by comparing non-None JSON representations.\n\n        Args:\n            other: The object to compare against.\n\n        Returns:\n            True if both objects serialize to the same JSON string.\n        \"\"\"\n        if not isinstance(other, DataModel):\n            return NotImplemented\n\n        return self.model_dump_json(exclude_none=True) == other.model_dump_json(\n            exclude_none=True\n        )\n\n    def __repr__(self) -> str:\n        \"\"\"Return a developer-friendly string representation.\"\"\"\n        fields = \", \".join(\n            f\"{k}={v!r}\" for k, v in self.model_dump(exclude_none=True).items()\n        )\n        return f\"{self.__class__.__name__}({fields})\"\n```\n\n---\n\n## Completion Checklist\n\n- [ ] Feature implemented as specified.\n- [ ] Existing functionality not broken.\n- [ ] Formatter has been run (if configured).\n- [ ] Tests written for new code and all tests pass (if test framework configured).\n- [ ] Build succeeds (if configured).\n- [ ] README updated (if applicable).\n\n<command-args>\nsample question\n</command-args>\n",
+    "err": ""
+  },
+  {
+    "args": [
+      "prompt",
+      "--help"
+    ],
+    "code": 0,
+    "out": "",
+    "err": "Usage of prompt:\n  -project string\n    \tRender templates for a project directory\n"
+  },
+  {
+    "args": [
+      "generate",
+      "--help"
+    ],
+    "code": 0,
+    "out": "",
+    "err": "Usage of generate:\n  -output string\n    \tOutput root (default: current directory or --root)\n  -project string\n    \tRender templates for a project directory\n"
+  },
+  {
+    "args": [
+      "list",
+      "extra"
+    ],
+    "code": 1,
+    "out": "",
+    "err": "\n  Error\n  list does not accept arguments\n\n"
+  },
+  {
+    "args": [
+      "prompt"
+    ],
+    "code": 1,
+    "out": "",
+    "err": "\n  Error\n  prompt requires a skill name\n\n"
+  },
+  {
+    "args": [
+      "run"
+    ],
+    "code": 1,
+    "out": "",
+    "err": "\n  Error\n  a skill or pipeline is required\n\n"
+  },
+  {
+    "args": [
+      "run",
+      "--bad-option"
+    ],
+    "code": 1,
+    "out": "",
+    "err": "\n  Error\n  unknown run option: --bad-option (use -- before literal question text)\n\n"
+  },
+  {
+    "args": [
+      "pipe"
+    ],
+    "code": 1,
+    "out": "",
+    "err": "\n  Error\n  a skill or pipeline is required\n\n"
+  },
+  {
+    "args": [
+      "sessions",
+      "--list"
+    ],
+    "code": 0,
+    "out": "\n  Ashley / Sessions\n\n  No sessions. Start one with ash run <skill>.\n",
+    "err": ""
+  },
+  {
+    "args": [
+      "history",
+      "show"
+    ],
+    "code": 0,
+    "out": "\n  Ashley / History\n\n  No history entries found.\n",
+    "err": ""
+  },
+  {
+    "args": [
+      "history",
+      "stats"
+    ],
+    "code": 0,
+    "out": "\n  Ashley / Analytics\n\n  Invocations  0\n",
+    "err": ""
+  },
+  {
+    "args": [
+      "history",
+      "show",
+      "--json"
+    ],
+    "code": 0,
+    "out": "[]\n",
+    "err": ""
+  },
+  {
+    "args": [
+      "agent"
+    ],
+    "code": 0,
+    "out": "\n  Ashley / Coding agent\n\n  Default      Claude Code (claude)\n  Version      —\n  Source       missing\n  Executable   Not installed · ash install --claude\n  Skills       ~/.claude/skills\n  Available    claude, codex, grok, opencode, kilo\n",
+    "err": ""
+  },
+  {
+    "args": [
+      "agent",
+      "not-an-agent"
+    ],
+    "code": 1,
+    "out": "\n  Ashley / Coding agent\n\n",
+    "err": "\n  Error\n  unknown coding agent: not-an-agent\n\n"
+  },
+  {
+    "args": [
+      "agent",
+      "codex"
+    ],
+    "code": 0,
+    "out": "\n  Ashley / Coding agent\n\n\n  ✓ Default agent: OpenAI Codex\n",
+    "err": ""
+  },
+  {
+    "args": [
+      "config",
+      "extra"
+    ],
+    "code": 1,
+    "out": "\n  Ashley / Configuration\n\n",
+    "err": "\n  Error\n  config does not accept arguments\n\n"
+  },
+  {
+    "args": [
+      "upgrade",
+      "--all",
+      "--check"
+    ],
+    "code": 0,
+    "out": "\n  Ashley / Upgrade\n\n\n  Claude Code\n  Version      —\n  Source       missing\n  Executable   —\n\n  OpenAI Codex\n  Version      —\n  Source       missing\n  Executable   —\n\n  Grok Build\n  Version      —\n  Source       missing\n  Executable   —\n\n  OpenCode\n  Version      —\n  Source       missing\n  Executable   —\n\n  Kilo Code\n  Version      —\n  Source       missing\n  Executable   —\n",
+    "err": ""
+  },
+  {
+    "args": [
+      "install",
+      "--check"
+    ],
+    "code": 1,
+    "out": "",
+    "err": "\n  Error\n  --check is only supported by upgrade\n\n"
+  },
+  {
+    "args": [
+      "update",
+      "--version",
+      "@VERSION@",
+      "--check"
+    ],
+    "code": 0,
+    "out": "\n  Ashley / Update\n\n  Installed    @VERSION@\n  Release      @VERSION@\n",
+    "err": ""
+  },
+  {
+    "args": [
+      "update",
+      "--help"
+    ],
+    "code": 0,
+    "out": "\n  Ashley / Update\n\n",
+    "err": "Usage of update:\n  -branch string\n    \tRelease channel (main) (default \"main\")\n  -check\n    \tCheck latest release without changing files\n  -install-dir string\n    \tInstall into a directory instead of replacing this executable\n  -skip-tools\n    \tDo not upgrade agent CLIs\n  -version string\n    \tInstall a specific release version\n"
+  },
+  {
+    "args": [
+      "update",
+      "--check=maybe"
+    ],
+    "code": 1,
+    "out": "\n  Ashley / Update\n\n",
+    "err": "invalid boolean value \"maybe\" for -check: parse error\nUsage of update:\n  -branch string\n    \tRelease channel (main) (default \"main\")\n  -check\n    \tCheck latest release without changing files\n  -install-dir string\n    \tInstall into a directory instead of replacing this executable\n  -skip-tools\n    \tDo not upgrade agent CLIs\n  -version string\n    \tInstall a specific release version\n\n  Error\n  invalid boolean value \"maybe\" for -check: parse error\n\n"
+  },
+  {
+    "args": [
+      "update",
+      "--branch"
+    ],
+    "code": 1,
+    "out": "\n  Ashley / Update\n\n",
+    "err": "flag needs an argument: -branch\nUsage of update:\n  -branch string\n    \tRelease channel (main) (default \"main\")\n  -check\n    \tCheck latest release without changing files\n  -install-dir string\n    \tInstall into a directory instead of replacing this executable\n  -skip-tools\n    \tDo not upgrade agent CLIs\n  -version string\n    \tInstall a specific release version\n\n  Error\n  flag needs an argument: -branch\n\n"
+  },
+  {
+    "args": [
+      "history",
+      "show",
+      "--help"
+    ],
+    "code": 0,
+    "out": "",
+    "err": "Usage of history show:\n  -agent string\n    \tFilter by coding agent\n  -cwd string\n    \tFilter by working directory substring\n  -json\n    \tPrint JSON\n  -limit int\n    \tMaximum entries (default 20)\n  -n int\n    \tMaximum entries (default 20)\n  -offset int\n    \tEntries to skip\n  -s string\n    \tSearch\n  -search string\n    \tSearch skill, question, or directory\n  -skill string\n    \tFilter by skill\n"
+  },
+  {
+    "args": [
+      "sessions",
+      "--help"
+    ],
+    "code": 0,
+    "out": "",
+    "err": "Usage of sessions:\n  -clean\n    \tRemove exited sessions\n  -cwd string\n    \tFilter by working directory substring\n  -json\n    \tPrint JSON\n  -list\n    \tPrint sessions\n  -search string\n    \tSearch session text\n  -sort string\n    \tSort by time or skill (default \"time\")\n"
+  },
+  {
+    "args": [
+      "sessions",
+      "--json=false"
+    ],
+    "code": 0,
+    "out": "\n  Ashley / Sessions\n\n  No sessions. Start one with ash run <skill>.\n",
+    "err": ""
+  },
+  {
+    "args": [
+      "__validate-automation"
+    ],
+    "code": 0,
+    "out": "",
+    "err": ""
+  },
+  {
+    "args": [
+      "__setup-shell",
+      "--check"
+    ],
+    "code": 0,
+    "out": "",
+    "err": ""
+  }
+]

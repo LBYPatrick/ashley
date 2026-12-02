@@ -11,7 +11,7 @@ done
 ASHLEY_ROOT="$(cd "$(dirname "$SOURCE")/.." && pwd)"
 
 # Development-checkout launcher. Release installations contain the binary itself.
-if [[ ! -x "$ASHLEY_ROOT/build/ash-go" ]]; then
+if [[ ! -x "$ASHLEY_ROOT/build/ash" ]]; then
     make -C "$ASHLEY_ROOT" build
 fi
-exec "$ASHLEY_ROOT/build/ash-go" "$@"
+exec "$ASHLEY_ROOT/build/ash" "$@"

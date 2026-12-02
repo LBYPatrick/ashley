@@ -1,0 +1,40 @@
+Ashley — coding-agent skill launcher
+
+Usage: ash [--root REPOSITORY] COMMAND [OPTIONS]
+
+Commands:
+  -i, --interactive            Open the interactive hub (also the default)
+  vibe / create                Open the skill browser or creator
+  history browse               Open the history browser
+  history resume ID            Attach or resume the recorded agent conversation
+  skills [COMMAND...]          Run native skills.sh commands
+  list                         List available skills
+  prompt [--project DIR] SKILL [QUESTION...]
+                               Print a copy-pasteable prompt
+  generate [--output DIR] [--project DIR]
+                               Generate SKILL.md packages
+  detect [DIRECTORY]           Print detected project context as JSON
+  history [show|stats|info|prune|clear]
+                               Browse and manage invocation history
+                               show/stats: --cwd PATH filters working directories
+  install [--all|--both|--AGENT] [--skills-only] [--verbose]
+                               Install persistent skills and agent CLIs
+  uninstall                    Remove Ashley skill links
+  update [--check] [--version VERSION] [--skip-tools]
+                               Install a verified binary release and refresh skills
+  upgrade [AGENT...] [--all] [--check]
+                               Detect or upgrade coding-agent CLIs
+  run [OPTIONS] SKILL [QUESTION...]
+                               Launch an agent in a persistent Zellij session
+                               -n, --name NAME sets a persistent session label
+  pipe [OPTIONS] PIPELINE [QUESTION...]
+                               Run a named or plus-separated skill pipeline
+  sessions [--list|--json]      List persistent sessions
+                               --search TEXT and --cwd PATH filter the list
+  attach ID / logs ID / kill ID Manage a session (kill all is supported)
+  agent [NAME]                 Show or set the preferred coding agent
+  config                       Initialize or edit configuration
+  version                      Print version
+
+Built-in skills are embedded; --root uses a custom Ashley repository instead.
+Run modes: --normal, --auto, -dsp, --afk. --normal overrides the configured default.

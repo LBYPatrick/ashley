@@ -2,7 +2,7 @@ name: gate
 
 on:
   push:
-    branches: [main, feat/exp-go]
+    branches: [main, pl/exp-rust]
   pull_request:
   workflow_dispatch:
   workflow_call:
@@ -20,10 +20,6 @@ jobs:
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v7
-      - uses: actions/setup-go@v7
-        with:
-          go-version-file: go.mod
-          cache-dependency-path: go.sum
       - name: Install tmux for legacy-session integration tests
         run: |
           if ! command -v tmux >/dev/null 2>&1; then
@@ -34,9 +30,15 @@ jobs:
               sudo apt-get install -y tmux
             fi
           fi
+      - name: Install the Linux archive toolchain
+        if: runner.os == 'Linux'
+        run: |
+          rustup target add "$(uname -m)-unknown-linux-musl"
+          sudo apt-get update
+          sudo apt-get install -y musl-tools
       - name: Install verified Zellij for session integration tests
         run: |
-          go run ./cmd/ash __ensure-zellij
+          cargo run --locked -- __ensure-zellij
           echo "$HOME/.local/bin" >> "$GITHUB_PATH"
       - name: Install Mosh for remote transport integration tests
         run: |
@@ -46,10 +48,3 @@ jobs:
             sudo apt-get install -y mosh
           fi
       - run: make gate
-      - uses: actions/upload-artifact@v7
-        if: always()
-        with:
-          name: coverage-${{ matrix.os }}
-          path: build/coverage.out
-          if-no-files-found: ignore
-          retention-days: 7
