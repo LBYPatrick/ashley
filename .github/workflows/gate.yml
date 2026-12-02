@@ -20,31 +20,22 @@ jobs:
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v7
-      - name: Install tmux for legacy-session integration tests
+      - name: Cache Cargo dependencies
+        uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+        with:
+          shared-key: build-${{ runner.os }}-${{ runner.arch }}
+          cache-bin: false
+      - name: Install integration test tools
         run: |
-          if ! command -v tmux >/dev/null 2>&1; then
-            if [ "$RUNNER_OS" = "macOS" ]; then
-              brew install tmux
-            else
-              sudo apt-get update
-              sudo apt-get install -y tmux
-            fi
+          if [ "$RUNNER_OS" = "macOS" ]; then
+            brew install tmux mosh
+          else
+            rustup target add "$(uname -m)-unknown-linux-musl"
+            sudo apt-get update
+            sudo apt-get install -y tmux mosh musl-tools
           fi
-      - name: Install the Linux archive toolchain
-        if: runner.os == 'Linux'
-        run: |
-          rustup target add "$(uname -m)-unknown-linux-musl"
-          sudo apt-get update
-          sudo apt-get install -y musl-tools
       - name: Install verified Zellij for session integration tests
         run: |
           cargo run --locked -- __ensure-zellij
           echo "$HOME/.local/bin" >> "$GITHUB_PATH"
-      - name: Install Mosh for remote transport integration tests
-        run: |
-          if [ "$RUNNER_OS" = "macOS" ]; then
-            brew install mosh
-          else
-            sudo apt-get install -y mosh
-          fi
       - run: make gate
