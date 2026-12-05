@@ -8,6 +8,7 @@ mod editor;
 mod frame;
 #[cfg(unix)]
 mod keyboard;
+mod language;
 mod shortcuts;
 #[cfg(not(unix))]
 mod keyboard {
@@ -215,58 +216,6 @@ impl Model {
         m.creator.files(root);
         m.language = m.lang();
         m
-    }
-    fn lang(&self) -> usize {
-        fn index(s: &str) -> usize {
-            match s
-                .split(['_', '-', '.', '@'])
-                .next()
-                .unwrap_or("")
-                .to_lowercase()
-                .as_str()
-            {
-                "zh" => 1,
-                "ko" => 2,
-                "ja" => 3,
-                "vi" => 4,
-                _ => 0,
-            }
-        }
-        if let Some(s) = self.prefs["language"]
-            .as_str()
-            .filter(|s| *s != "auto" && !s.is_empty())
-        {
-            return index(s);
-        }
-        for key in ["LC_ALL", "LC_MESSAGES", "LANG", "LANGUAGE"] {
-            if let Ok(v) = std::env::var(key)
-                && !v.is_empty()
-            {
-                return index(v.split(':').next().unwrap_or(&v));
-            }
-        }
-        0
-    }
-    fn tr<'a>(&self, s: &'a str) -> &'a str {
-        use std::sync::LazyLock;
-        static TABLE: LazyLock<HashMap<&str, Vec<&str>>> = LazyLock::new(|| {
-            include_str!("translations.txt")
-                .lines()
-                .map(|line| {
-                    let mut it = line.split('\t');
-                    (it.next().unwrap_or(""), it.collect())
-                })
-                .collect()
-        });
-        if self.language == 0 {
-            return s;
-        }
-        TABLE
-            .get(s)
-            .and_then(|v| v.get(self.language - 1))
-            .copied()
-            .filter(|s| !s.is_empty())
-            .unwrap_or(s)
     }
     fn query(&self, args: &[&str]) -> Result<Value, String> {
         let out = output(self.root.as_deref(), args)?;
