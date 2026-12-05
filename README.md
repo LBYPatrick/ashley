@@ -435,9 +435,12 @@ or syncing skills. In Settings, use **Toast position** to select left, center,
 or right at the top or bottom. The default is **Bottom center**. Selecting a
 position shows a preview. Click a toast to dismiss it early.
 
-In **Language**, select **Terminal**, **English**, **简体中文**, **한국어**, **日本語**,
-or **Tiếng Việt**. Changes take effect immediately. **Terminal** uses the terminal
-language when Ashley supports it. Ashley uses English as the fallback.
+Open **Settings** and select **Language**. Ashley applies your choice immediately and saves it for the next session.
+The choices include English, Simplified Chinese, Korean, Japanese, Vietnamese, Hindi, Italian, French, Brazilian Portuguese, Polish, German, and Danish.
+For Spanish, select **Español (España)** or **Español (Latinoamérica)**.
+
+Select **Terminal** to use the terminal language. For example, `es_ES` selects Spanish for Spain, and `es_MX` selects Latin American Spanish.
+If the terminal specifies Spanish without a region, Ashley uses Spanish for Spain. If Ashley does not support the terminal language, it uses English.
 
 In **New run**, write the task in the editor. Wide windows show run options beside the editor. Tall windows show them below it.
 Tab moves through the task, agent, permissions, name, skill, and start button. Enter in the editor inserts a new line.

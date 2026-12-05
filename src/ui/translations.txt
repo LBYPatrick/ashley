@@ -1,330 +1,330 @@
-Home	主页	홈	ホーム	Trang chủ
-New run	新建任务	새 작업	新規タスク	Tác vụ mới
-Activity	活动	활동	アクティビティ	Hoạt động
-Activity · Sessions	活动 · 会话	활동 · 세션	アクティビティ · セッション	Hoạt động · Phiên
-Activity · History	活动 · 历史记录	활동 · 기록	アクティビティ · 履歴	Hoạt động · Lịch sử
-Library	技能库	스킬 라이브러리	スキル一覧	Thư viện
-Settings	设置	설정	設定	Cài đặt
-Choose a skill	选择技能	스킬 선택	スキルを選ぶ	Chọn kỹ năng
-Running sessions	运行中的会话	실행 중인 세션	実行中のセッション	Phiên đang chạy
-Sessions	会话	세션	セッション	Phiên
-History	历史记录	기록	履歴	Lịch sử
-Sync	同步	동기화	同期	Đồng bộ
-Sync skills	同步技能	스킬 동기화	スキルを同期	Đồng bộ kỹ năng
-Create	创建	만들기	作成	Tạo
-Create skill	创建技能	스킬 만들기	スキルを作成	Tạo kỹ năng
-Create a skill	创建技能	스킬 만들기	スキルを作成	Tạo kỹ năng
-Skill preview	技能预览	스킬 미리 보기	スキルのプレビュー	Xem trước kỹ năng
-Skill library	技能库	스킬 라이브러리	スキル一覧	Thư viện kỹ năng
-Usage	使用情况	사용량	利用状況	Mức sử dụng
-About Ashley	关于 Ashley	Ashley 정보	Ashley について	Giới thiệu Ashley
-Session log	会话日志	세션 로그	セッションログ	Nhật ký phiên
-Keyboard shortcuts	键盘快捷键	키보드 단축키	キーボードショートカット	Phím tắt
-Current screen	当前页面	현재 화면	現在の画面	Màn hình hiện tại
-Keys	快捷键	단축키	ショートカット	Phím tắt
-All keys	快捷键	단축키	ショートカット	Phím tắt
-Commands	命令	명령	コマンド	Lệnh
-Maximize	展开列表	목록 확장	一覧を拡大	Mở rộng danh sách
-Screenshot	截图	스크린샷	スクリーンショット	Chụp màn hình
-Quit	退出	종료	終了	Thoát
-Open	打开	열기	開く	Mở
-Move	移动	이동	移動	Di chuyển
-Continue latest	继续最近的任务	최근 작업 계속	直近のタスクを再開	Tiếp tục tác vụ gần nhất
-Back	返回	뒤로	戻る	Quay lại
-Open / Submit	打开或提交	열기 또는 제출	開く・送信	Mở hoặc gửi
-Use skill	使用技能	스킬 사용	スキルを使う	Dùng kỹ năng
-Search	搜索	검색	検索	Tìm kiếm
-Preview	预览	미리 보기	プレビュー	Xem trước
-Start	开始	시작	開始	Bắt đầu
-Name	名称	이름	名前	Tên
-Skill	技能	스킬	スキル	Kỹ năng
-Options	选项	옵션	オプション	Tùy chọn
-Attach/Resume	连接或继续	연결 또는 재개	接続・再開	Kết nối hoặc tiếp tục
-Resume	继续	재개	再開	Tiếp tục
-Scope	范围	범위	範囲	Phạm vi
-Clear	清除	지우기	クリア	Xóa bộ lọc
-Rename	重命名	이름 변경	名前を変更	Đổi tên
-Log	日志	로그	ログ	Nhật ký
-Copy ID	复制 ID	ID 복사	ID をコピー	Sao chép ID
-Sort	排序	정렬	並べ替え	Sắp xếp
-Refresh	刷新	새로 고침	更新	Làm mới
-Metadata	元数据	메타데이터	メタデータ	Siêu dữ liệu
-Stop	停止	중지	停止	Dừng
-Stop all	全部停止	모두 중지	すべて停止	Dừng tất cả
-Clean finished	清理已结束的会话	종료된 세션 정리	終了済みセッションを整理	Dọn phiên đã kết thúc
-Delete	删除	삭제	削除	Xóa
-Pages	翻页	페이지	ページ	Trang
-Page	翻页	페이지 이동	ページ移動	Chuyển trang
-Tabs	切换标签页	탭 전환	タブ切替	Đổi thẻ
-Done	完成	완료	完了	Xong
-Select	选择	선택	選択	Chọn
-Next	下一步	다음	次へ	Tiếp
-Scroll	滚动	스크롤	スクロール	Cuộn
-Ends	首尾	맨 처음 또는 끝	先頭・末尾	Đầu hoặc cuối
-Save	保存	저장	保存	Lưu
-Back to editor	返回编辑器	편집기로 돌아가기	エディターに戻る	Về trình chỉnh sửa
-Sync again	重新同步	다시 동기화	再同期	Đồng bộ lại
-Set up CLI	配置 CLI	CLI 설정	CLI を設定	Thiết lập CLI
-Details	详情	상세 정보	詳細	Chi tiết
-DETAILS	详情	상세 정보	詳細	Chi tiết
-Results	结果	결과	結果	Kết quả
-Choose	选择	선택	選択	Chọn
-Accept	确认	확인	確定	Xác nhận
-Confirm	确认	확인	確定	Xác nhận
-Cancel	取消	취소	キャンセル	Hủy
-Read	阅读	읽기	読む	Đọc
-Close	关闭	닫기	閉じる	Đóng
-Terminal	跟随终端	터미널 언어	端末の言語	Theo hệ thống
-Language	语言	언어	言語	Ngôn ngữ
-Shortcut bar	快捷键栏	단축키 표시줄	ショートカットバー	Thanh phím tắt
-On	开启	켜짐	オン	Bật
-Off	关闭	꺼짐	オフ	Tắt
-Coding agent	编程代理	코딩 에이전트	コーディングエージェント	Tác nhân lập trình
-Appearance	外观	모양	外観	Giao diện
-Accent color	强调色	강조 색상	アクセントカラー	Màu nhấn
-Auto	自动	자동	自動	Tự động
-Dark	深色	어둡게	ダーク	Tối
-Light	浅色	밝게	ライト	Sáng
-Blue	蓝色	파랑	青	Xanh dương
-Green	绿色	초록	緑	Xanh lá
-Purple	紫色	보라	紫	Tím
-Orange	橙色	주황	オレンジ	Cam
-Rose	玫瑰色	장밋빛	ローズ	Hồng
-Cyan	青色	청록	シアン	Xanh lơ
-Ocean	海洋	바다	オーシャン	Đại dương
-Sunset	日落	노을	夕焼け	Hoàng hôn
-Grape	葡萄	포도	グレープ	Nho
-Forest	森林	숲	フォレスト	Rừng
-Welcome to Ashley	欢迎使用 Ashley	Ashley에 오신 것을 환영합니다	Ashley へようこそ	Chào mừng bạn đến với Ashley
-Make Ashley feel like yours. Changes save automatically.	自定义 Ashley。更改将自动保存。	Ashley를 원하는 대로 설정하세요. 변경 사항은 자동으로 저장됩니다.	Ashley を自分好みに設定できます。変更は自動で保存されます。	Tùy chỉnh Ashley. Các thay đổi được lưu tự động.
-Choose your coding agent and appearance to get started.	选择编程代理和外观即可开始。	코딩 에이전트와 모양을 선택하세요.	使用するエージェントと外観を選んでください。	Chọn tác nhân lập trình và giao diện để bắt đầu.
-What would you like to work on?	你想做什么？	무엇을 작업할까요?	何を作業しますか？	Bạn muốn làm gì?
-Start something new, or pick up where you left off.	开始新任务，或继续之前的工作。	새 작업을 시작하거나 이전 작업을 계속하세요.	新しい作業を始めるか、前の作業を続けましょう。	Bắt đầu tác vụ mới hoặc tiếp tục công việc trước đó.
-Welcome to Ashley. Choose New run to get started.	欢迎使用 Ashley。请选择新建任务。	Ashley에 오신 것을 환영합니다. 새 작업을 선택하세요.	Ashley へようこそ。新規タスクを選んでください。	Chào mừng bạn đến với Ashley. Chọn Tác vụ mới để bắt đầu.
-Describe a task. Add a skill if useful.	描述任务。可按需添加技能。	작업을 설명하세요. 필요하면 스킬을 추가하세요.	タスクを入力します。必要に応じてスキルを追加できます。	Mô tả tác vụ. Thêm kỹ năng nếu cần.
-Return to work already in progress.	返回正在进行的工作。	진행 중인 작업으로 돌아갑니다.	進行中の作業に戻ります。	Quay lại công việc đang thực hiện.
-Find and resume a past conversation.	查找并继续之前的对话。	이전 대화를 찾아 계속합니다.	過去の会話を探して再開します。	Tìm và tiếp tục một cuộc trò chuyện trước đó.
-01  WORKSPACE	01  工作区	01  작업 공간	01  ワークスペース	01  KHÔNG GIAN LÀM VIỆC
-02  RECENT CONVERSATIONS	02  最近对话	02  최근 대화	02  最近の会話	02  CUỘC TRÒ CHUYỆN GẦN ĐÂY
-03  YOUR TOOLS	03  工具	03  도구	03  ツール	03  CÔNG CỤ
-Search…	搜索…	검색…	検索…	Tìm kiếm…
-Search skills…	搜索技能…	스킬 검색…	スキルを検索…	Tìm kỹ năng…
-Search sessions…	搜索会话…	세션 검색…	セッションを検索…	Tìm phiên…
-Search history…	搜索历史记录…	기록 검색…	履歴を検索…	Tìm trong lịch sử…
-Search directory…	搜索目录…	디렉터리 검색…	ディレクトリを検索…	Tìm thư mục…
-Search for commands…	搜索命令…	명령 검색…	コマンドを検索…	Tìm lệnh…
-Session actions…	会话操作…	세션 작업…	セッション操作…	Thao tác phiên…
-No matching commands	没有匹配的命令	일치하는 명령이 없습니다	一致するコマンドがありません	Không có lệnh phù hợp
-Actions	操作	작업	操作	Thao tác
-All fields	所有字段	모든 필드	すべての項目	Mọi trường
-Directory	目录	디렉터리	ディレクトリ	Thư mục
-All	全部	전체	すべて	Tất cả
-Dir	目录	폴더	フォルダ	Thư mục
-Sess	会话	세션	セッション	Phiên
-Hist	历史	기록	履歴	Sử
-sessions	个会话	세션	セッション	phiên
-session	个会话	세션	セッション	phiên
-entries	条记录	항목	件	mục
-entry	条记录	항목	件	mục
-No matching results.	没有匹配的结果。	일치하는 결과가 없습니다.	一致する結果がありません。	Không có kết quả phù hợp.
-Nothing here yet.	这里还没有内容。	아직 항목이 없습니다.	まだ項目がありません。	Chưa có mục nào.
-Ctrl+2 starts a new conversation.	按 Ctrl+2 开始新对话。	Ctrl+2로 새 대화를 시작합니다.	Ctrl+2 で新しい会話を始めます。	Nhấn Ctrl+2 để bắt đầu cuộc trò chuyện mới.
-Ctrl+U clears the search.	按 Ctrl+U 清除搜索。	Ctrl+U로 검색어를 지웁니다.	Ctrl+U で検索をクリアします。	Nhấn Ctrl+U để xóa tìm kiếm.
-Recent output · l opens full log	最近输出 · 按 l 查看完整日志	최근 출력 · l로 전체 로그 열기	最近の出力 · l で全ログを開く	Kết quả gần đây · Nhấn l để mở toàn bộ nhật ký
-Describe what you want to build, fix, or understand…	描述你想构建、修复或了解的内容…	만들거나 수정하거나 알아보고 싶은 내용을 적으세요…	作成、修正、確認したい内容を入力…	Mô tả điều bạn muốn tạo, sửa hoặc tìm hiểu…
-Enter a question, then Enter to run	输入问题，然后按 Enter 运行	질문을 입력하고 Enter를 눌러 실행하세요	質問を入力し、Enter で実行	Thêm câu hỏi rồi nhấn Enter để chạy
-Start a new conversation	开始新对话	새 대화 시작	新しい会話を開始	Bắt đầu cuộc trò chuyện mới
-Untitled	未命名	제목 없음	無題	Chưa đặt tên
-No skill · a direct conversation	无技能 · 直接对话	스킬 없이 바로 대화	スキルなしで会話	Trò chuyện trực tiếp
-Agent	代理	에이전트	エージェント	Tác nhân
-Permissions	权限	권한	権限	Quyền
-Default	默认	기본	既定	Mặc định
-Full access	完全访问	전체 접근	フルアクセス	Toàn quyền
-Start conversation	开始对话	대화 시작	会話を開始	Bắt đầu trò chuyện
-Session name	会话名称	세션 이름	セッション名	Tên phiên
-Delete this history entry?	删除这条历史记录？	이 기록을 삭제할까요?	この履歴を削除しますか？	Xóa mục lịch sử này?
-Remove all finished sessions?	移除所有已结束的会话？	종료된 세션을 모두 지울까요?	終了済みセッションをすべて削除しますか？	Xóa mọi phiên đã kết thúc?
-Stop all running sessions?	停止所有运行中的会话？	실행 중인 세션을 모두 중지할까요?	実行中のセッションをすべて停止しますか？	Dừng mọi phiên đang chạy?
-Stop this session?	停止此会话？	이 세션을 중지할까요?	このセッションを停止しますか？	Dừng phiên này?
-Delete this session and log?	删除此会话及其日志？	이 세션과 로그를 삭제할까요?	このセッションとログを削除しますか？	Xóa phiên và nhật ký này?
-Kill all sessions	停止所有会话	모든 세션 중지	すべてのセッションを停止	Dừng mọi phiên
-Clean finished sessions	清理已结束的会话	종료된 세션 정리	終了済みセッションを整理	Dọn phiên đã kết thúc
-Show all keyboard shortcuts	显示所有快捷键	모든 단축키 표시	すべてのショートカットを表示	Hiện mọi phím tắt
-Remove #%d from Ashley history. The agent's conversation remains available in its own storage.	从 Ashley 历史记录中移除第 %d 条记录。代理仍保留其对话。	Ashley 기록에서 #%d 항목을 삭제합니다. 에이전트에 저장된 대화는 유지됩니다.	Ashley の履歴から #%d を削除します。エージェントに保存された会話は残ります。	Xóa mục #%d khỏi lịch sử Ashley. Cuộc trò chuyện vẫn còn trong bộ nhớ của tác nhân.
-Remove finished session records in every directory, including hidden results. Keep their logs and all running sessions.	移除所有目录中已结束的会话记录，包括隐藏结果。保留日志和运行中的会话。	숨겨진 결과를 포함해 모든 디렉터리에서 종료된 세션 기록을 삭제합니다. 로그와 실행 중인 세션은 유지합니다.	非表示の結果を含め、すべてのディレクトリから終了済みセッションの記録を削除します。ログと実行中のセッションは残ります。	Xóa bản ghi phiên đã kết thúc trong mọi thư mục, kể cả kết quả ẩn. Giữ nhật ký và các phiên đang chạy.
-Stop all running Ashley sessions in every directory, including hidden results. Remove all session records. Keep their logs. This can interrupt work.	停止所有目录中运行的 Ashley 会话，包括隐藏结果。移除所有会话记录并保留日志。此操作可能中断工作。	숨겨진 결과를 포함해 모든 디렉터리의 Ashley 세션을 중지합니다. 모든 세션 기록을 삭제하고 로그는 유지합니다. 작업이 중단될 수 있습니다.	非表示の結果を含め、すべてのディレクトリで実行中の Ashley セッションを停止し、セッションの記録を削除します。ログは残ります。作業が中断することがあります。	Dừng mọi phiên Ashley đang chạy trong mọi thư mục, kể cả kết quả ẩn. Xóa mọi bản ghi phiên và giữ nhật ký. Công việc có thể bị gián đoạn.
-Stop %s (%s). In-progress work may be interrupted. The log will remain.	停止 %s（%s）。正在进行的工作可能中断。日志将保留。	%s (%s) 세션을 중지합니다. 진행 중인 작업이 중단될 수 있습니다. 로그는 유지됩니다.	%s（%s）を停止します。作業が中断することがあります。ログは残ります。	Dừng %s (%s). Công việc đang thực hiện có thể bị gián đoạn. Nhật ký được giữ lại.
-Permanently remove the saved log for %s (%s). This cannot be undone.	永久删除 %s（%s）的日志。此操作无法撤消。	%s (%s)의 로그를 영구 삭제합니다. 되돌릴 수 없습니다.	%s（%s）のログを完全に削除します。この操作は取り消せません。	Xóa vĩnh viễn nhật ký của %s (%s). Thao tác này không thể hoàn tác.
-No skills found.	未找到技能。	스킬을 찾을 수 없습니다.	スキルが見つかりません。	Không tìm thấy kỹ năng.
-Finished · Enter to resume	已结束 · 按 Enter 继续	종료됨 · Enter로 재개	終了済み · Enter で再開	Đã kết thúc · Enter để tiếp tục
-Checking session status…	正在检查会话状态…	세션 상태 확인 중…	セッションの状態を確認中…	Đang kiểm tra trạng thái phiên…
-Running · Enter to attach	运行中 · 按 Enter 连接	실행 중 · Enter로 연결	実行中 · Enter で接続	Đang chạy · Enter để kết nối
-L opens the log · I shows session details	按 l 查看日志 · 按 i 查看会话详情	l로 로그 열기 · i로 세션 상세 정보 보기	l でログを開く · i でセッションの詳細を表示	Nhấn l để mở nhật ký · i để xem chi tiết phiên
-I shows invocation details	按 i 查看运行详情	i로 실행 상세 정보 보기	i で実行の詳細を表示	Nhấn i để xem chi tiết lần chạy
-No results for %q	未找到与 %q 匹配的结果	%q 검색 결과 없음	%q に一致する結果がありません	Không có kết quả cho %q
-Enter to resume this conversation	按 Enter 继续此对话	Enter로 이 대화 재개	Enter でこの会話を再開	Enter để tiếp tục cuộc trò chuyện
-No conversation ID saved. Enter can still attach a running session.	未保存对话 ID。仍可按 Enter 连接运行中的会话。	저장된 대화 ID가 없습니다. Enter로 실행 중인 세션에 연결할 수 있습니다.	会話 ID が保存されていません。Enter で実行中のセッションに接続できます。	Chưa lưu ID cuộc trò chuyện. Nhấn Enter để kết nối với phiên còn chạy.
-Your skills	你的技能	내 스킬	自分のスキル	Kỹ năng của bạn
-Find skills	查找技能	스킬 찾기	スキルを検索	Tìm kỹ năng
-Add skills	添加技能	스킬 추가	スキルを追加	Thêm kỹ năng
-Installed skills	已安装技能	설치된 스킬	インストール済みのスキル	Kỹ năng đã cài
-Remove skills	移除技能	스킬 삭제	スキルを削除	Gỡ kỹ năng
-Check updates	检查更新	업데이트 확인	更新を確認	Kiểm tra bản cập nhật
-Update skills	更新技能	스킬 업데이트	スキルを更新	Cập nhật kỹ năng
-Community bundle	社区技能包	커뮤니티 스킬 모음	コミュニティスキルセット	Gói kỹ năng cộng đồng
-Repository or URL, e.g. emilkowalski/skills	仓库或网址，例如 emilkowalski/skills	저장소 또는 URL, 예: emilkowalski/skills	リポジトリまたは URL（例: emilkowalski/skills）	Kho lưu trữ hoặc URL, ví dụ emilkowalski/skills
-Optional search term, e.g. animations	可选搜索词，例如 animations	검색어(선택 사항), 예: animations	検索語（任意、例: animations）	Từ khóa tùy chọn, ví dụ animations
-Edit skill JSON	编辑技能 JSON	스킬 JSON 편집	スキルの JSON を編集	Sửa JSON của kỹ năng
-Create skill · Step %d/4 — %s	创建技能 · 第 %d/4 步 — %s	스킬 만들기 · %d/4단계 — %s	スキルを作成 · ステップ %d/4 — %s	Tạo kỹ năng · Bước %d/4 — %s
-Basics	基本信息	기본 정보	基本情報	Thông tin cơ bản
-Files	文件	파일	ファイル	Tệp
-Workflow	工作流	워크플로	ワークフロー	Quy trình
-Description	描述	설명	説明	Mô tả
-Extends (optional)	继承技能（可选）	상위 스킬(선택 사항)	継承元（任意）	Kế thừa (tùy chọn)
-Preamble	前言	서문	前書き	Lời mở đầu
-What this skill does	此技能的用途	이 스킬의 기능	このスキルの用途	Kỹ năng này làm gì
-Parent skill name, or leave blank	父技能名称，可留空	상위 스킬 이름 또는 빈칸	継承元のスキル名（省略可）	Tên kỹ năng gốc, có thể để trống
-Instructions for the coding agent	交给编程代理的指令	코딩 에이전트에게 줄 지침	コーディングエージェントへの指示	Chỉ dẫn cho tác nhân lập trình
-◆ Analytics	◆ 统计分析	◆ 통계	◆ 分析	◆ Phân tích
-Total invocations	运行总数	총 실행 횟수	合計実行回数	Tổng số lần chạy
-No invocations recorded yet.	尚无运行记录。	실행 기록이 없습니다.	実行履歴がありません。	Chưa có lần chạy nào được ghi lại.
-Top skills	常用技能	자주 쓰는 스킬	よく使うスキル	Kỹ năng dùng nhiều nhất
-By agent	按代理	에이전트별	エージェント別	Theo tác nhân
-Ask first	先询问	먼저 확인	先に確認	Hỏi trước
-Auto edits	自动编辑	자동 편집	自動編集	Tự động chỉnh sửa
-Autonomous	自主运行	자율 실행	自律実行	Tự chủ
-Ctrl+1 Home · Ctrl+2 New run · Ctrl+3 Activity · Ctrl+4 Library · Ctrl+5 Settings	Ctrl+1 主页 · Ctrl+2 新建任务 · Ctrl+3 活动 · Ctrl+4 技能库 · Ctrl+5 设置	Ctrl+1 홈 · Ctrl+2 새 작업 · Ctrl+3 활동 · Ctrl+4 스킬 라이브러리 · Ctrl+5 설정	Ctrl+1 ホーム · Ctrl+2 新規タスク · Ctrl+3 アクティビティ · Ctrl+4 スキル一覧 · Ctrl+5 設定	Ctrl+1 Trang chủ · Ctrl+2 Tác vụ mới · Ctrl+3 Hoạt động · Ctrl+4 Thư viện · Ctrl+5 Cài đặt
-Ctrl+P commands · ? help · Esc back · Ctrl+C quit	Ctrl+P 命令 · ? 帮助 · Esc 返回 · Ctrl+C 退出	Ctrl+P 명령 · ? 도움말 · Esc 뒤로 · Ctrl+C 종료	Ctrl+P コマンド · ? ヘルプ · Esc 戻る · Ctrl+C 終了	Ctrl+P Lệnh · ? Trợ giúp · Esc Quay lại · Ctrl+C Thoát
-Write a multiline task. Ctrl+R starts the conversation.	输入多行任务。按 Ctrl+R 开始对话。	여러 줄로 작업을 입력하세요. Ctrl+R로 대화를 시작합니다.	複数行でタスクを入力できます。Ctrl+R で会話を開始します。	Nhập tác vụ nhiều dòng. Nhấn Ctrl+R để bắt đầu trò chuyện.
-Ctrl+S chooses a skill; Ctrl+D removes it.	Ctrl+S 选择技能，Ctrl+D 移除技能。	Ctrl+S로 스킬을 선택하고 Ctrl+D로 제거합니다.	Ctrl+S でスキルを選択し、Ctrl+D で解除します。	Ctrl+S để chọn kỹ năng, Ctrl+D để bỏ chọn.
-Tab moves through task, agent, permissions, and Start.	按 Tab 在任务、代理、权限和开始之间移动。	Tab으로 작업, 에이전트, 권한, 시작 사이를 이동합니다.	Tab でタスク、エージェント、権限、開始を切り替えます。	Nhấn Tab để chuyển giữa tác vụ, tác nhân, quyền và nút bắt đầu.
-Enter changes an option; Enter in the task inserts a newline.	按 Enter 更改选项。在任务中按 Enter 换行。	Enter로 옵션을 변경합니다. 작업 입력 중에는 줄을 바꿉니다.	Enter で選択肢を変更します。タスク入力欄では改行します。	Nhấn Enter để đổi tùy chọn hoặc xuống dòng khi nhập tác vụ.
-Skill browser	技能浏览器	스킬 탐색기	スキルブラウザー	Trình duyệt kỹ năng
-/ searches · Enter selects · PgUp/PgDn previews	/ 搜索 · Enter 选择 · PgUp/PgDn 滚动预览	/ 검색 · Enter 선택 · PgUp/PgDn 미리 보기 스크롤	/ 検索 · Enter 選択 · PgUp/PgDn プレビューをスクロール	/ tìm kiếm · Enter chọn · PgUp/PgDn cuộn bản xem trước
-v shows details on narrow terminals · i shows metadata	v 在窄窗口中显示详情 · i 显示元数据	v로 좁은 터미널에서 상세 정보 표시 · i로 메타데이터 표시	v で狭い端末に詳細を表示 · i でメタデータを表示	v xem chi tiết trên cửa sổ hẹp · i xem siêu dữ liệu
-t switches Sessions and History · Enter attaches or resumes	t 切换会话和历史记录 · Enter 连接或继续	t로 세션과 기록 전환 · Enter로 연결 또는 재개	t でセッションと履歴を切替 · Enter で接続・再開	t chuyển giữa phiên và lịch sử · Enter kết nối hoặc tiếp tục
-i toggles metadata · l opens a session log	i 切换元数据 · l 打开会话日志	i로 메타데이터 전환 · l로 세션 로그 열기	i でメタデータ切替 · l でセッションログを開く	i bật hoặc tắt siêu dữ liệu · l mở nhật ký phiên
-r refreshes · s sorts sessions · c copies the session ID	r 刷新 · s 排序 · c 复制会话 ID	r로 새로 고침 · s로 정렬 · c로 세션 ID 복사	r で更新 · s で並べ替え · c でセッション ID をコピー	r làm mới · s sắp xếp · c sao chép ID phiên
-K stops one session · X stops all	K 停止当前会话 · X 停止全部	K로 현재 세션 중지 · X로 모두 중지	K で現在のセッションを停止 · X ですべて停止	K dừng phiên hiện tại · X dừng tất cả
-D cleans finished records and keeps logs · d deletes a record	D 清理已结束的记录并保留日志 · d 删除一条记录	D로 종료 기록 정리 및 로그 유지 · d로 기록 삭제	D で終了済みの記録を整理しログを保持 · d で記録を削除	D dọn bản ghi đã kết thúc và giữ nhật ký · d xóa một bản ghi
-n/p change history pages · N renames · / searches either tab	n/p 历史翻页 · N 重命名 · / 搜索当前标签页	n/p로 기록 페이지 이동 · N으로 이름 변경 · /로 현재 탭 검색	n/p で履歴のページ移動 · N で名前変更 · / で現在のタブを検索	n/p đổi trang lịch sử · N đổi tên · / tìm trong thẻ hiện tại
-Ctrl+F switches All fields and Directory · Ctrl+U clears the search	Ctrl+F 切换所有字段和目录 · Ctrl+U 清除搜索	Ctrl+F로 모든 필드와 디렉터리 전환 · Ctrl+U로 검색어 지우기	Ctrl+F ですべての項目とディレクトリを切替 · Ctrl+U で検索をクリア	Ctrl+F đổi giữa mọi trường và thư mục · Ctrl+U xóa tìm kiếm
-Browse your skills, create a workflow, or sync installed skills.	浏览技能、创建工作流或同步已安装的技能。	스킬을 찾아보거나 워크플로를 만들고 설치된 스킬을 동기화합니다.	スキルの閲覧、ワークフローの作成、インストール済みスキルの同期ができます。	Duyệt kỹ năng, tạo quy trình hoặc đồng bộ kỹ năng đã cài.
-Choose Find or Add to discover community skills.	选择查找或添加以获取社区技能。	찾기 또는 추가를 선택해 커뮤니티 스킬을 살펴보세요.	検索または追加を選んでコミュニティスキルを探せます。	Chọn Tìm hoặc Thêm để khám phá kỹ năng cộng đồng.
-Creator	创建工具	만들기 도구	作成ツール	Trình tạo
-Ctrl+N next · Ctrl+S save · Ctrl+E JSON	Ctrl+N 下一步 · Ctrl+S 保存 · Ctrl+E JSON	Ctrl+N 다음 · Ctrl+S 저장 · Ctrl+E JSON	Ctrl+N 次へ · Ctrl+S 保存 · Ctrl+E JSON	Ctrl+N tiếp · Ctrl+S lưu · Ctrl+E JSON
-Workflow: Ctrl+A add step · Ctrl+D delete step	工作流：Ctrl+A 添加步骤 · Ctrl+D 删除步骤	워크플로: Ctrl+A 단계 추가 · Ctrl+D 단계 삭제	ワークフロー: Ctrl+A ステップ追加 · Ctrl+D ステップ削除	Quy trình: Ctrl+A thêm bước · Ctrl+D xóa bước
-Arrows or Tab/Shift+Tab move · Enter selects	方向键或 Tab/Shift+Tab 移动 · Enter 选择	방향키 또는 Tab/Shift+Tab으로 이동 · Enter로 선택	矢印キーまたは Tab/Shift+Tab で移動 · Enter で選択	Phím mũi tên hoặc Tab/Shift+Tab để di chuyển · Enter để chọn
-Changes save automatically. Esc returns Home.	更改自动保存。按 Esc 返回主页。	변경 사항은 자동으로 저장됩니다. Esc로 홈에 돌아갑니다.	変更は自動で保存されます。Esc でホームに戻ります。	Thay đổi được lưu tự động. Nhấn Esc để về Trang chủ.
-Ashley runs coding agents with shared skills.	Ashley 使用共享技能运行编程代理。	Ashley는 공유 스킬로 코딩 에이전트를 실행합니다.	Ashley は共有スキルでコーディングエージェントを実行します。	Ashley chạy tác nhân lập trình với kỹ năng dùng chung.
-Start tasks, manage sessions, and resume conversations.	启动任务、管理会话并继续对话。	작업을 시작하고 세션을 관리하며 대화를 재개합니다.	タスクの開始、セッション管理、会話の再開ができます。	Bắt đầu tác vụ, quản lý phiên và tiếp tục trò chuyện.
-Project	项目	프로젝트	プロジェクト	Dự án
-None — set up an agent CLI to get started.	未找到代理。请先配置代理 CLI。	에이전트가 없습니다. 먼저 에이전트 CLI를 설정하세요.	エージェントが見つかりません。まず CLI を設定してください。	Chưa có tác nhân. Hãy thiết lập CLI của tác nhân.
-Generate and install skills for detected coding agents.	为检测到的编程代理生成并安装技能。	감지된 코딩 에이전트에 스킬을 생성하고 설치합니다.	検出したコーディングエージェント用のスキルを生成してインストールします。	Tạo và cài kỹ năng cho các tác nhân lập trình đã phát hiện.
-Existing custom skills are preserved.	保留现有自定义技能。	기존 사용자 스킬을 유지합니다.	既存のカスタムスキルは保持されます。	Giữ các kỹ năng tùy chỉnh hiện có.
-Detected	已检测到	감지됨	検出済み	Đã phát hiện
-I sets up %s (chosen in Settings).	按 i 配置在设置中选择的 %s。	i로 설정에서 선택한 %s을 설정합니다.	i で設定から選んだ %s をセットアップします。	Nhấn i để thiết lập %s đã chọn trong Cài đặt.
-Skills synced for %s	已为 %s 同步技能	%s 스킬 동기화 완료	%s のスキルを同期しました	Đã đồng bộ kỹ năng cho %s
-Could not finish	无法完成	완료하지 못했습니다	完了できませんでした	Không thể hoàn tất
-Use the agent's standard approval prompts.	使用代理的标准审批提示。	에이전트의 기본 승인 요청을 사용합니다.	エージェントの標準の承認確認を使います。	Dùng yêu cầu phê duyệt mặc định của tác nhân.
-Skip approval prompts and allow unrestricted access.	跳过审批提示，允许不受限制的访问。	승인 요청을 건너뛰고 제한 없는 접근을 허용합니다.	承認確認を省略し、アクセス制限を解除します。	Bỏ qua yêu cầu phê duyệt và cho phép truy cập không giới hạn.
-Use the agent's automatic edit approval mode.	使用代理的自动批准编辑模式。	에이전트의 자동 편집 승인 모드를 사용합니다.	エージェントの編集自動承認モードを使います。	Dùng chế độ tự động duyệt chỉnh sửa của tác nhân.
-Work without input, with unrestricted access.	无需输入即可运行，访问不受限制。	입력 없이 작업하며 접근을 제한하지 않습니다.	入力を待たずに作業し、アクセス制限を解除します。	Làm việc không cần nhập liệu, với quyền truy cập không giới hạn.
-Automatic approvals; the agent's explicit deny rules still apply.	自动批准操作，代理的显式拒绝规则仍然有效。	자동으로 승인하지만 에이전트의 명시적 차단 규칙은 적용됩니다.	自動承認します。エージェントの明示的な拒否ルールは適用されます。	Tự động phê duyệt. Quy tắc từ chối rõ ràng của tác nhân vẫn có hiệu lực.
-Page %d/%d · n Next · p Previous	第 %d/%d 页 · n 下一页 · p 上一页	%d/%d 페이지 · n 다음 · p 이전	%d/%d ページ · n 次へ · p 前へ	Trang %d/%d · n Tiếp · p Trước
-Page %d/%d	第 %d/%d 页	%d/%d 페이지	%d/%d ページ	Trang %d/%d
-Press Enter to continue.	按 Enter 继续。	계속하려면 Enter를 누르세요.	Enter で続けます。	Nhấn Enter để tiếp tục.
-Discover · maintain · create	发现 · 管理 · 创建	찾기 · 관리 · 만들기	検索 · 管理 · 作成	Khám phá · Quản lý · Tạo
-Navigation	导航	탐색	ナビゲーション	Điều hướng
-Search shortcuts…	搜索快捷键…	단축키 검색…	ショートカットを検索…	Tìm phím tắt…
-No matching shortcuts	没有匹配的快捷键	일치하는 단축키가 없습니다	一致するショートカットがありません	Không có phím tắt phù hợp
-Clear skill	取消选择技能	스킬 선택 해제	スキルを解除	Bỏ chọn kỹ năng
-Select or add a line	选择或换行	선택 또는 줄 바꿈	選択または改行	Chọn hoặc xuống dòng
-Copy prompt	复制提示词	프롬프트 복사	プロンプトをコピー	Sao chép lời nhắc
-Add step	添加步骤	단계 추가	ステップを追加	Thêm bước
-Remove step	删除步骤	단계 삭제	ステップを削除	Xóa bước
-Open running and finished sessions.	打开运行中和已结束的会话。	실행 중인 세션과 종료된 세션을 엽니다.	実行中と終了済みのセッションを開きます。	Mở các phiên đang chạy và đã kết thúc.
-Find running and finished sessions and their logs	查找运行中和已结束的会话及其日志	실행 중이거나 종료된 세션과 로그 찾기	実行中・終了済みのセッションとログを探す	Tìm các phiên đang chạy, phiên đã kết thúc và nhật ký
-Running	运行中	실행 중	実行中	Đang chạy
-Finished	已结束	종료됨	終了済み	Đã kết thúc
-Session ID	会话 ID	세션 ID	セッション ID	ID phiên
-Manage bundles	管理技能包	번들 관리	バンドル管理	Quản lý gói
-Installation log	安装日志	설치 로그	インストールログ	Nhật ký cài đặt
-Check bundles to install. Clear bundles to remove.	勾选要安装的技能包，取消勾选可卸载。	설치할 번들을 선택합니다. 제거하려면 선택을 해제하세요.	インストールするバンドルを選択します。削除するには選択を外します。	Chọn gói để cài đặt. Bỏ chọn để gỡ.
-Choose which community bundles Ashley installs and manages.	选择由 Ashley 安装和管理的社区技能包。	Ashley가 설치하고 관리할 커뮤니티 번들을 선택합니다.	Ashley でインストール、管理するコミュニティバンドルを選択します。	Chọn các gói cộng đồng để Ashley cài đặt và quản lý.
-Could not read bundle status	无法读取技能包状态	번들 상태를 읽을 수 없습니다	バンドルの状態を取得できません	Không thể đọc trạng thái gói
-Applying bundle changes…	正在应用技能包更改…	번들 변경 사항 적용 중…	バンドルの変更を適用中…	Đang áp dụng thay đổi gói…
-Could not apply all changes	无法应用所有更改	일부 변경 사항을 적용할 수 없습니다	一部の変更を適用できませんでした	Không thể áp dụng mọi thay đổi
-Bundle changes applied	已应用技能包更改	번들 변경 사항 적용 완료	バンドルの変更を適用しました	Đã áp dụng thay đổi gói
-Review your selection, then confirm.	检查选择后确认。	선택을 검토한 뒤 확인하세요.	選択内容を確認して確定します。	Kiểm tra lựa chọn rồi xác nhận.
-Installed	已安装	설치됨	インストール済み	Đã cài đặt
-Available	可安装	설치 가능	インストール可能	Có thể cài đặt
-Will install	将安装	설치 예정	インストール予定	Sẽ cài đặt
-Will remove	将卸载	제거 예정	削除予定	Sẽ gỡ
-Toggle	切换	전환	切替	Bật/tắt
-Conversation ID	对话 ID	대화 ID	会話 ID	ID cuộc trò chuyện
-Start a run to see it here or in Activity.	启动任务后，可在此处或活动页面查看。	작업을 시작하면 여기나 활동에서 볼 수 있습니다.	タスクを開始すると、ここやアクティビティに表示されます。	Bắt đầu tác vụ để xem tại đây hoặc trong Hoạt động.
-Standard	标准	표준	標準	Tiêu chuẩn
-Full	完整	전체	すべて	Đầy đủ
-New line	换行	줄 바꿈	改行	Xuống dòng
-Change	更改	변경	変更	Thay đổi
-Submit	提交	제출	送信	Gửi
-Top	顶部	맨 위	先頭	Đầu trang
-Field	字段	필드	入力欄	Trường
-Switch step	切换步骤	단계 전환	ステップを切り替え	Chuyển bước
-Half page	半页	반 페이지	半ページ	Nửa trang
-Session filter	会话筛选	세션 필터	セッション絞り込み	Lọc phiên
-Finished sessions	已结束的会话	종료된 세션	終了済みのセッション	Phiên đã kết thúc
-Toast position	通知位置	알림 위치	通知の位置	Vị trí thông báo
-Top left	左上	왼쪽 위	左上	Trên trái
-Top center	顶部居中	위 가운데	上中央	Trên giữa
-Top right	右上	오른쪽 위	右上	Trên phải
-Bottom left	左下	왼쪽 아래	左下	Dưới trái
-Bottom center	底部居中	아래 가운데	下中央	Dưới giữa
-Bottom right	右下	오른쪽 아래	右下	Dưới phải
-Toast position saved	已保存通知位置	알림 위치를 저장했습니다	通知の位置を保存しました	Đã lưu vị trí thông báo
-Session stopped	会话已停止	세션을 중지했습니다	セッションを停止しました	Đã dừng phiên
-Could not stop session	无法停止会话	세션을 중지하지 못했습니다	セッションを停止できませんでした	Không thể dừng phiên
-All sessions stopped	所有会话已停止	모든 세션을 중지했습니다	すべてのセッションを停止しました	Đã dừng tất cả phiên
-Could not stop all sessions	无法停止所有会话	모든 세션을 중지하지 못했습니다	すべてのセッションを停止できませんでした	Không thể dừng tất cả phiên
-Finished sessions cleared	已清除结束的会话	종료된 세션을 정리했습니다	終了済みのセッションを整理しました	Đã dọn các phiên đã kết thúc
-Removed %d finished sessions.	已移除 %d 个结束的会话。	종료된 세션 %d개를 제거했습니다.	終了済みのセッションを %d 件削除しました。	Đã xóa %d phiên đã kết thúc.
-Session cleanup failed	会话清理失败	세션 정리에 실패했습니다	セッションの整理に失敗しました	Không thể dọn phiên
-Session deleted	会话已删除	세션을 삭제했습니다	セッションを削除しました	Đã xóa phiên
-Could not delete session	无法删除会话	세션을 삭제하지 못했습니다	セッションを削除できませんでした	Không thể xóa phiên
-History entry deleted	历史记录已删除	기록을 삭제했습니다	履歴を削除しました	Đã xóa mục lịch sử
-Could not delete history entry	无法删除历史记录	기록을 삭제하지 못했습니다	履歴を削除できませんでした	Không thể xóa mục lịch sử
-Skills synced	技能已同步	스킬을 동기화했습니다	スキルを同期しました	Đã đồng bộ kỹ năng
-Skill sync failed	技能同步失败	스킬 동기화에 실패했습니다	スキルの同期に失敗しました	Không thể đồng bộ kỹ năng
-Setup complete	设置完成	설정이 완료되었습니다	セットアップが完了しました	Đã hoàn tất thiết lập
-Setup failed	设置失败	설정에 실패했습니다	セットアップに失敗しました	Không thể thiết lập
-Skill installer finished	技能安装程序已结束	스킬 설치 프로그램이 종료되었습니다	スキルインストーラーが終了しました	Trình cài đặt kỹ năng đã kết thúc
-Skill installation failed	技能安装失败	스킬 설치에 실패했습니다	スキルのインストールに失敗しました	Không thể cài đặt kỹ năng
-Skill removal command finished	技能卸载命令已结束	스킬 제거 명령이 끝났습니다	スキル削除コマンドが終了しました	Lệnh gỡ kỹ năng đã kết thúc
-Skill removal failed	技能卸载失败	스킬 제거에 실패했습니다	スキルの削除に失敗しました	Không thể gỡ kỹ năng
-Skills updated	技能已更新	스킬을 업데이트했습니다	スキルを更新しました	Đã cập nhật kỹ năng
-Skill update failed	技能更新失败	스킬 업데이트에 실패했습니다	スキルの更新に失敗しました	Không thể cập nhật kỹ năng
-Community bundles updated	社区技能包已更新	커뮤니티 번들을 업데이트했습니다	コミュニティバンドルを更新しました	Đã cập nhật các gói cộng đồng
-Community bundle update failed	社区技能包更新失败	커뮤니티 번들 업데이트에 실패했습니다	コミュニティバンドルの更新に失敗しました	Không thể cập nhật các gói cộng đồng
-Reset Item	重置此项	항목 초기화	この項目をリセット	Đặt lại mục
-Reset All	全部重置	모두 초기화	すべてリセット	Đặt lại tất cả
-Reset all settings?	重置所有设置？	모든 설정을 초기화할까요?	すべての設定をリセットしますか？	Đặt lại tất cả cài đặt?
-Restore the default value for every item in Settings.	将设置中的每一项恢复为默认值。	설정의 모든 항목을 기본값으로 되돌립니다.	設定のすべての項目を既定値に戻します。	Khôi phục giá trị mặc định cho từng mục trong phần Cài đặt.
-Item reset	此项已重置	항목을 초기화했습니다	項目をリセットしました	Đã đặt lại mục
-All settings reset	所有设置均已重置	모든 설정을 초기화했습니다	すべての設定をリセットしました	Đã đặt lại tất cả cài đặt
-Task	任务	작업	タスク	Tác vụ
-Run options	运行选项	실행 옵션	実行オプション	Tùy chọn chạy
-No skill	无技能	스킬 없음	スキルなし	Không dùng kỹ năng
-Changes save automatically.	更改会自动保存。	변경 사항을 자동으로 저장합니다.	変更は自動で保存されます。	Các thay đổi được lưu tự động.
-Switch field	切换字段	필드 전환	入力欄を切り替え	Chuyển trường
-Previous field	上一个字段	이전 필드	前の入力欄	Trường trước
-Supported agents	支持的代理	지원하는 에이전트	対応エージェント	Tác nhân được hỗ trợ
-License	许可证	라이선스	ライセンス	Giấy phép
-Copy URL	复制网址	URL 복사	URL をコピー	Sao chép URL
-Project URL copied	已复制项目网址	프로젝트 URL을 복사했습니다	プロジェクトの URL をコピーしました	Đã sao chép URL dự án
-Could not copy project URL	无法复制项目网址	프로젝트 URL을 복사할 수 없습니다	プロジェクトの URL をコピーできませんでした	Không thể sao chép URL dự án
-Clipboard request sent to your terminal	已向终端发送剪贴板请求	터미널에 클립보드 요청을 보냈습니다	端末にクリップボードの要求を送りました	Đã gửi yêu cầu sao chép đến thiết bị đầu cuối
-Your installation	当前安装	내 설치 환경	このインストール	Bản cài đặt của bạn
-Default agent	默认代理	기본 에이전트	既定のエージェント	Tác nhân mặc định
-Available skills	可用技能	사용 가능한 스킬	利用可能なスキル	Kỹ năng có sẵn
-Run coding agents with shared skills and resume their sessions.	使用共享技能运行编程代理，并恢复其会话。	공유 스킬로 코딩 에이전트를 실행하고 세션을 재개합니다.	共通のスキルでコーディングエージェントを実行し、セッションを再開できます。	Chạy tác nhân lập trình với các kỹ năng dùng chung và tiếp tục phiên làm việc.
+Home	主页	홈	ホーム	Trang chủ	मुखपृष्ठ	Inicio	Inicio	Home	Accueil	Início	Start	Startseite	Startside
+New run	新建任务	새 작업	新規タスク	Tác vụ mới	नया कार्य	Nueva tarea	Nueva tarea	Nuova attività	Nouvelle tâche	Nova tarefa	Nowe zadanie	Neue Aufgabe	Ny opgave
+Activity	活动	활동	アクティビティ	Hoạt động	गतिविधि	Actividad	Actividad	Attività	Activité	Atividade	Aktywność	Aktivität	Aktivitet
+Activity · Sessions	活动 · 会话	활동 · 세션	アクティビティ · セッション	Hoạt động · Phiên	गतिविधि · सत्र	Actividad · Sesiones	Actividad · Sesiones	Attività · Sessioni	Activité · Sessions	Atividade · Sessões	Aktywność · Sesje	Aktivität · Sitzungen	Aktivitet · Sessioner
+Activity · History	活动 · 历史记录	활동 · 기록	アクティビティ · 履歴	Hoạt động · Lịch sử	गतिविधि · इतिहास	Actividad · Historial	Actividad · Historial	Attività · Cronologia	Activité · Historique	Atividade · Histórico	Aktywność · Historia	Aktivität · Verlauf	Aktivitet · Historik
+Library	技能库	스킬 라이브러리	スキル一覧	Thư viện	लाइब्रेरी	Biblioteca	Biblioteca	Libreria	Bibliothèque	Biblioteca	Biblioteka	Bibliothek	Bibliotek
+Settings	设置	설정	設定	Cài đặt	सेटिंग्स	Ajustes	Configuración	Impostazioni	Paramètres	Configurações	Ustawienia	Einstellungen	Indstillinger
+Choose a skill	选择技能	스킬 선택	スキルを選ぶ	Chọn kỹ năng	कौशल चुनें	Elegir una habilidad	Elegir una habilidad	Scegli un’abilità	Choisir une compétence	Escolher uma habilidade	Wybierz umiejętność	Fähigkeit auswählen	Vælg en færdighed
+Running sessions	运行中的会话	실행 중인 세션	実行中のセッション	Phiên đang chạy	सक्रिय सत्र	Sesiones en curso	Sesiones activas	Sessioni in corso	Sessions en cours	Sessões em andamento	Aktywne sesje	Laufende Sitzungen	Aktive sessioner
+Sessions	会话	세션	セッション	Phiên	सत्र	Sesiones	Sesiones	Sessioni	Sessions	Sessões	Sesje	Sitzungen	Sessioner
+History	历史记录	기록	履歴	Lịch sử	इतिहास	Historial	Historial	Cronologia	Historique	Histórico	Historia	Verlauf	Historik
+Sync	同步	동기화	同期	Đồng bộ	सिंक करें	Sincronizar	Sincronizar	Sincronizza	Synchroniser	Sincronizar	Synchronizuj	Synchronisieren	Synkroniser
+Sync skills	同步技能	스킬 동기화	スキルを同期	Đồng bộ kỹ năng	कौशल सिंक करें	Sincronizar habilidades	Sincronizar habilidades	Sincronizza abilità	Synchroniser les compétences	Sincronizar habilidades	Synchronizuj umiejętności	Fähigkeiten synchronisieren	Synkroniser færdigheder
+Create	创建	만들기	作成	Tạo	बनाएँ	Crear	Crear	Crea	Créer	Criar	Utwórz	Erstellen	Opret
+Create skill	创建技能	스킬 만들기	スキルを作成	Tạo kỹ năng	कौशल बनाएँ	Crear habilidad	Crear habilidad	Crea abilità	Créer une compétence	Criar habilidade	Utwórz umiejętność	Fähigkeit erstellen	Opret færdighed
+Create a skill	创建技能	스킬 만들기	スキルを作成	Tạo kỹ năng	कौशल बनाएँ	Crear una habilidad	Crear una habilidad	Crea un’abilità	Créer une compétence	Criar uma habilidade	Utwórz umiejętność	Fähigkeit erstellen	Opret en færdighed
+Skill preview	技能预览	스킬 미리 보기	スキルのプレビュー	Xem trước kỹ năng	कौशल की झलक	Vista previa de la habilidad	Vista previa de la habilidad	Anteprima dell’abilità	Aperçu de la compétence	Prévia da habilidade	Podgląd umiejętności	Fähigkeitsvorschau	Forhåndsvisning af færdighed
+Skill library	技能库	스킬 라이브러리	スキル一覧	Thư viện kỹ năng	कौशल लाइब्रेरी	Biblioteca de habilidades	Biblioteca de habilidades	Libreria delle abilità	Bibliothèque de compétences	Biblioteca de habilidades	Biblioteka umiejętności	Fähigkeitsbibliothek	Bibliotek med færdigheder
+Usage	使用情况	사용량	利用状況	Mức sử dụng	उपयोग	Uso	Uso	Utilizzo	Utilisation	Uso	Użycie	Nutzung	Forbrug
+About Ashley	关于 Ashley	Ashley 정보	Ashley について	Giới thiệu Ashley	Ashley के बारे में	Acerca de Ashley	Acerca de Ashley	Informazioni su Ashley	À propos d’Ashley	Sobre o Ashley	O Ashley	Über Ashley	Om Ashley
+Session log	会话日志	세션 로그	セッションログ	Nhật ký phiên	सत्र लॉग	Registro de la sesión	Registro de la sesión	Registro della sessione	Journal de session	Registro da sessão	Dziennik sesji	Sitzungsprotokoll	Sessionslog
+Keyboard shortcuts	键盘快捷键	키보드 단축키	キーボードショートカット	Phím tắt	कीबोर्ड शॉर्टकट	Atajos de teclado	Atajos de teclado	Scorciatoie da tastiera	Raccourcis clavier	Atalhos de teclado	Skróty klawiszowe	Tastenkürzel	Tastaturgenveje
+Current screen	当前页面	현재 화면	現在の画面	Màn hình hiện tại	वर्तमान स्क्रीन	Pantalla actual	Pantalla actual	Schermata attuale	Écran actuel	Tela atual	Bieżący ekran	Aktueller Bildschirm	Aktuel skærm
+Keys	快捷键	단축키	ショートカット	Phím tắt	कुंजियाँ	Teclas	Teclas	Tasti	Touches	Teclas	Klawisze	Tasten	Taster
+All keys	快捷键	단축키	ショートカット	Phím tắt	सभी कुंजियाँ	Todas las teclas	Todas las teclas	Tutti i tasti	Toutes les touches	Todas as teclas	Wszystkie klawisze	Alle Tasten	Alle taster
+Commands	命令	명령	コマンド	Lệnh	कमांड	Comandos	Comandos	Comandi	Commandes	Comandos	Polecenia	Befehle	Kommandoer
+Maximize	展开列表	목록 확장	一覧を拡大	Mở rộng danh sách	पूरा फैलाएँ	Maximizar	Maximizar	Ingrandisci	Agrandir	Maximizar	Maksymalizuj	Maximieren	Maksimer
+Screenshot	截图	스크린샷	スクリーンショット	Chụp màn hình	स्क्रीनशॉट	Captura de pantalla	Captura de pantalla	Cattura schermo	Capture d’écran	Captura de tela	Zrzut ekranu	Bildschirmfoto	Skærmbillede
+Quit	退出	종료	終了	Thoát	बाहर निकलें	Salir	Salir	Esci	Quitter	Sair	Zakończ	Beenden	Afslut
+Open	打开	열기	開く	Mở	खोलें	Abrir	Abrir	Apri	Ouvrir	Abrir	Otwórz	Öffnen	Åbn
+Move	移动	이동	移動	Di chuyển	आगे-पीछे जाएँ	Moverse	Moverse	Spostati	Se déplacer	Mover	Nawiguj	Navigieren	Naviger
+Continue latest	继续最近的任务	최근 작업 계속	直近のタスクを再開	Tiếp tục tác vụ gần nhất	पिछला कार्य जारी रखें	Continuar la última tarea	Continuar la última tarea	Continua l’ultima attività	Reprendre la dernière tâche	Continuar a última tarefa	Wznów ostatnie zadanie	Letzte Aufgabe fortsetzen	Fortsæt seneste opgave
+Back	返回	뒤로	戻る	Quay lại	वापस	Volver	Volver	Indietro	Retour	Voltar	Wstecz	Zurück	Tilbage
+Open / Submit	打开或提交	열기 또는 제출	開く・送信	Mở hoặc gửi	खोलें / भेजें	Abrir / Enviar	Abrir / Enviar	Apri / Invia	Ouvrir / Envoyer	Abrir / Enviar	Otwórz / Wyślij	Öffnen / Senden	Åbn / Send
+Use skill	使用技能	스킬 사용	スキルを使う	Dùng kỹ năng	कौशल इस्तेमाल करें	Usar habilidad	Usar habilidad	Usa abilità	Utiliser la compétence	Usar habilidade	Użyj umiejętności	Fähigkeit verwenden	Brug færdighed
+Search	搜索	검색	検索	Tìm kiếm	खोजें	Buscar	Buscar	Cerca	Rechercher	Buscar	Szukaj	Suchen	Søg
+Preview	预览	미리 보기	プレビュー	Xem trước	झलक	Vista previa	Vista previa	Anteprima	Aperçu	Prévia	Podgląd	Vorschau	Forhåndsvisning
+Start	开始	시작	開始	Bắt đầu	शुरू करें	Iniciar	Iniciar	Avvia	Démarrer	Iniciar	Rozpocznij	Starten	Start
+Name	名称	이름	名前	Tên	नाम	Nombre	Nombre	Nome	Nom	Nome	Nazwa	Name	Navn
+Skill	技能	스킬	スキル	Kỹ năng	कौशल	Habilidad	Habilidad	Abilità	Compétence	Habilidade	Umiejętność	Fähigkeit	Færdighed
+Options	选项	옵션	オプション	Tùy chọn	विकल्प	Opciones	Opciones	Opzioni	Options	Opções	Opcje	Optionen	Valg
+Attach/Resume	连接或继续	연결 또는 재개	接続・再開	Kết nối hoặc tiếp tục	जुड़ें/फिर शुरू करें	Conectar/Reanudar	Conectar/Reanudar	Collega/Riprendi	Rattacher/Reprendre	Conectar/Retomar	Dołącz/Wznów	Verbinden/Fortsetzen	Tilslut/Genoptag
+Resume	继续	재개	再開	Tiếp tục	फिर शुरू करें	Reanudar	Reanudar	Riprendi	Reprendre	Retomar	Wznów	Fortsetzen	Genoptag
+Scope	范围	범위	範囲	Phạm vi	दायरा	Ámbito	Alcance	Ambito	Portée	Escopo	Zakres	Bereich	Omfang
+Clear	清除	지우기	クリア	Xóa bộ lọc	साफ़ करें	Limpiar	Limpiar	Pulisci	Effacer	Limpar	Wyczyść	Leeren	Ryd
+Rename	重命名	이름 변경	名前を変更	Đổi tên	नाम बदलें	Cambiar nombre	Cambiar nombre	Rinomina	Renommer	Renomear	Zmień nazwę	Umbenennen	Omdøb
+Log	日志	로그	ログ	Nhật ký	लॉग	Registro	Registro	Registro	Journal	Registro	Dziennik	Protokoll	Log
+Copy ID	复制 ID	ID 복사	ID をコピー	Sao chép ID	आईडी कॉपी करें	Copiar ID	Copiar ID	Copia ID	Copier l’identifiant	Copiar ID	Kopiuj ID	ID kopieren	Kopiér ID
+Sort	排序	정렬	並べ替え	Sắp xếp	क्रमबद्ध करें	Ordenar	Ordenar	Ordina	Trier	Ordenar	Sortuj	Sortieren	Sortér
+Refresh	刷新	새로 고침	更新	Làm mới	रीफ़्रेश करें	Actualizar	Actualizar	Aggiorna	Actualiser	Atualizar	Odśwież	Aktualisieren	Opdater
+Metadata	元数据	메타데이터	メタデータ	Siêu dữ liệu	मेटाडेटा	Metadatos	Metadatos	Metadati	Métadonnées	Metadados	Metadane	Metadaten	Metadata
+Stop	停止	중지	停止	Dừng	रोकें	Detener	Detener	Arresta	Arrêter	Parar	Zatrzymaj	Stoppen	Stop
+Stop all	全部停止	모두 중지	すべて停止	Dừng tất cả	सभी रोकें	Detener todas	Detener todas	Arresta tutte	Tout arrêter	Parar todas	Zatrzymaj wszystkie	Alle stoppen	Stop alle
+Clean finished	清理已结束的会话	종료된 세션 정리	終了済みセッションを整理	Dọn phiên đã kết thúc	समाप्त सत्र हटाएँ	Borrar sesiones finalizadas	Borrar sesiones terminadas	Rimuovi sessioni terminate	Effacer les sessions terminées	Limpar sessões encerradas	Usuń zakończone sesje	Beendete Sitzungen entfernen	Fjern afsluttede sessioner
+Delete	删除	삭제	削除	Xóa	हटाएँ	Eliminar	Eliminar	Elimina	Supprimer	Excluir	Usuń	Löschen	Slet
+Pages	翻页	페이지	ページ	Trang	पृष्ठ	Páginas	Páginas	Pagine	Pages	Páginas	Strony	Seiten	Sider
+Page	翻页	페이지 이동	ページ移動	Chuyển trang	पृष्ठ	Página	Página	Pagina	Page	Página	Strona	Seite	Side
+Tabs	切换标签页	탭 전환	タブ切替	Đổi thẻ	टैब	Pestañas	Pestañas	Schede	Onglets	Abas	Karty	Tabs	Faner
+Done	完成	완료	完了	Xong	हो गया	Listo	Listo	Fine	Terminé	Concluído	Gotowe	Fertig	Færdig
+Select	选择	선택	選択	Chọn	चुनें	Seleccionar	Seleccionar	Seleziona	Sélectionner	Selecionar	Wybierz	Auswählen	Vælg
+Next	下一步	다음	次へ	Tiếp	अगला	Siguiente	Siguiente	Avanti	Suivant	Avançar	Dalej	Weiter	Næste
+Scroll	滚动	스크롤	スクロール	Cuộn	स्क्रॉल करें	Desplazarse	Desplazarse	Scorri	Faire défiler	Rolar	Przewiń	Scrollen	Rul
+Ends	首尾	맨 처음 또는 끝	先頭・末尾	Đầu hoặc cuối	आरंभ/अंत	Inicio/Fin	Inicio/Fin	Inizio/Fine	Début/Fin	Início/Fim	Początek/Koniec	Anfang/Ende	Start/Slut
+Save	保存	저장	保存	Lưu	सहेजें	Guardar	Guardar	Salva	Enregistrer	Salvar	Zapisz	Speichern	Gem
+Back to editor	返回编辑器	편집기로 돌아가기	エディターに戻る	Về trình chỉnh sửa	संपादक पर लौटें	Volver al editor	Volver al editor	Torna all’editor	Revenir à l’éditeur	Voltar ao editor	Wróć do edytora	Zurück zum Editor	Tilbage til editoren
+Sync again	重新同步	다시 동기화	再同期	Đồng bộ lại	फिर सिंक करें	Volver a sincronizar	Sincronizar de nuevo	Sincronizza di nuovo	Synchroniser à nouveau	Sincronizar novamente	Synchronizuj ponownie	Erneut synchronisieren	Synkroniser igen
+Set up CLI	配置 CLI	CLI 설정	CLI を設定	Thiết lập CLI	CLI सेट करें	Configurar la CLI	Configurar la CLI	Configura la CLI	Configurer la CLI	Configurar a CLI	Skonfiguruj CLI	CLI einrichten	Konfigurer CLI
+Details	详情	상세 정보	詳細	Chi tiết	विवरण	Detalles	Detalles	Dettagli	Détails	Detalhes	Szczegóły	Details	Detaljer
+DETAILS	详情	상세 정보	詳細	Chi tiết	विवरण	DETALLES	DETALLES	DETTAGLI	DÉTAILS	DETALHES	SZCZEGÓŁY	DETAILS	DETALJER
+Results	结果	결과	結果	Kết quả	परिणाम	Resultados	Resultados	Risultati	Résultats	Resultados	Wyniki	Ergebnisse	Resultater
+Choose	选择	선택	選択	Chọn	चुनें	Elegir	Elegir	Scegli	Choisir	Escolher	Wybierz	Wählen	Vælg
+Accept	确认	확인	確定	Xác nhận	स्वीकार करें	Aceptar	Aceptar	Accetta	Accepter	Aceitar	Zaakceptuj	Annehmen	Acceptér
+Confirm	确认	확인	確定	Xác nhận	पुष्टि करें	Confirmar	Confirmar	Conferma	Confirmer	Confirmar	Potwierdź	Bestätigen	Bekræft
+Cancel	取消	취소	キャンセル	Hủy	रद्द करें	Cancelar	Cancelar	Annulla	Annuler	Cancelar	Anuluj	Abbrechen	Annuller
+Read	阅读	읽기	読む	Đọc	पढ़ें	Leer	Leer	Leggi	Lire	Ler	Czytaj	Lesen	Læs
+Close	关闭	닫기	閉じる	Đóng	बंद करें	Cerrar	Cerrar	Chiudi	Fermer	Fechar	Zamknij	Schließen	Luk
+Terminal	跟随终端	터미널 언어	端末の言語	Theo hệ thống	टर्मिनल की भाषा	Idioma del terminal	Idioma de la terminal	Lingua del terminale	Langue du terminal	Idioma do terminal	Język terminala	Terminalsprache	Terminalens sprog
+Language	语言	언어	言語	Ngôn ngữ	भाषा	Idioma	Idioma	Lingua	Langue	Idioma	Język	Sprache	Sprog
+Shortcut bar	快捷键栏	단축키 표시줄	ショートカットバー	Thanh phím tắt	शॉर्टकट पट्टी	Barra de atajos	Barra de atajos	Barra delle scorciatoie	Barre de raccourcis	Barra de atalhos	Pasek skrótów	Kürzelleiste	Genvejslinje
+On	开启	켜짐	オン	Bật	चालू	Activado	Activado	Attivo	Activé	Ativado	Włączone	Ein	Til
+Off	关闭	꺼짐	オフ	Tắt	बंद	Desactivado	Desactivado	Disattivato	Désactivé	Desativado	Wyłączone	Aus	Fra
+Coding agent	编程代理	코딩 에이전트	コーディングエージェント	Tác nhân lập trình	कोडिंग एजेंट	Agente de programación	Agente de programación	Agente di programmazione	Agent de programmation	Agente de programação	Agent programistyczny	Programmieragent	Programmeringsagent
+Appearance	外观	모양	外観	Giao diện	रूप-रंग	Apariencia	Apariencia	Aspetto	Apparence	Aparência	Wygląd	Erscheinungsbild	Udseende
+Accent color	强调色	강조 색상	アクセントカラー	Màu nhấn	प्रमुख रंग	Color de acento	Color de acento	Colore di risalto	Couleur d’accentuation	Cor de destaque	Kolor akcentu	Akzentfarbe	Accentfarve
+Auto	自动	자동	自動	Tự động	स्वचालित	Automático	Automático	Automatico	Automatique	Automático	Automatyczny	Automatisch	Automatisk
+Dark	深色	어둡게	ダーク	Tối	गहरा	Oscuro	Oscuro	Scuro	Sombre	Escuro	Ciemny	Dunkel	Mørk
+Light	浅色	밝게	ライト	Sáng	हल्का	Claro	Claro	Chiaro	Clair	Claro	Jasny	Hell	Lys
+Blue	蓝色	파랑	青	Xanh dương	नीला	Azul	Azul	Blu	Bleu	Azul	Niebieski	Blau	Blå
+Green	绿色	초록	緑	Xanh lá	हरा	Verde	Verde	Verde	Vert	Verde	Zielony	Grün	Grøn
+Purple	紫色	보라	紫	Tím	बैंगनी	Morado	Morado	Viola	Violet	Roxo	Fioletowy	Violett	Lilla
+Orange	橙色	주황	オレンジ	Cam	नारंगी	Naranja	Naranja	Arancione	Orange	Laranja	Pomarańczowy	Orange	Orange
+Rose	玫瑰色	장밋빛	ローズ	Hồng	गुलाबी	Rosa	Rosa	Rosa	Rose	Rosa	Różowy	Rosa	Rosa
+Cyan	青色	청록	シアン	Xanh lơ	सियान	Cian	Cian	Ciano	Cyan	Ciano	Cyjan	Cyan	Cyan
+Ocean	海洋	바다	オーシャン	Đại dương	सागर	Océano	Océano	Oceano	Océan	Oceano	Ocean	Ozean	Hav
+Sunset	日落	노을	夕焼け	Hoàng hôn	सूर्यास्त	Atardecer	Atardecer	Tramonto	Coucher de soleil	Pôr do sol	Zachód słońca	Sonnenuntergang	Solnedgang
+Grape	葡萄	포도	グレープ	Nho	अंगूरी	Uva	Uva	Uva	Raisin	Uva	Winogrono	Traube	Drue
+Forest	森林	숲	フォレスト	Rừng	वन	Bosque	Bosque	Foresta	Forêt	Floresta	Las	Wald	Skov
+Welcome to Ashley	欢迎使用 Ashley	Ashley에 오신 것을 환영합니다	Ashley へようこそ	Chào mừng bạn đến với Ashley	Ashley में आपका स्वागत है	Te damos la bienvenida a Ashley	Te damos la bienvenida a Ashley	Ti diamo il benvenuto in Ashley	Bienvenue dans Ashley	Boas-vindas ao Ashley	Witamy w Ashley	Willkommen bei Ashley	Velkommen til Ashley
+Make Ashley feel like yours. Changes save automatically.	自定义 Ashley。更改将自动保存。	Ashley를 원하는 대로 설정하세요. 변경 사항은 자동으로 저장됩니다.	Ashley を自分好みに設定できます。変更は自動で保存されます。	Tùy chỉnh Ashley. Các thay đổi được lưu tự động.	अपनी पसंद के अनुसार Ashley सेट करें। बदलाव अपने आप सहेजे जाते हैं।	Personaliza Ashley a tu gusto. Los cambios se guardan automáticamente.	Personaliza Ashley a tu gusto. Los cambios se guardan automáticamente.	Personalizza Ashley. Le modifiche vengono salvate automaticamente.	Personnalisez Ashley. Les modifications sont enregistrées automatiquement.	Personalize o Ashley. As alterações são salvas automaticamente.	Dostosuj Ashley do swoich potrzeb. Zmiany zapisują się automatycznie.	Passe Ashley an deine Wünsche an. Änderungen werden automatisch gespeichert.	Tilpas Ashley, som du vil. Ændringer gemmes automatisk.
+Choose your coding agent and appearance to get started.	选择编程代理和外观即可开始。	코딩 에이전트와 모양을 선택하세요.	使用するエージェントと外観を選んでください。	Chọn tác nhân lập trình và giao diện để bắt đầu.	शुरू करने के लिए कोडिंग एजेंट और रूप-रंग चुनें।	Elige tu agente de programación y la apariencia para empezar.	Para comenzar, elige tu agente de programación y la apariencia.	Per iniziare, scegli l’agente di programmazione e l’aspetto.	Pour commencer, choisissez votre agent de programmation et l’apparence de l’interface.	Para começar, escolha seu agente de programação e a aparência da interface.	Aby rozpocząć, wybierz agenta programistycznego i wygląd interfejsu.	Wähle zuerst deinen Programmieragenten und das Erscheinungsbild aus.	Vælg din programmeringsagent og dit foretrukne udseende for at komme i gang.
+What would you like to work on?	你想做什么？	무엇을 작업할까요?	何を作業しますか？	Bạn muốn làm gì?	आप किस पर काम करना चाहते हैं?	¿En qué te gustaría trabajar?	¿En qué te gustaría trabajar?	A cosa vuoi lavorare?	Sur quoi souhaitez-vous travailler ?	Em que você gostaria de trabalhar?	Nad czym chcesz pracować?	Woran möchtest du arbeiten?	Hvad vil du arbejde på?
+Start something new, or pick up where you left off.	开始新任务，或继续之前的工作。	새 작업을 시작하거나 이전 작업을 계속하세요.	新しい作業を始めるか、前の作業を続けましょう。	Bắt đầu tác vụ mới hoặc tiếp tục công việc trước đó.	नया कार्य शुरू करें या पिछला काम जारी रखें।	Empieza algo nuevo o retoma tu trabajo anterior.	Comienza algo nuevo o retoma tu trabajo anterior.	Inizia una nuova attività o riprendi da dove hai lasciato.	Commencez une nouvelle tâche ou reprenez votre travail.	Comece uma nova tarefa ou retome de onde parou.	Rozpocznij nowe zadanie lub wznów poprzednie.	Beginne eine neue Aufgabe oder setze deine Arbeit fort.	Start en ny opgave, eller fortsæt dit tidligere arbejde.
+Welcome to Ashley. Choose New run to get started.	欢迎使用 Ashley。请选择新建任务。	Ashley에 오신 것을 환영합니다. 새 작업을 선택하세요.	Ashley へようこそ。新規タスクを選んでください。	Chào mừng bạn đến với Ashley. Chọn Tác vụ mới để bắt đầu.	Ashley में आपका स्वागत है। शुरू करने के लिए “नया कार्य” चुनें।	Te damos la bienvenida a Ashley. Elige «Nueva tarea» para empezar.	Te damos la bienvenida a Ashley. Elige «Nueva tarea» para comenzar.	Ti diamo il benvenuto in Ashley. Per iniziare, scegli «Nuova attività».	Bienvenue dans Ashley. Choisissez « Nouvelle tâche » pour commencer.	Boas-vindas ao Ashley. Selecione “Nova tarefa” para começar.	Witamy w Ashley. Aby rozpocząć, wybierz „Nowe zadanie”.	Willkommen bei Ashley. Wähle zum Start „Neue Aufgabe“.	Velkommen til Ashley. Vælg »Ny opgave« for at komme i gang.
+Describe a task. Add a skill if useful.	描述任务。可按需添加技能。	작업을 설명하세요. 필요하면 스킬을 추가하세요.	タスクを入力します。必要に応じてスキルを追加できます。	Mô tả tác vụ. Thêm kỹ năng nếu cần.	कार्य का वर्णन करें। ज़रूरत हो तो कौशल जोड़ें।	Describe una tarea. Añade una habilidad si te resulta útil.	Describe una tarea. Agrega una habilidad si te resulta útil.	Descrivi un’attività. Se ti è utile, aggiungi un’abilità.	Décrivez une tâche. Ajoutez une compétence si nécessaire.	Descreva uma tarefa. Adicione uma habilidade se for útil.	Opisz zadanie. W razie potrzeby dodaj umiejętność.	Beschreibe eine Aufgabe. Füge bei Bedarf eine Fähigkeit hinzu.	Beskriv en opgave. Tilføj en færdighed efter behov.
+Return to work already in progress.	返回正在进行的工作。	진행 중인 작업으로 돌아갑니다.	進行中の作業に戻ります。	Quay lại công việc đang thực hiện.	चालू कार्य पर लौटें।	Retoma una tarea en curso.	Retoma una tarea en curso.	Torna a un’attività in corso.	Reprenez une tâche en cours.	Retome uma tarefa em andamento.	Wróć do trwającego zadania.	Kehre zu einer laufenden Aufgabe zurück.	Vend tilbage til en igangværende opgave.
+Find and resume a past conversation.	查找并继续之前的对话。	이전 대화를 찾아 계속합니다.	過去の会話を探して再開します。	Tìm và tiếp tục một cuộc trò chuyện trước đó.	पुरानी बातचीत खोजें और जारी रखें।	Busca una conversación anterior y reanúdala.	Busca una conversación anterior y retómala.	Trova e riprendi una conversazione precedente.	Recherchez une conversation précédente et reprenez-la.	Encontre e retome uma conversa anterior.	Znajdź i wznów wcześniejszą rozmowę.	Suche ein früheres Gespräch und setze es fort.	Find og genoptag en tidligere samtale.
+01  WORKSPACE	01  工作区	01  작업 공간	01  ワークスペース	01  KHÔNG GIAN LÀM VIỆC	01  कार्यक्षेत्र	01  ESPACIO DE TRABAJO	01  ESPACIO DE TRABAJO	01  AREA DI LAVORO	01  ESPACE DE TRAVAIL	01  ESPAÇO DE TRABALHO	01  OBSZAR ROBOCZY	01  ARBEITSBEREICH	01  ARBEJDSOMRÅDE
+02  RECENT CONVERSATIONS	02  最近对话	02  최근 대화	02  最近の会話	02  CUỘC TRÒ CHUYỆN GẦN ĐÂY	02  हाल की बातचीत	02  CONVERSACIONES RECIENTES	02  CONVERSACIONES RECIENTES	02  CONVERSAZIONI RECENTI	02  CONVERSATIONS RÉCENTES	02  CONVERSAS RECENTES	02  OSTATNIE ROZMOWY	02  LETZTE GESPRÄCHE	02  SENESTE SAMTALER
+03  YOUR TOOLS	03  工具	03  도구	03  ツール	03  CÔNG CỤ	03  आपके साधन	03  TUS HERRAMIENTAS	03  TUS HERRAMIENTAS	03  I TUOI STRUMENTI	03  VOS OUTILS	03  SUAS FERRAMENTAS	03  TWOJE NARZĘDZIA	03  DEINE WERKZEUGE	03  DINE VÆRKTØJER
+Search…	搜索…	검색…	検索…	Tìm kiếm…	खोजें…	Buscar…	Buscar…	Cerca…	Rechercher…	Buscar…	Szukaj…	Suchen…	Søg…
+Search skills…	搜索技能…	스킬 검색…	スキルを検索…	Tìm kỹ năng…	कौशल खोजें…	Buscar habilidades…	Buscar habilidades…	Cerca abilità…	Rechercher des compétences…	Buscar habilidades…	Szukaj umiejętności…	Fähigkeiten suchen…	Søg efter færdigheder…
+Search sessions…	搜索会话…	세션 검색…	セッションを検索…	Tìm phiên…	सत्र खोजें…	Buscar sesiones…	Buscar sesiones…	Cerca sessioni…	Rechercher des sessions…	Buscar sessões…	Szukaj sesji…	Sitzungen suchen…	Søg efter sessioner…
+Search history…	搜索历史记录…	기록 검색…	履歴を検索…	Tìm trong lịch sử…	इतिहास में खोजें…	Buscar en el historial…	Buscar en el historial…	Cerca nella cronologia…	Rechercher dans l’historique…	Buscar no histórico…	Szukaj w historii…	Verlauf durchsuchen…	Søg i historikken…
+Search directory…	搜索目录…	디렉터리 검색…	ディレクトリを検索…	Tìm thư mục…	निर्देशिका में खोजें…	Buscar en el directorio…	Buscar en el directorio…	Cerca nella directory…	Rechercher dans le répertoire…	Buscar no diretório…	Szukaj w katalogu…	Verzeichnis durchsuchen…	Søg i mappen…
+Search for commands…	搜索命令…	명령 검색…	コマンドを検索…	Tìm lệnh…	कमांड खोजें…	Buscar comandos…	Buscar comandos…	Cerca comandi…	Rechercher des commandes…	Buscar comandos…	Szukaj poleceń…	Befehle suchen…	Søg efter kommandoer…
+Session actions…	会话操作…	세션 작업…	セッション操作…	Thao tác phiên…	सत्र की कार्रवाइयाँ…	Acciones de sesión…	Acciones de sesión…	Azioni della sessione…	Actions de la session…	Ações da sessão…	Działania sesji…	Sitzungsaktionen…	Sessionshandlinger…
+No matching commands	没有匹配的命令	일치하는 명령이 없습니다	一致するコマンドがありません	Không có lệnh phù hợp	कोई मेल खाती कमांड नहीं	Ningún comando coincide	Ningún comando coincide	Nessun comando corrispondente	Aucune commande correspondante	Nenhum comando correspondente	Brak pasujących poleceń	Keine passenden Befehle	Ingen matchende kommandoer
+Actions	操作	작업	操作	Thao tác	कार्रवाइयाँ	Acciones	Acciones	Azioni	Actions	Ações	Działania	Aktionen	Handlinger
+All fields	所有字段	모든 필드	すべての項目	Mọi trường	सभी फ़ील्ड	Todos los campos	Todos los campos	Tutti i campi	Tous les champs	Todos os campos	Wszystkie pola	Alle Felder	Alle felter
+Directory	目录	디렉터리	ディレクトリ	Thư mục	निर्देशिका	Directorio	Directorio	Directory	Répertoire	Diretório	Katalog	Verzeichnis	Mappe
+All	全部	전체	すべて	Tất cả	सभी	Todo	Todo	Tutto	Tout	Tudo	Wszystko	Alle	Alle
+Dir	目录	폴더	フォルダ	Thư mục	निर्दे.	Dir.	Dir.	Dir.	Rép.	Dir.	Kat.	Verz.	Mappe
+Sess	会话	세션	セッション	Phiên	सत्र	Ses.	Ses.	Sess.	Sess.	Sess.	Ses.	Sitz.	Sess.
+Hist	历史	기록	履歴	Sử	इतिहास	Hist.	Hist.	Cron.	Hist.	Hist.	Hist.	Verl.	Hist.
+sessions	个会话	세션	セッション	phiên	सत्र	sesiones	sesiones	sessioni	sessions	sessões	sesje	Sitzungen	sessioner
+session	个会话	세션	セッション	phiên	सत्र	sesión	sesión	sessione	session	sessão	sesja	Sitzung	session
+entries	条记录	항목	件	mục	प्रविष्टियाँ	entradas	entradas	voci	entrées	entradas	wpisy	Einträge	poster
+entry	条记录	항목	件	mục	प्रविष्टि	entrada	entrada	voce	entrée	entrada	wpis	Eintrag	post
+No matching results.	没有匹配的结果。	일치하는 결과가 없습니다.	一致する結果がありません。	Không có kết quả phù hợp.	कोई परिणाम मेल नहीं खाता।	No hay resultados que coincidan.	No hay resultados que coincidan.	Nessun risultato corrispondente.	Aucun résultat correspondant.	Nenhum resultado correspondente.	Brak pasujących wyników.	Keine passenden Ergebnisse.	Ingen matchende resultater.
+Nothing here yet.	这里还没有内容。	아직 항목이 없습니다.	まだ項目がありません。	Chưa có mục nào.	अभी यहाँ कुछ नहीं है।	Todavía no hay nada aquí.	Todavía no hay nada aquí.	Ancora nessun elemento.	Aucun élément pour le moment.	Ainda não há nada aqui.	Tu jeszcze nic nie ma.	Noch keine Einträge.	Der er endnu ingen poster.
+Ctrl+2 starts a new conversation.	按 Ctrl+2 开始新对话。	Ctrl+2로 새 대화를 시작합니다.	Ctrl+2 で新しい会話を始めます。	Nhấn Ctrl+2 để bắt đầu cuộc trò chuyện mới.	Ctrl+2 से नई बातचीत शुरू होती है।	Ctrl+2 inicia una conversación.	Ctrl+2 inicia una conversación.	Ctrl+2 avvia una nuova conversazione.	Ctrl+2 lance une nouvelle conversation.	Ctrl+2 inicia uma nova conversa.	Ctrl+2 rozpoczyna nową rozmowę.	Ctrl+2 startet ein neues Gespräch.	Ctrl+2 starter en ny samtale.
+Ctrl+U clears the search.	按 Ctrl+U 清除搜索。	Ctrl+U로 검색어를 지웁니다.	Ctrl+U で検索をクリアします。	Nhấn Ctrl+U để xóa tìm kiếm.	Ctrl+U से खोज साफ़ होती है।	Ctrl+U borra la búsqueda.	Ctrl+U borra la búsqueda.	Ctrl+U cancella la ricerca.	Ctrl+U efface la recherche.	Ctrl+U limpa a busca.	Ctrl+U czyści wyszukiwanie.	Ctrl+U leert die Suche.	Ctrl+U rydder søgningen.
+Recent output · l opens full log	最近输出 · 按 l 查看完整日志	최근 출력 · l로 전체 로그 열기	最近の出力 · l で全ログを開く	Kết quả gần đây · Nhấn l để mở toàn bộ nhật ký	हाल का आउटपुट · पूरा लॉग खोलने के लिए l दबाएँ	Salida reciente · l abre el registro completo	Salida reciente · l abre el registro completo	Output recente · l apre il log completo	Sortie récente · l ouvre le journal complet	Saída recente · l abre o log completo	Ostatnie dane wyjściowe · l otwiera cały dziennik	Letzte Ausgabe · l öffnet das gesamte Protokoll	Seneste output · l åbner hele loggen
+Describe what you want to build, fix, or understand…	描述你想构建、修复或了解的内容…	만들거나 수정하거나 알아보고 싶은 내용을 적으세요…	作成、修正、確認したい内容を入力…	Mô tả điều bạn muốn tạo, sửa hoặc tìm hiểu…	बताएँ कि आप क्या बनाना, ठीक करना या समझना चाहते हैं…	Describe qué quieres crear, corregir o entender…	Describe qué quieres crear, corregir o entender…	Descrivi cosa vuoi creare, correggere o capire…	Décrivez ce que vous voulez créer, corriger ou comprendre…	Descreva o que deseja criar, corrigir ou entender…	Opisz, co chcesz utworzyć, naprawić lub zrozumieć…	Beschreibe, was du erstellen, reparieren oder verstehen möchtest…	Beskriv, hvad du vil bygge, rette eller forstå…
+Enter a question, then Enter to run	输入问题，然后按 Enter 运行	질문을 입력하고 Enter를 눌러 실행하세요	質問を入力し、Enter で実行	Thêm câu hỏi rồi nhấn Enter để chạy	प्रश्न लिखें, फिर चलाने के लिए Enter दबाएँ	Escribe una pregunta y pulsa Enter para ejecutarla	Escribe una pregunta y presiona Enter para ejecutarla	Scrivi una domanda e premi Enter per avviare	Saisissez une question et appuyez sur Enter pour lancer la tâche	Digite uma pergunta e pressione Enter para executar	Wpisz pytanie i naciśnij Enter, aby rozpocząć	Frage eingeben und mit Enter starten	Skriv et spørgsmål, og tryk på Enter for at starte
+Start a new conversation	开始新对话	새 대화 시작	新しい会話を開始	Bắt đầu cuộc trò chuyện mới	नई बातचीत शुरू करें	Iniciar una conversación	Iniciar una conversación	Avvia una nuova conversazione	Démarrer une conversation	Iniciar uma nova conversa	Rozpocznij nową rozmowę	Neues Gespräch starten	Start en ny samtale
+Untitled	未命名	제목 없음	無題	Chưa đặt tên	बिना शीर्षक	Sin título	Sin título	Senza titolo	Sans titre	Sem título	Bez tytułu	Ohne Titel	Uden titel
+No skill · a direct conversation	无技能 · 直接对话	스킬 없이 바로 대화	スキルなしで会話	Trò chuyện trực tiếp	कोई कौशल नहीं · सीधी बातचीत	Sin habilidad · conversación directa	Sin habilidad · conversación directa	Nessuna abilità · conversazione diretta	Sans compétence · conversation directe	Sem habilidade · conversa direta	Bez umiejętności · rozmowa bezpośrednia	Ohne Fähigkeit · direktes Gespräch	Ingen færdighed · direkte samtale
+Agent	代理	에이전트	エージェント	Tác nhân	एजेंट	Agente	Agente	Agente	Agent	Agente	Agent	Agent	Agent
+Permissions	权限	권한	権限	Quyền	अनुमतियाँ	Permisos	Permisos	Autorizzazioni	Autorisations	Permissões	Uprawnienia	Berechtigungen	Tilladelser
+Default	默认	기본	既定	Mặc định	डिफ़ॉल्ट	Por defecto	Predeterminado	Predefinito	Par défaut	Padrão	Domyślne	Standard	Standard
+Full access	完全访问	전체 접근	フルアクセス	Toàn quyền	पूरी पहुँच	Acceso completo	Acceso completo	Accesso completo	Accès complet	Acesso total	Pełny dostęp	Vollzugriff	Fuld adgang
+Start conversation	开始对话	대화 시작	会話を開始	Bắt đầu trò chuyện	बातचीत शुरू करें	Iniciar conversación	Iniciar conversación	Avvia conversazione	Démarrer la conversation	Iniciar conversa	Rozpocznij rozmowę	Gespräch starten	Start samtale
+Session name	会话名称	세션 이름	セッション名	Tên phiên	सत्र का नाम	Nombre de la sesión	Nombre de la sesión	Nome della sessione	Nom de la session	Nome da sessão	Nazwa sesji	Sitzungsname	Sessionsnavn
+Delete this history entry?	删除这条历史记录？	이 기록을 삭제할까요?	この履歴を削除しますか？	Xóa mục lịch sử này?	इतिहास से यह प्रविष्टि हटाएँ?	¿Eliminar esta entrada del historial?	¿Eliminar esta entrada del historial?	Eliminare questa voce dalla cronologia?	Supprimer cette entrée de l’historique ?	Excluir esta entrada do histórico?	Usunąć ten wpis z historii?	Diesen Eintrag aus dem Verlauf löschen?	Slet denne post fra historikken?
+Remove all finished sessions?	移除所有已结束的会话？	종료된 세션을 모두 지울까요?	終了済みセッションをすべて削除しますか？	Xóa mọi phiên đã kết thúc?	सभी समाप्त सत्र हटाएँ?	¿Eliminar todas las sesiones finalizadas?	¿Eliminar todas las sesiones finalizadas?	Rimuovere tutte le sessioni terminate?	Supprimer toutes les sessions terminées ?	Remover todas as sessões encerradas?	Usunąć wszystkie zakończone sesje?	Alle beendeten Sitzungen entfernen?	Fjern alle afsluttede sessioner?
+Stop all running sessions?	停止所有运行中的会话？	실행 중인 세션을 모두 중지할까요?	実行中のセッションをすべて停止しますか？	Dừng mọi phiên đang chạy?	सभी सक्रिय सत्र रोकें?	¿Detener todas las sesiones en curso?	¿Detener todas las sesiones en curso?	Arrestare tutte le sessioni attive?	Arrêter toutes les sessions en cours ?	Parar todas as sessões em execução?	Zatrzymać wszystkie aktywne sesje?	Alle laufenden Sitzungen stoppen?	Stop alle aktive sessioner?
+Stop this session?	停止此会话？	이 세션을 중지할까요?	このセッションを停止しますか？	Dừng phiên này?	यह सत्र रोकें?	¿Detener esta sesión?	¿Detener esta sesión?	Arrestare questa sessione?	Arrêter cette session ?	Parar esta sessão?	Zatrzymać tę sesję?	Diese Sitzung stoppen?	Stop denne session?
+Delete this session and log?	删除此会话及其日志？	이 세션과 로그를 삭제할까요?	このセッションとログを削除しますか？	Xóa phiên và nhật ký này?	यह सत्र और इसका लॉग मिटाएँ?	¿Eliminar esta sesión y su registro?	¿Eliminar esta sesión y su registro?	Eliminare questa sessione e il suo log?	Supprimer cette session et son journal ?	Excluir esta sessão e seu log?	Usunąć tę sesję i jej dziennik?	Diese Sitzung und ihr Protokoll löschen?	Slet denne session og dens log?
+Kill all sessions	停止所有会话	모든 세션 중지	すべてのセッションを停止	Dừng mọi phiên	सभी सत्र रोकें	Forzar la parada de todas las sesiones	Forzar el cierre de todas las sesiones	Forza l’arresto di tutte le sessioni	Forcer l’arrêt de toutes les sessions	Forçar o encerramento de todas as sessões	Wymuś zakończenie wszystkich sesji	Alle Sitzungen zwangsweise beenden	Gennemtving stop af alle sessioner
+Clean finished sessions	清理已结束的会话	종료된 세션 정리	終了済みセッションを整理	Dọn phiên đã kết thúc	समाप्त सत्र हटाएँ	Limpiar las sesiones finalizadas	Limpiar las sesiones finalizadas	Rimuovi le sessioni terminate	Nettoyer les sessions terminées	Limpar sessões encerradas	Usuń zakończone sesje	Beendete Sitzungen aufräumen	Ryd afsluttede sessioner
+Show all keyboard shortcuts	显示所有快捷键	모든 단축키 표시	すべてのショートカットを表示	Hiện mọi phím tắt	सभी कीबोर्ड शॉर्टकट दिखाएँ	Mostrar todos los atajos de teclado	Mostrar todos los atajos de teclado	Mostra tutte le scorciatoie da tastiera	Afficher tous les raccourcis clavier	Mostrar todos os atalhos de teclado	Pokaż wszystkie skróty klawiszowe	Alle Tastenkürzel anzeigen	Vis alle tastaturgenveje
+Remove #%d from Ashley history. The agent's conversation remains available in its own storage.	从 Ashley 历史记录中移除第 %d 条记录。代理仍保留其对话。	Ashley 기록에서 #%d 항목을 삭제합니다. 에이전트에 저장된 대화는 유지됩니다.	Ashley の履歴から #%d を削除します。エージェントに保存された会話は残ります。	Xóa mục #%d khỏi lịch sử Ashley. Cuộc trò chuyện vẫn còn trong bộ nhớ của tác nhân.	Ashley के इतिहास से #%d हटाएँ। एजेंट के अपने संग्रह में बातचीत उपलब्ध रहेगी।	Elimina la entrada #%d del historial de Ashley. La conversación seguirá disponible en el almacenamiento del agente.	Elimina la entrada #%d del historial de Ashley. La conversación seguirá disponible en el almacenamiento del agente.	Rimuovi la voce #%d dalla cronologia di Ashley. La conversazione resterà disponibile nell’archivio dell’agente.	Supprimez l’entrée nº %d de l’historique d’Ashley. La conversation restera disponible dans le stockage de l’agent.	Remova a entrada nº %d do histórico do Ashley. A conversa continuará disponível no armazenamento do agente.	Usuń wpis nr %d z historii Ashley. Rozmowa pozostanie dostępna w pamięci agenta.	Entferne Eintrag Nr. %d aus dem Ashley-Verlauf. Das Gespräch bleibt im Speicher des Agenten verfügbar.	Fjern post nr. %d fra Ashleys historik. Samtalen er stadig tilgængelig i agentens eget lager.
+Remove finished session records in every directory, including hidden results. Keep their logs and all running sessions.	移除所有目录中已结束的会话记录，包括隐藏结果。保留日志和运行中的会话。	숨겨진 결과를 포함해 모든 디렉터리에서 종료된 세션 기록을 삭제합니다. 로그와 실행 중인 세션은 유지합니다.	非表示の結果を含め、すべてのディレクトリから終了済みセッションの記録を削除します。ログと実行中のセッションは残ります。	Xóa bản ghi phiên đã kết thúc trong mọi thư mục, kể cả kết quả ẩn. Giữ nhật ký và các phiên đang chạy.	सभी निर्देशिकाओं से समाप्त सत्रों के रिकॉर्ड हटाएँ। छिपे परिणाम भी हटेंगे। उनके लॉग और सभी सक्रिय सत्र बने रहेंगे।	Elimina los registros de sesiones finalizadas de todos los directorios, incluidos los resultados ocultos. Conserva sus archivos de registro y todas las sesiones activas.	Elimina los registros de sesiones finalizadas de todos los directorios, incluidos los resultados ocultos. Conserva sus archivos de registro y todas las sesiones activas.	Rimuovi le voci delle sessioni terminate da tutte le directory, inclusi i risultati nascosti. Conserva i log e tutte le sessioni attive.	Supprimez les entrées des sessions terminées de tous les répertoires, y compris les résultats masqués. Conservez leurs journaux et toutes les sessions en cours.	Remova os registros de sessões encerradas de todos os diretórios, inclusive os resultados ocultos. Mantenha os logs e todas as sessões em execução.	Usuń wpisy zakończonych sesji ze wszystkich katalogów, w tym wyniki ukryte. Zachowaj ich dzienniki i wszystkie aktywne sesje.	Entferne die Einträge beendeter Sitzungen aus allen Verzeichnissen, einschließlich ausgeblendeter Ergebnisse. Ihre Protokolle und alle laufenden Sitzungen bleiben erhalten.	Fjern poster for afsluttede sessioner i alle mapper, også skjulte resultater. Behold deres logfiler og alle aktive sessioner.
+Stop all running Ashley sessions in every directory, including hidden results. Remove all session records. Keep their logs. This can interrupt work.	停止所有目录中运行的 Ashley 会话，包括隐藏结果。移除所有会话记录并保留日志。此操作可能中断工作。	숨겨진 결과를 포함해 모든 디렉터리의 Ashley 세션을 중지합니다. 모든 세션 기록을 삭제하고 로그는 유지합니다. 작업이 중단될 수 있습니다.	非表示の結果を含め、すべてのディレクトリで実行中の Ashley セッションを停止し、セッションの記録を削除します。ログは残ります。作業が中断することがあります。	Dừng mọi phiên Ashley đang chạy trong mọi thư mục, kể cả kết quả ẩn. Xóa mọi bản ghi phiên và giữ nhật ký. Công việc có thể bị gián đoạn.	सभी निर्देशिकाओं में Ashley के सभी सक्रिय सत्र रोकें, छिपे परिणामों सहित। सभी सत्र रिकॉर्ड हटाएँ। लॉग बने रहेंगे। इससे काम रुक सकता है।	Detén todas las sesiones activas de Ashley en todos los directorios, incluidos los resultados ocultos. Elimina todos los registros de sesión. Conserva sus archivos de registro. Esto puede interrumpir el trabajo.	Detén todas las sesiones activas de Ashley en todos los directorios, incluidos los resultados ocultos. Elimina todos los registros de sesión. Conserva sus archivos de registro. Esto puede interrumpir el trabajo.	Arresta tutte le sessioni attive di Ashley in tutte le directory, inclusi i risultati nascosti. Rimuovi tutte le voci delle sessioni. Conserva i log. Il lavoro potrebbe interrompersi.	Arrêtez toutes les sessions Ashley en cours dans tous les répertoires, y compris les résultats masqués. Supprimez toutes les entrées des sessions. Conservez leurs journaux. Le travail risque d’être interrompu.	Pare todas as sessões ativas do Ashley em todos os diretórios, inclusive os resultados ocultos. Remova todos os registros de sessão. Mantenha os logs. Isso pode interromper o trabalho.	Zatrzymaj wszystkie aktywne sesje Ashley we wszystkich katalogach, w tym sesje ukryte. Usuń wszystkie wpisy sesji. Zachowaj ich dzienniki. Może to przerwać pracę.	Stoppe alle laufenden Ashley-Sitzungen in allen Verzeichnissen, einschließlich ausgeblendeter Ergebnisse. Entferne alle Sitzungseinträge. Die Protokolle bleiben erhalten. Dies kann die Arbeit unterbrechen.	Stop alle aktive Ashley-sessioner i alle mapper, også skjulte resultater. Fjern alle sessionsposter. Behold deres logfiler. Dette kan afbryde arbejdet.
+Stop %s (%s). In-progress work may be interrupted. The log will remain.	停止 %s（%s）。正在进行的工作可能中断。日志将保留。	%s (%s) 세션을 중지합니다. 진행 중인 작업이 중단될 수 있습니다. 로그는 유지됩니다.	%s（%s）を停止します。作業が中断することがあります。ログは残ります。	Dừng %s (%s). Công việc đang thực hiện có thể bị gián đoạn. Nhật ký được giữ lại.	%s (%s) रोकें। जारी काम रुक सकता है। लॉग बना रहेगा।	Detén %s (%s). El trabajo en curso puede interrumpirse. Se conservará el registro.	Detén %s (%s). Esto puede interrumpir el trabajo en curso. Se conservará el registro.	Arresta %s (%s). Il lavoro in corso potrebbe interrompersi. Il log verrà conservato.	Arrêtez %s (%s). Le travail en cours risque d’être interrompu. Le journal sera conservé.	Pare %s (%s). O trabalho em andamento pode ser interrompido. O log será mantido.	Zatrzymaj %s (%s). Może to przerwać trwające prace. Dziennik zostanie zachowany.	Stoppe %s (%s). Laufende Arbeiten können unterbrochen werden. Das Protokoll bleibt erhalten.	Stop %s (%s). Igangværende arbejde kan blive afbrudt. Loggen bevares.
+Permanently remove the saved log for %s (%s). This cannot be undone.	永久删除 %s（%s）的日志。此操作无法撤消。	%s (%s)의 로그를 영구 삭제합니다. 되돌릴 수 없습니다.	%s（%s）のログを完全に削除します。この操作は取り消せません。	Xóa vĩnh viễn nhật ký của %s (%s). Thao tác này không thể hoàn tác.	%s (%s) का सहेजा हुआ लॉग स्थायी रूप से मिटाएँ। इसे वापस नहीं ला सकते।	Elimina el registro guardado de %s (%s) de forma permanente. Esta acción no se puede deshacer.	Elimina definitivamente el registro guardado de %s (%s). Esta acción no se puede deshacer.	Elimina definitivamente il log salvato di %s (%s). L’operazione è irreversibile.	Supprimez définitivement le journal enregistré de %s (%s). Cette action est irréversible.	Exclua permanentemente o log salvo de %s (%s). Esta ação não pode ser desfeita.	Trwale usuń zapisany dziennik sesji %s (%s). Tej operacji nie można cofnąć.	Lösche das gespeicherte Protokoll von %s (%s) endgültig. Dies lässt sich nicht rückgängig machen.	Slet den gemte log for %s (%s) permanent. Dette kan ikke fortrydes.
+No skills found.	未找到技能。	스킬을 찾을 수 없습니다.	スキルが見つかりません。	Không tìm thấy kỹ năng.	कोई कौशल नहीं मिला।	No se han encontrado habilidades.	No se encontraron habilidades.	Nessuna abilità trovata.	Aucune compétence trouvée.	Nenhuma habilidade encontrada.	Nie znaleziono umiejętności.	Keine Fähigkeiten gefunden.	Ingen færdigheder fundet.
+Finished · Enter to resume	已结束 · 按 Enter 继续	종료됨 · Enter로 재개	終了済み · Enter で再開	Đã kết thúc · Enter để tiếp tục	समाप्त · फिर शुरू करने के लिए Enter दबाएँ	Finalizada · Enter para reanudar	Finalizada · Enter para reanudar	Terminata · Enter per riprendere	Terminée · Enter pour reprendre	Encerrada · Enter para retomar	Zakończona · Enter wznawia	Beendet · Enter zum Fortsetzen	Afsluttet · Enter for at genoptage
+Checking session status…	正在检查会话状态…	세션 상태 확인 중…	セッションの状態を確認中…	Đang kiểm tra trạng thái phiên…	सत्र की स्थिति जाँची जा रही है…	Comprobando el estado de la sesión…	Verificando el estado de la sesión…	Verifica dello stato della sessione…	Vérification de l’état de la session…	Verificando o estado da sessão…	Sprawdzanie stanu sesji…	Sitzungsstatus wird geprüft…	Kontrollerer sessionsstatus…
+Running · Enter to attach	运行中 · 按 Enter 连接	실행 중 · Enter로 연결	実行中 · Enter で接続	Đang chạy · Enter để kết nối	सक्रिय · जुड़ने के लिए Enter दबाएँ	En curso · Enter para conectar	En curso · Enter para conectar	Attiva · Enter per collegarti	En cours · Enter pour se connecter	Em execução · Enter para conectar	Aktywna · Enter łączy z sesją	Läuft · Enter zum Verbinden	Aktiv · Enter for at tilslutte
+L opens the log · I shows session details	按 l 查看日志 · 按 i 查看会话详情	l로 로그 열기 · i로 세션 상세 정보 보기	l でログを開く · i でセッションの詳細を表示	Nhấn l để mở nhật ký · i để xem chi tiết phiên	L से लॉग खुलता है · I से सत्र का विवरण दिखता है	L abre el registro · I muestra los detalles de la sesión	L abre el registro · I muestra los detalles de la sesión	L apre il log · I mostra i dettagli della sessione	L ouvre le journal · I affiche les détails de la session	L abre o log · I mostra os detalhes da sessão	L otwiera dziennik · I pokazuje szczegóły sesji	L öffnet das Protokoll · I zeigt Sitzungsdetails	L åbner loggen · I viser sessionsdetaljer
+I shows invocation details	按 i 查看运行详情	i로 실행 상세 정보 보기	i で実行の詳細を表示	Nhấn i để xem chi tiết lần chạy	I से निष्पादन का विवरण दिखता है	I muestra los detalles de la ejecución	I muestra los detalles de la ejecución	I mostra i dettagli dell’esecuzione	I affiche les détails de l’exécution	I mostra os detalhes da execução	I pokazuje szczegóły wywołania	I zeigt Aufrufdetails	I viser detaljer om kaldet
+No results for %q	未找到与 %q 匹配的结果	%q 검색 결과 없음	%q に一致する結果がありません	Không có kết quả cho %q	%q के लिए कोई परिणाम नहीं	Sin resultados para %q	Sin resultados para %q	Nessun risultato per %q	Aucun résultat pour %q	Nenhum resultado para %q	Brak wyników dla %q	Keine Ergebnisse für %q	Ingen resultater for %q
+Enter to resume this conversation	按 Enter 继续此对话	Enter로 이 대화 재개	Enter でこの会話を再開	Enter để tiếp tục cuộc trò chuyện	बातचीत फिर शुरू करने के लिए Enter दबाएँ	Pulsa Enter para reanudar esta conversación	Presiona Enter para reanudar esta conversación	Premi Enter per riprendere questa conversazione	Appuyez sur Enter pour reprendre cette conversation	Pressione Enter para retomar esta conversa	Naciśnij Enter, aby wznowić rozmowę	Enter setzt dieses Gespräch fort	Tryk på Enter for at genoptage denne samtale
+No conversation ID saved. Enter can still attach a running session.	未保存对话 ID。仍可按 Enter 连接运行中的会话。	저장된 대화 ID가 없습니다. Enter로 실행 중인 세션에 연결할 수 있습니다.	会話 ID が保存されていません。Enter で実行中のセッションに接続できます。	Chưa lưu ID cuộc trò chuyện. Nhấn Enter để kết nối với phiên còn chạy.	बातचीत की आईडी सहेजी नहीं गई है। Enter से सक्रिय सत्र से अब भी जुड़ सकते हैं।	No hay ningún ID de conversación guardado. Aún puedes pulsar Enter para conectarte a una sesión activa.	No hay un ID de conversación guardado. Aún puedes presionar Enter para conectarte a una sesión activa.	Nessun ID di conversazione salvato. Puoi comunque premere Enter per collegarti a una sessione attiva.	Aucun identifiant de conversation enregistré. Enter permet toujours de se connecter à une session en cours.	Nenhum ID de conversa salvo. Ainda é possível pressionar Enter para conectar a uma sessão ativa.	Brak zapisanego ID rozmowy. Nadal możesz nacisnąć Enter, aby połączyć się z aktywną sesją.	Keine Gesprächs-ID gespeichert. Mit Enter kannst du dich weiterhin mit einer laufenden Sitzung verbinden.	Intet samtale-id er gemt. Du kan stadig trykke på Enter for at tilslutte dig en aktiv session.
+Your skills	你的技能	내 스킬	自分のスキル	Kỹ năng của bạn	आपके कौशल	Tus habilidades	Tus habilidades	Le tue abilità	Vos compétences	Suas habilidades	Twoje umiejętności	Deine Fähigkeiten	Dine færdigheder
+Find skills	查找技能	스킬 찾기	スキルを検索	Tìm kỹ năng	कौशल खोजें	Buscar habilidades	Buscar habilidades	Trova abilità	Rechercher des compétences	Buscar habilidades	Znajdź umiejętności	Fähigkeiten suchen	Find færdigheder
+Add skills	添加技能	스킬 추가	スキルを追加	Thêm kỹ năng	कौशल जोड़ें	Añadir habilidades	Agregar habilidades	Aggiungi abilità	Ajouter des compétences	Adicionar habilidades	Dodaj umiejętności	Fähigkeiten hinzufügen	Tilføj færdigheder
+Installed skills	已安装技能	설치된 스킬	インストール済みのスキル	Kỹ năng đã cài	इंस्टॉल किए गए कौशल	Habilidades instaladas	Habilidades instaladas	Abilità installate	Compétences installées	Habilidades instaladas	Zainstalowane umiejętności	Installierte Fähigkeiten	Installerede færdigheder
+Remove skills	移除技能	스킬 삭제	スキルを削除	Gỡ kỹ năng	कौशल हटाएँ	Quitar habilidades	Quitar habilidades	Rimuovi abilità	Supprimer des compétences	Remover habilidades	Usuń umiejętności	Fähigkeiten entfernen	Fjern færdigheder
+Check updates	检查更新	업데이트 확인	更新を確認	Kiểm tra bản cập nhật	अपडेट जाँचें	Buscar actualizaciones	Buscar actualizaciones	Verifica aggiornamenti	Rechercher des mises à jour	Verificar atualizações	Sprawdź aktualizacje	Nach Updates suchen	Søg efter opdateringer
+Update skills	更新技能	스킬 업데이트	スキルを更新	Cập nhật kỹ năng	कौशल अपडेट करें	Actualizar habilidades	Actualizar habilidades	Aggiorna abilità	Mettre à jour les compétences	Atualizar habilidades	Zaktualizuj umiejętności	Fähigkeiten aktualisieren	Opdater færdigheder
+Community bundle	社区技能包	커뮤니티 스킬 모음	コミュニティスキルセット	Gói kỹ năng cộng đồng	समुदाय का पैकेज	Paquete de la comunidad	Paquete de la comunidad	Pacchetto della comunità	Lot de la communauté	Pacote da comunidade	Pakiet społeczności	Community-Paket	Pakke fra fællesskabet
+Repository or URL, e.g. emilkowalski/skills	仓库或网址，例如 emilkowalski/skills	저장소 또는 URL, 예: emilkowalski/skills	リポジトリまたは URL（例: emilkowalski/skills）	Kho lưu trữ hoặc URL, ví dụ emilkowalski/skills	रिपॉज़िटरी या URL, जैसे emilkowalski/skills	Repositorio o URL, p. ej., emilkowalski/skills	Repositorio o URL, por ejemplo, emilkowalski/skills	Repository o URL, ad es. emilkowalski/skills	Dépôt ou URL, p. ex. emilkowalski/skills	Repositório ou URL, por exemplo, emilkowalski/skills	Repozytorium lub adres URL, np. emilkowalski/skills	Repository oder URL, z. B. emilkowalski/skills	Kodelager eller URL, f.eks. emilkowalski/skills
+Optional search term, e.g. animations	可选搜索词，例如 animations	검색어(선택 사항), 예: animations	検索語（任意、例: animations）	Từ khóa tùy chọn, ví dụ animations	वैकल्पिक खोज शब्द, जैसे animations	Término de búsqueda opcional, p. ej., animations	Término de búsqueda opcional, por ejemplo, animations	Termine di ricerca facoltativo, ad es. animations	Terme de recherche facultatif, p. ex. animations	Termo de busca opcional, por exemplo, animations	Opcjonalne wyszukiwane hasło, np. animations	Optionaler Suchbegriff, z. B. animations	Valgfrit søgeord, f.eks. animations
+Edit skill JSON	编辑技能 JSON	스킬 JSON 편집	スキルの JSON を編集	Sửa JSON của kỹ năng	कौशल का JSON संपादित करें	Editar el JSON de la habilidad	Editar el JSON de la habilidad	Modifica il JSON dell’abilità	Modifier le JSON de la compétence	Editar JSON da habilidade	Edytuj JSON umiejętności	JSON der Fähigkeit bearbeiten	Rediger færdighedens JSON
+Create skill · Step %d/4 — %s	创建技能 · 第 %d/4 步 — %s	스킬 만들기 · %d/4단계 — %s	スキルを作成 · ステップ %d/4 — %s	Tạo kỹ năng · Bước %d/4 — %s	कौशल बनाएँ · चरण %d/4 — %s	Crear habilidad · Paso %d/4 — %s	Crear habilidad · Paso %d/4 — %s	Crea abilità · Passaggio %d/4 — %s	Créer une compétence · Étape %d/4 — %s	Criar habilidade · Etapa %d/4 — %s	Tworzenie umiejętności · Krok %d/4 — %s	Fähigkeit erstellen · Schritt %d/4 — %s	Opret færdighed · Trin %d/4 — %s
+Basics	基本信息	기본 정보	基本情報	Thông tin cơ bản	मूल जानकारी	Datos básicos	Datos básicos	Dati di base	Informations de base	Dados básicos	Podstawowe dane	Grundlagen	Grundoplysninger
+Files	文件	파일	ファイル	Tệp	फ़ाइलें	Archivos	Archivos	File	Fichiers	Arquivos	Pliki	Dateien	Filer
+Workflow	工作流	워크플로	ワークフロー	Quy trình	कार्यप्रवाह	Flujo de trabajo	Flujo de trabajo	Flusso di lavoro	Flux de travail	Fluxo de trabalho	Przebieg pracy	Arbeitsablauf	Arbejdsgang
+Description	描述	설명	説明	Mô tả	विवरण	Descripción	Descripción	Descrizione	Description	Descrição	Opis	Beschreibung	Beskrivelse
+Extends (optional)	继承技能（可选）	상위 스킬(선택 사항)	継承元（任意）	Kế thừa (tùy chọn)	मूल कौशल (वैकल्पिक)	Habilidad base (opcional)	Habilidad base (opcional)	Abilità di base (facoltativa)	Compétence parente (facultatif)	Habilidade base (opcional)	Umiejętność bazowa (opcjonalnie)	Basisfähigkeit (optional)	Basisfærdighed (valgfri)
+Preamble	前言	서문	前書き	Lời mở đầu	प्रस्तावना	Preámbulo	Preámbulo	Preambolo	Préambule	Preâmbulo	Wstęp	Einleitung	Indledning
+What this skill does	此技能的用途	이 스킬의 기능	このスキルの用途	Kỹ năng này làm gì	यह कौशल क्या करता है	Qué hace esta habilidad	Qué hace esta habilidad	Cosa fa questa abilità	Fonction de cette compétence	O que esta habilidade faz	Co robi ta umiejętność	Was diese Fähigkeit macht	Hvad denne færdighed gør
+Parent skill name, or leave blank	父技能名称，可留空	상위 스킬 이름 또는 빈칸	継承元のスキル名（省略可）	Tên kỹ năng gốc, có thể để trống	मूल कौशल का नाम दें या खाली छोड़ें	Nombre de la habilidad base o déjalo en blanco	Nombre de la habilidad base o deja el campo vacío	Nome dell’abilità di base, oppure lascia vuoto	Nom de la compétence parente, ou laissez ce champ vide	Nome da habilidade base ou deixe em branco	Nazwa umiejętności bazowej lub puste pole	Name der Basisfähigkeit oder leer lassen	Navn på basisfærdigheden, eller lad feltet stå tomt
+Instructions for the coding agent	交给编程代理的指令	코딩 에이전트에게 줄 지침	コーディングエージェントへの指示	Chỉ dẫn cho tác nhân lập trình	कोडिंग एजेंट के लिए निर्देश	Instrucciones para el agente de programación	Instrucciones para el agente de programación	Istruzioni per l’agente di programmazione	Instructions pour l’agent de programmation	Instruções para o agente de programação	Instrukcje dla agenta programistycznego	Anweisungen für den Programmieragenten	Instruktioner til kodeagenten
+◆ Analytics	◆ 统计分析	◆ 통계	◆ 分析	◆ Phân tích	◆ विश्लेषण	◆ Estadísticas	◆ Estadísticas	◆ Statistiche	◆ Statistiques	◆ Estatísticas	◆ Statystyki	◆ Statistik	◆ Statistik
+Total invocations	运行总数	총 실행 횟수	合計実行回数	Tổng số lần chạy	कुल निष्पादन	Total de ejecuciones	Total de ejecuciones	Esecuzioni totali	Nombre total d’exécutions	Total de execuções	Łączna liczba wywołań	Aufrufe insgesamt	Samlet antal kald
+No invocations recorded yet.	尚无运行记录。	실행 기록이 없습니다.	実行履歴がありません。	Chưa có lần chạy nào được ghi lại.	अभी तक कोई निष्पादन दर्ज नहीं है।	Aún no se ha registrado ninguna ejecución.	Todavía no se registraron ejecuciones.	Nessuna esecuzione registrata finora.	Aucune exécution enregistrée pour le moment.	Nenhuma execução registrada até agora.	Nie zarejestrowano jeszcze żadnych wywołań.	Noch keine Aufrufe erfasst.	Der er endnu ikke registreret nogen kald.
+Top skills	常用技能	자주 쓰는 스킬	よく使うスキル	Kỹ năng dùng nhiều nhất	सबसे अधिक उपयोग किए गए कौशल	Habilidades más usadas	Habilidades más usadas	Abilità più usate	Compétences les plus utilisées	Habilidades mais usadas	Najczęściej używane umiejętności	Meistgenutzte Fähigkeiten	Mest brugte færdigheder
+By agent	按代理	에이전트별	エージェント別	Theo tác nhân	एजेंट के अनुसार	Por agente	Por agente	Per agente	Par agent	Por agente	Według agenta	Nach Agent	Efter agent
+Ask first	先询问	먼저 확인	先に確認	Hỏi trước	पहले पूछें	Preguntar antes	Preguntar primero	Chiedi prima	Demander d’abord	Perguntar antes	Najpierw zapytaj	Zuerst fragen	Spørg først
+Auto edits	自动编辑	자동 편집	自動編集	Tự động chỉnh sửa	स्वचालित संपादन	Ediciones automáticas	Ediciones automáticas	Modifiche automatiche	Modifications automatiques	Edições automáticas	Automatyczne zmiany	Automatische Änderungen	Automatiske ændringer
+Autonomous	自主运行	자율 실행	自律実行	Tự chủ	स्वायत्त	Autónomo	Autónomo	Autonomo	Autonome	Autônomo	Autonomiczny	Autonom	Autonom
+Ctrl+1 Home · Ctrl+2 New run · Ctrl+3 Activity · Ctrl+4 Library · Ctrl+5 Settings	Ctrl+1 主页 · Ctrl+2 新建任务 · Ctrl+3 活动 · Ctrl+4 技能库 · Ctrl+5 设置	Ctrl+1 홈 · Ctrl+2 새 작업 · Ctrl+3 활동 · Ctrl+4 스킬 라이브러리 · Ctrl+5 설정	Ctrl+1 ホーム · Ctrl+2 新規タスク · Ctrl+3 アクティビティ · Ctrl+4 スキル一覧 · Ctrl+5 設定	Ctrl+1 Trang chủ · Ctrl+2 Tác vụ mới · Ctrl+3 Hoạt động · Ctrl+4 Thư viện · Ctrl+5 Cài đặt	Ctrl+1 मुखपृष्ठ · Ctrl+2 नया कार्य · Ctrl+3 गतिविधि · Ctrl+4 लाइब्रेरी · Ctrl+5 सेटिंग्स	Ctrl+1 Inicio · Ctrl+2 Nueva tarea · Ctrl+3 Actividad · Ctrl+4 Biblioteca · Ctrl+5 Ajustes	Ctrl+1 Inicio · Ctrl+2 Nueva tarea · Ctrl+3 Actividad · Ctrl+4 Biblioteca · Ctrl+5 Configuración	Ctrl+1 Home · Ctrl+2 Nuova attività · Ctrl+3 Attività · Ctrl+4 Libreria · Ctrl+5 Impostazioni	Ctrl+1 Accueil · Ctrl+2 Nouvelle tâche · Ctrl+3 Activité · Ctrl+4 Bibliothèque · Ctrl+5 Paramètres	Ctrl+1 Início · Ctrl+2 Nova tarefa · Ctrl+3 Atividade · Ctrl+4 Biblioteca · Ctrl+5 Configurações	Ctrl+1 Start · Ctrl+2 Nowe zadanie · Ctrl+3 Aktywność · Ctrl+4 Biblioteka · Ctrl+5 Ustawienia	Ctrl+1 Startseite · Ctrl+2 Neue Aufgabe · Ctrl+3 Aktivität · Ctrl+4 Bibliothek · Ctrl+5 Einstellungen	Ctrl+1 Startside · Ctrl+2 Ny opgave · Ctrl+3 Aktivitet · Ctrl+4 Bibliotek · Ctrl+5 Indstillinger
+Ctrl+P commands · ? help · Esc back · Ctrl+C quit	Ctrl+P 命令 · ? 帮助 · Esc 返回 · Ctrl+C 退出	Ctrl+P 명령 · ? 도움말 · Esc 뒤로 · Ctrl+C 종료	Ctrl+P コマンド · ? ヘルプ · Esc 戻る · Ctrl+C 終了	Ctrl+P Lệnh · ? Trợ giúp · Esc Quay lại · Ctrl+C Thoát	Ctrl+P कमांड · ? सहायता · Esc वापस · Ctrl+C बाहर निकलें	Ctrl+P comandos · ? ayuda · Esc volver · Ctrl+C salir	Ctrl+P comandos · ? ayuda · Esc volver · Ctrl+C salir	Ctrl+P comandi · ? aiuto · Esc indietro · Ctrl+C esci	Ctrl+P commandes · ? aide · Esc retour · Ctrl+C quitter	Ctrl+P comandos · ? ajuda · Esc voltar · Ctrl+C sair	Ctrl+P polecenia · ? pomoc · Esc wstecz · Ctrl+C wyjście	Ctrl+P Befehle · ? Hilfe · Esc zurück · Ctrl+C beenden	Ctrl+P kommandoer · ? hjælp · Esc tilbage · Ctrl+C afslut
+Write a multiline task. Ctrl+R starts the conversation.	输入多行任务。按 Ctrl+R 开始对话。	여러 줄로 작업을 입력하세요. Ctrl+R로 대화를 시작합니다.	複数行でタスクを入力できます。Ctrl+R で会話を開始します。	Nhập tác vụ nhiều dòng. Nhấn Ctrl+R để bắt đầu trò chuyện.	कई पंक्तियों में कार्य लिखें। Ctrl+R से बातचीत शुरू होती है।	Escribe una tarea de varias líneas. Ctrl+R inicia la conversación.	Escribe una tarea de varias líneas. Ctrl+R inicia la conversación.	Scrivi un’attività su più righe. Ctrl+R avvia la conversazione.	Rédigez une tâche sur plusieurs lignes. Ctrl+R lance la conversation.	Escreva uma tarefa com várias linhas. Ctrl+R inicia a conversa.	Opisz zadanie w kilku wierszach. Ctrl+R rozpoczyna rozmowę.	Beschreibe eine Aufgabe in mehreren Zeilen. Ctrl+R startet das Gespräch.	Skriv en opgave på flere linjer. Ctrl+R starter samtalen.
+Ctrl+S chooses a skill; Ctrl+D removes it.	Ctrl+S 选择技能，Ctrl+D 移除技能。	Ctrl+S로 스킬을 선택하고 Ctrl+D로 제거합니다.	Ctrl+S でスキルを選択し、Ctrl+D で解除します。	Ctrl+S để chọn kỹ năng, Ctrl+D để bỏ chọn.	Ctrl+S से कौशल चुनें और Ctrl+D से उसे हटाएँ।	Ctrl+S elige una habilidad y Ctrl+D la quita.	Ctrl+S elige una habilidad y Ctrl+D la quita.	Ctrl+S seleziona un’abilità. Ctrl+D la rimuove.	Ctrl+S sélectionne une compétence. Ctrl+D la retire.	Ctrl+S seleciona uma habilidade. Ctrl+D a remove.	Ctrl+S wybiera umiejętność. Ctrl+D ją usuwa.	Ctrl+S wählt eine Fähigkeit aus. Ctrl+D entfernt sie.	Ctrl+S vælger en færdighed. Ctrl+D fjerner den.
+Tab moves through task, agent, permissions, and Start.	按 Tab 在任务、代理、权限和开始之间移动。	Tab으로 작업, 에이전트, 권한, 시작 사이를 이동합니다.	Tab でタスク、エージェント、権限、開始を切り替えます。	Nhấn Tab để chuyển giữa tác vụ, tác nhân, quyền và nút bắt đầu.	Tab से कार्य, एजेंट, अनुमतियों और आरंभ बटन के बीच जाएँ।	Tab recorre la tarea, el agente, los permisos y el botón de inicio.	Tab recorre la tarea, el agente, los permisos y el botón de inicio.	Tab passa tra attività, agente, autorizzazioni e pulsante di avvio.	Tab passe de la tâche à l’agent, aux autorisations puis au bouton de démarrage.	Tab alterna entre tarefa, agente, permissões e botão de início.	Tab przechodzi między zadaniem, agentem, uprawnieniami i przyciskiem rozpoczęcia.	Tab wechselt zwischen Aufgabe, Agent, Berechtigungen und Start.	Tab skifter mellem opgave, agent, tilladelser og startknap.
+Enter changes an option; Enter in the task inserts a newline.	按 Enter 更改选项。在任务中按 Enter 换行。	Enter로 옵션을 변경합니다. 작업 입력 중에는 줄을 바꿉니다.	Enter で選択肢を変更します。タスク入力欄では改行します。	Nhấn Enter để đổi tùy chọn hoặc xuống dòng khi nhập tác vụ.	Enter से विकल्प बदलें। कार्य लिखते समय Enter नई पंक्ति जोड़ता है।	Enter cambia una opción. Dentro de la tarea, Enter inserta una línea nueva.	Enter cambia una opción. Dentro de la tarea, Enter inserta una línea nueva.	Enter cambia un’opzione. Nel testo dell’attività inserisce una nuova riga.	Enter modifie une option. Dans la tâche, Enter insère un saut de ligne.	Enter altera uma opção. No texto da tarefa, Enter insere uma nova linha.	Enter zmienia opcję. W treści zadania Enter wstawia nowy wiersz.	Enter ändert eine Option. Im Aufgabentext fügt Enter eine neue Zeile ein.	Enter ændrer et valg. I opgaveteksten indsætter Enter et linjeskift.
+Skill browser	技能浏览器	스킬 탐색기	スキルブラウザー	Trình duyệt kỹ năng	कौशल ब्राउज़र	Explorador de habilidades	Explorador de habilidades	Catalogo delle abilità	Explorateur de compétences	Navegador de habilidades	Przeglądarka umiejętności	Fähigkeiten durchsuchen	Oversigt over færdigheder
+/ searches · Enter selects · PgUp/PgDn previews	/ 搜索 · Enter 选择 · PgUp/PgDn 滚动预览	/ 검색 · Enter 선택 · PgUp/PgDn 미리 보기 스크롤	/ 検索 · Enter 選択 · PgUp/PgDn プレビューをスクロール	/ tìm kiếm · Enter chọn · PgUp/PgDn cuộn bản xem trước	/ से खोजें · Enter से चुनें · PgUp/PgDn से पूर्वावलोकन देखें	/ busca · Enter selecciona · PgUp/PgDn recorre la vista previa	/ busca · Enter selecciona · PgUp/PgDn recorre la vista previa	/ cerca · Enter seleziona · PgUp/PgDn scorre l’anteprima	/ recherche · Enter sélectionne · PgUp/PgDn parcourt l’aperçu	/ busca · Enter seleciona · PgUp/PgDn percorre a prévia	/ szuka · Enter wybiera · PgUp/PgDn przewija podgląd	/ sucht · Enter wählt aus · PgUp/PgDn blättert in der Vorschau	/ søger · Enter vælger · PgUp/PgDn bladrer i forhåndsvisningen
+v shows details on narrow terminals · i shows metadata	v 在窄窗口中显示详情 · i 显示元数据	v로 좁은 터미널에서 상세 정보 표시 · i로 메타데이터 표시	v で狭い端末に詳細を表示 · i でメタデータを表示	v xem chi tiết trên cửa sổ hẹp · i xem siêu dữ liệu	v से संकरे टर्मिनल पर विवरण देखें · i से मेटाडेटा देखें	v muestra detalles en terminales estrechos · i muestra metadatos	v muestra detalles en terminales angostas · i muestra metadatos	v mostra i dettagli nei terminali stretti · i mostra i metadati	v affiche les détails dans les terminaux étroits · i affiche les métadonnées	v mostra detalhes em terminais estreitos · i mostra metadados	v pokazuje szczegóły w wąskich terminalach · i pokazuje metadane	v zeigt Details in schmalen Terminals · i zeigt Metadaten	v viser detaljer i smalle terminaler · i viser metadata
+t switches Sessions and History · Enter attaches or resumes	t 切换会话和历史记录 · Enter 连接或继续	t로 세션과 기록 전환 · Enter로 연결 또는 재개	t でセッションと履歴を切替 · Enter で接続・再開	t chuyển giữa phiên và lịch sử · Enter kết nối hoặc tiếp tục	t से सत्र और इतिहास के बीच जाएँ · Enter से जुड़ें या फिर शुरू करें	t alterna entre Sesiones e Historial · Enter conecta o reanuda	t alterna entre Sesiones e Historial · Enter conecta o reanuda	t alterna Sessioni e Cronologia · Enter collega o riprende	t alterne entre Sessions et Historique · Enter connecte ou reprend	t alterna entre Sessões e Histórico · Enter conecta ou retoma	t przełącza sesje i historię · Enter łączy lub wznawia	t wechselt zwischen Sitzungen und Verlauf · Enter verbindet oder setzt fort	t skifter mellem sessioner og historik · Enter tilslutter eller genoptager
+i toggles metadata · l opens a session log	i 切换元数据 · l 打开会话日志	i로 메타데이터 전환 · l로 세션 로그 열기	i でメタデータ切替 · l でセッションログを開く	i bật hoặc tắt siêu dữ liệu · l mở nhật ký phiên	i से मेटाडेटा दिखाएँ या छिपाएँ · l से सत्र का लॉग खोलें	i muestra u oculta los metadatos · l abre el registro de sesión	i muestra u oculta los metadatos · l abre el registro de sesión	i mostra o nasconde i metadati · l apre il log di sessione	i affiche ou masque les métadonnées · l ouvre un journal de session	i mostra ou oculta metadados · l abre o log da sessão	i pokazuje lub ukrywa metadane · l otwiera dziennik sesji	i blendet Metadaten ein oder aus · l öffnet ein Sitzungsprotokoll	i viser eller skjuler metadata · l åbner en sessionslog
+r refreshes · s sorts sessions · c copies the session ID	r 刷新 · s 排序 · c 复制会话 ID	r로 새로 고침 · s로 정렬 · c로 세션 ID 복사	r で更新 · s で並べ替え · c でセッション ID をコピー	r làm mới · s sắp xếp · c sao chép ID phiên	r से ताज़ा करें · s से सत्र क्रमबद्ध करें · c से सत्र की आईडी कॉपी करें	r actualiza · s ordena las sesiones · c copia el ID de sesión	r actualiza · s ordena las sesiones · c copia el ID de sesión	r aggiorna · s ordina le sessioni · c copia l’ID della sessione	r actualise · s trie les sessions · c copie l’identifiant de session	r atualiza · s ordena as sessões · c copia o ID da sessão	r odświeża · s sortuje sesje · c kopiuje ID sesji	r aktualisiert · s sortiert Sitzungen · c kopiert die Sitzungs-ID	r opdaterer · s sorterer sessioner · c kopierer sessions-id’et
+K stops one session · X stops all	K 停止当前会话 · X 停止全部	K로 현재 세션 중지 · X로 모두 중지	K で現在のセッションを停止 · X ですべて停止	K dừng phiên hiện tại · X dừng tất cả	K से एक सत्र रोकें · X से सभी रोकें	K detiene una sesión · X las detiene todas	K detiene una sesión · X las detiene todas	K arresta una sessione · X le arresta tutte	K arrête une session · X les arrête toutes	K para uma sessão · X para todas	K zatrzymuje jedną sesję · X zatrzymuje wszystkie	K stoppt eine Sitzung · X stoppt alle	K stopper én session · X stopper alle
+D cleans finished records and keeps logs · d deletes a record	D 清理已结束的记录并保留日志 · d 删除一条记录	D로 종료 기록 정리 및 로그 유지 · d로 기록 삭제	D で終了済みの記録を整理しログを保持 · d で記録を削除	D dọn bản ghi đã kết thúc và giữ nhật ký · d xóa một bản ghi	D से समाप्त रिकॉर्ड हटाएँ और लॉग रखें · d से एक रिकॉर्ड मिटाएँ	D limpia los registros finalizados y conserva los archivos de registro · d elimina un registro	D limpia los registros finalizados y conserva los archivos de registro · d elimina un registro	D rimuove le voci terminate e conserva i log · d elimina una voce	D retire les entrées terminées et conserve les journaux · d supprime une entrée	D limpa os registros encerrados e mantém os logs · d exclui um registro	D usuwa zakończone wpisy i zachowuje dzienniki · d usuwa wpis	D entfernt beendete Einträge und behält Protokolle · d löscht einen Eintrag	D rydder afsluttede poster og bevarer logfiler · d sletter en post
+n/p change history pages · N renames · / searches either tab	n/p 历史翻页 · N 重命名 · / 搜索当前标签页	n/p로 기록 페이지 이동 · N으로 이름 변경 · /로 현재 탭 검색	n/p で履歴のページ移動 · N で名前変更 · / で現在のタブを検索	n/p đổi trang lịch sử · N đổi tên · / tìm trong thẻ hiện tại	n/p से इतिहास के पृष्ठ बदलें · N से नाम बदलें · / से किसी भी टैब में खोजें	n/p cambia la página del historial · N cambia el nombre · / busca en cualquiera de las pestañas	n/p cambia la página del historial · N cambia el nombre · / busca en cualquiera de las pestañas	n/p cambia pagina nella cronologia · N rinomina · / cerca nella scheda corrente	n/p change de page dans l’historique · N renomme · / recherche dans l’onglet actif	n/p muda a página do histórico · N renomeia · / busca na aba atual	n/p zmienia stronę historii · N zmienia nazwę · / szuka na bieżącej karcie	n/p blättert im Verlauf · N benennt um · / durchsucht den aktuellen Reiter	n/p bladrer i historikken · N omdøber · / søger i den aktive fane
+Ctrl+F switches All fields and Directory · Ctrl+U clears the search	Ctrl+F 切换所有字段和目录 · Ctrl+U 清除搜索	Ctrl+F로 모든 필드와 디렉터리 전환 · Ctrl+U로 검색어 지우기	Ctrl+F ですべての項目とディレクトリを切替 · Ctrl+U で検索をクリア	Ctrl+F đổi giữa mọi trường và thư mục · Ctrl+U xóa tìm kiếm	Ctrl+F से सभी फ़ील्ड और निर्देशिका के बीच बदलें · Ctrl+U से खोज साफ़ करें	Ctrl+F alterna entre Todos los campos y Directorio · Ctrl+U borra la búsqueda	Ctrl+F alterna entre Todos los campos y Directorio · Ctrl+U borra la búsqueda	Ctrl+F alterna Tutti i campi e Directory · Ctrl+U cancella la ricerca	Ctrl+F alterne entre Tous les champs et Répertoire · Ctrl+U efface la recherche	Ctrl+F alterna entre Todos os campos e Diretório · Ctrl+U limpa a busca	Ctrl+F przełącza wszystkie pola i katalog · Ctrl+U czyści wyszukiwanie	Ctrl+F wechselt zwischen Alle Felder und Verzeichnis · Ctrl+U leert die Suche	Ctrl+F skifter mellem Alle felter og Mappe · Ctrl+U rydder søgningen
+Browse your skills, create a workflow, or sync installed skills.	浏览技能、创建工作流或同步已安装的技能。	스킬을 찾아보거나 워크플로를 만들고 설치된 스킬을 동기화합니다.	スキルの閲覧、ワークフローの作成、インストール済みスキルの同期ができます。	Duyệt kỹ năng, tạo quy trình hoặc đồng bộ kỹ năng đã cài.	अपने कौशल देखें, कार्यप्रवाह बनाएँ या इंस्टॉल किए गए कौशल सिंक करें।	Explora tus habilidades, crea un flujo de trabajo o sincroniza las habilidades instaladas.	Explora tus habilidades, crea un flujo de trabajo o sincroniza las habilidades instaladas.	Esplora le tue abilità, crea un flusso di lavoro o sincronizza le abilità installate.	Parcourez vos compétences, créez un flux de travail ou synchronisez les compétences installées.	Explore suas habilidades, crie um fluxo de trabalho ou sincronize as habilidades instaladas.	Przeglądaj umiejętności, utwórz przebieg pracy lub zsynchronizuj zainstalowane umiejętności.	Durchsuche deine Fähigkeiten, erstelle einen Arbeitsablauf oder synchronisiere installierte Fähigkeiten.	Gennemse dine færdigheder, opret en arbejdsgang, eller synkroniser installerede færdigheder.
+Choose Find or Add to discover community skills.	选择查找或添加以获取社区技能。	찾기 또는 추가를 선택해 커뮤니티 스킬을 살펴보세요.	検索または追加を選んでコミュニティスキルを探せます。	Chọn Tìm hoặc Thêm để khám phá kỹ năng cộng đồng.	समुदाय के कौशल देखने के लिए खोजें या जोड़ें चुनें।	Elige Buscar o Añadir para descubrir habilidades de la comunidad.	Elige Buscar o Agregar para descubrir habilidades de la comunidad.	Scegli Trova o Aggiungi per scoprire le abilità della comunità.	Choisissez Rechercher ou Ajouter pour découvrir les compétences de la communauté.	Selecione Buscar ou Adicionar para descobrir habilidades da comunidade.	Wybierz Znajdź lub Dodaj, aby odkryć umiejętności społeczności.	Wähle Suchen oder Hinzufügen, um Fähigkeiten aus der Community zu entdecken.	Vælg Find eller Tilføj for at opdage færdigheder fra fællesskabet.
+Creator	创建工具	만들기 도구	作成ツール	Trình tạo	निर्माता	Creador	Creador	Strumento di creazione	Éditeur de compétences	Criador	Kreator	Fähigkeiten bearbeiten	Værktøj til oprettelse
+Ctrl+N next · Ctrl+S save · Ctrl+E JSON	Ctrl+N 下一步 · Ctrl+S 保存 · Ctrl+E JSON	Ctrl+N 다음 · Ctrl+S 저장 · Ctrl+E JSON	Ctrl+N 次へ · Ctrl+S 保存 · Ctrl+E JSON	Ctrl+N tiếp · Ctrl+S lưu · Ctrl+E JSON	Ctrl+N अगला · Ctrl+S सहेजें · Ctrl+E JSON	Ctrl+N siguiente · Ctrl+S guardar · Ctrl+E JSON	Ctrl+N siguiente · Ctrl+S guardar · Ctrl+E JSON	Ctrl+N avanti · Ctrl+S salva · Ctrl+E JSON	Ctrl+N suivant · Ctrl+S enregistrer · Ctrl+E JSON	Ctrl+N avançar · Ctrl+S salvar · Ctrl+E JSON	Ctrl+N dalej · Ctrl+S zapisz · Ctrl+E JSON	Ctrl+N weiter · Ctrl+S speichern · Ctrl+E JSON	Ctrl+N næste · Ctrl+S gem · Ctrl+E JSON
+Workflow: Ctrl+A add step · Ctrl+D delete step	工作流：Ctrl+A 添加步骤 · Ctrl+D 删除步骤	워크플로: Ctrl+A 단계 추가 · Ctrl+D 단계 삭제	ワークフロー: Ctrl+A ステップ追加 · Ctrl+D ステップ削除	Quy trình: Ctrl+A thêm bước · Ctrl+D xóa bước	कार्यप्रवाह: Ctrl+A चरण जोड़ें · Ctrl+D चरण हटाएँ	Flujo de trabajo: Ctrl+A añade un paso · Ctrl+D elimina un paso	Flujo de trabajo: Ctrl+A agrega un paso · Ctrl+D elimina un paso	Flusso di lavoro: Ctrl+A aggiunge un passaggio · Ctrl+D elimina un passaggio	Flux de travail : Ctrl+A ajoute une étape · Ctrl+D supprime une étape	Fluxo de trabalho: Ctrl+A adiciona uma etapa · Ctrl+D exclui uma etapa	Przebieg pracy: Ctrl+A dodaje krok · Ctrl+D usuwa krok	Arbeitsablauf: Ctrl+A fügt einen Schritt hinzu · Ctrl+D löscht einen Schritt	Arbejdsgang: Ctrl+A tilføjer et trin · Ctrl+D sletter et trin
+Arrows or Tab/Shift+Tab move · Enter selects	方向键或 Tab/Shift+Tab 移动 · Enter 选择	방향키 또는 Tab/Shift+Tab으로 이동 · Enter로 선택	矢印キーまたは Tab/Shift+Tab で移動 · Enter で選択	Phím mũi tên hoặc Tab/Shift+Tab để di chuyển · Enter để chọn	तीर कुंजियों या Tab/Shift+Tab से आगे-पीछे जाएँ · Enter से चुनें	Las flechas o Tab/Shift+Tab desplazan la selección · Enter selecciona	Las flechas o Tab/Shift+Tab desplazan la selección · Enter selecciona	Le frecce o Tab/Shift+Tab spostano la selezione · Enter seleziona	Les flèches ou Tab/Shift+Tab déplacent la sélection · Enter sélectionne	As setas ou Tab/Shift+Tab movem a seleção · Enter seleciona	Strzałki lub Tab/Shift+Tab przesuwają zaznaczenie · Enter wybiera	Pfeiltasten oder Tab/Shift+Tab bewegen die Auswahl · Enter wählt aus	Piletasterne eller Tab/Shift+Tab flytter markeringen · Enter vælger
+Changes save automatically. Esc returns Home.	更改自动保存。按 Esc 返回主页。	변경 사항은 자동으로 저장됩니다. Esc로 홈에 돌아갑니다.	変更は自動で保存されます。Esc でホームに戻ります。	Thay đổi được lưu tự động. Nhấn Esc để về Trang chủ.	बदलाव अपने आप सहेजे जाते हैं। Esc से मुखपृष्ठ पर लौटें।	Los cambios se guardan automáticamente. Esc vuelve a Inicio.	Los cambios se guardan automáticamente. Esc vuelve a Inicio.	Le modifiche si salvano automaticamente. Esc torna alla Home.	Les modifications sont enregistrées automatiquement. Esc revient à l’accueil.	As alterações são salvas automaticamente. Esc volta ao início.	Zmiany zapisują się automatycznie. Esc wraca na stronę startową.	Änderungen werden automatisch gespeichert. Esc führt zur Startseite.	Ændringer gemmes automatisk. Esc vender tilbage til startsiden.
+Ashley runs coding agents with shared skills.	Ashley 使用共享技能运行编程代理。	Ashley는 공유 스킬로 코딩 에이전트를 실행합니다.	Ashley は共有スキルでコーディングエージェントを実行します。	Ashley chạy tác nhân lập trình với kỹ năng dùng chung.	Ashley साझा कौशल के साथ कोडिंग एजेंट चलाता है।	Ashley ejecuta agentes de programación con habilidades compartidas.	Ashley ejecuta agentes de programación con habilidades compartidas.	Ashley esegue agenti di programmazione con abilità condivise.	Ashley exécute des agents de programmation avec des compétences partagées.	O Ashley executa agentes de programação com habilidades compartilhadas.	Ashley uruchamia agentów programistycznych ze wspólnymi umiejętnościami.	Ashley führt Programmieragenten mit gemeinsamen Fähigkeiten aus.	Ashley kører kodeagenter med fælles færdigheder.
+Start tasks, manage sessions, and resume conversations.	启动任务、管理会话并继续对话。	작업을 시작하고 세션을 관리하며 대화를 재개합니다.	タスクの開始、セッション管理、会話の再開ができます。	Bắt đầu tác vụ, quản lý phiên và tiếp tục trò chuyện.	कार्य शुरू करें, सत्र प्रबंधित करें और बातचीत फिर शुरू करें।	Inicia tareas, gestiona sesiones y reanuda conversaciones.	Inicia tareas, administra sesiones y reanuda conversaciones.	Avvia attività, gestisci sessioni e riprendi conversazioni.	Lancez des tâches, gérez des sessions et reprenez des conversations.	Inicie tarefas, gerencie sessões e retome conversas.	Rozpoczynaj zadania, zarządzaj sesjami i wznawiaj rozmowy.	Starte Aufgaben, verwalte Sitzungen und setze Gespräche fort.	Start opgaver, administrer sessioner og genoptag samtaler.
+Project	项目	프로젝트	プロジェクト	Dự án	प्रोजेक्ट	Proyecto	Proyecto	Progetto	Projet	Projeto	Projekt	Projekt	Projekt
+None — set up an agent CLI to get started.	未找到代理。请先配置代理 CLI。	에이전트가 없습니다. 먼저 에이전트 CLI를 설정하세요.	エージェントが見つかりません。まず CLI を設定してください。	Chưa có tác nhân. Hãy thiết lập CLI của tác nhân.	कोई नहीं। शुरू करने के लिए एजेंट का CLI सेट करें।	Ninguno. Configura la interfaz de línea de comandos de un agente para empezar.	Ninguno. Configura la interfaz de línea de comandos de un agente para comenzar.	Nessuno. Configura la CLI di un agente per iniziare.	Aucun. Configurez l’interface en ligne de commande d’un agent pour commencer.	Nenhum. Configure a interface de linha de comando de um agente para começar.	Brak. Aby rozpocząć, skonfiguruj interfejs wiersza poleceń agenta.	Keine. Richte zunächst die Kommandozeilenschnittstelle eines Agenten ein.	Ingen. Konfigurer en agents kommandolinjeværktøj for at komme i gang.
+Generate and install skills for detected coding agents.	为检测到的编程代理生成并安装技能。	감지된 코딩 에이전트에 스킬을 생성하고 설치합니다.	検出したコーディングエージェント用のスキルを生成してインストールします。	Tạo và cài kỹ năng cho các tác nhân lập trình đã phát hiện.	पहचाने गए कोडिंग एजेंटों के लिए कौशल बनाएँ और इंस्टॉल करें।	Genera e instala habilidades para los agentes de programación detectados.	Genera e instala habilidades para los agentes de programación detectados.	Genera e installa le abilità per gli agenti di programmazione rilevati.	Générez et installez des compétences pour les agents de programmation détectés.	Gere e instale habilidades para os agentes de programação detectados.	Wygeneruj i zainstaluj umiejętności dla wykrytych agentów programistycznych.	Erzeuge und installiere Fähigkeiten für die erkannten Programmieragenten.	Opret og installer færdigheder til de registrerede kodeagenter.
+Existing custom skills are preserved.	保留现有自定义技能。	기존 사용자 스킬을 유지합니다.	既存のカスタムスキルは保持されます。	Giữ các kỹ năng tùy chỉnh hiện có.	आपके बनाए कौशल सुरक्षित रहेंगे।	Se conservan las habilidades personalizadas existentes.	Se conservan las habilidades personalizadas existentes.	Le abilità personalizzate esistenti vengono conservate.	Les compétences personnalisées existantes sont conservées.	As habilidades personalizadas existentes são preservadas.	Istniejące umiejętności niestandardowe zostaną zachowane.	Vorhandene eigene Fähigkeiten bleiben erhalten.	Eksisterende brugerdefinerede færdigheder bevares.
+Detected	已检测到	감지됨	検出済み	Đã phát hiện	पहचाने गए	Detectados	Detectados	Rilevati	Détectés	Detectados	Wykryte	Erkannt	Registreret
+I sets up %s (chosen in Settings).	按 i 配置在设置中选择的 %s。	i로 설정에서 선택한 %s을 설정합니다.	i で設定から選んだ %s をセットアップします。	Nhấn i để thiết lập %s đã chọn trong Cài đặt.	सेटिंग में चुने गए %s को सेट करने के लिए I दबाएँ।	Pulsa I para configurar %s (seleccionado en Ajustes).	Presiona I para configurar %s (seleccionado en Configuración).	Premi I per configurare %s (scelto nelle impostazioni).	Appuyez sur I pour configurer %s (choisi dans les paramètres).	Pressione I para configurar %s (selecionado nas configurações).	Naciśnij I, aby skonfigurować agenta %s wybranego w ustawieniach.	Drücke I, um %s einzurichten (in den Einstellungen ausgewählt).	Tryk på I for at konfigurere %s (valgt i indstillingerne).
+Skills synced for %s	已为 %s 同步技能	%s 스킬 동기화 완료	%s のスキルを同期しました	Đã đồng bộ kỹ năng cho %s	%s के लिए कौशल सिंक हो गए	Habilidades sincronizadas para %s	Habilidades sincronizadas para %s	Abilità sincronizzate per %s	Compétences synchronisées pour %s	Habilidades sincronizadas para %s	Zsynchronizowano umiejętności dla %s	Fähigkeiten für %s synchronisiert	Færdigheder synkroniseret for %s
+Could not finish	无法完成	완료하지 못했습니다	完了できませんでした	Không thể hoàn tất	पूरा नहीं हो सका	No se ha podido completar	No se pudo completar	Impossibile completare l’operazione	Impossible de terminer	Não foi possível concluir	Nie udało się ukończyć operacji	Abschluss fehlgeschlagen	Kunne ikke fuldføre
+Use the agent's standard approval prompts.	使用代理的标准审批提示。	에이전트의 기본 승인 요청을 사용합니다.	エージェントの標準の承認確認を使います。	Dùng yêu cầu phê duyệt mặc định của tác nhân.	एजेंट के सामान्य अनुमोदन संकेत इस्तेमाल करें।	Usa las solicitudes de aprobación habituales del agente.	Usa las solicitudes de aprobación habituales del agente.	Usa le normali richieste di approvazione dell’agente.	Utilisez les demandes d’approbation habituelles de l’agent.	Use as solicitações de aprovação padrão do agente.	Użyj standardowych monitów agenta o zatwierdzenie.	Verwende die üblichen Genehmigungsabfragen des Agenten.	Brug agentens normale anmodninger om godkendelse.
+Skip approval prompts and allow unrestricted access.	跳过审批提示，允许不受限制的访问。	승인 요청을 건너뛰고 제한 없는 접근을 허용합니다.	承認確認を省略し、アクセス制限を解除します。	Bỏ qua yêu cầu phê duyệt và cho phép truy cập không giới hạn.	अनुमोदन संकेत छोड़ें और असीमित पहुँच दें।	Omite las solicitudes de aprobación y permite el acceso sin restricciones.	Omite las solicitudes de aprobación y permite el acceso sin restricciones.	Salta le richieste di approvazione e consenti l’accesso senza restrizioni.	Ignorez les demandes d’approbation et autorisez un accès sans restriction.	Ignore as solicitações de aprovação e permita acesso irrestrito.	Pomiń monity o zatwierdzenie i zezwól na nieograniczony dostęp.	Überspringe die Genehmigungsabfragen und erlaube uneingeschränkten Zugriff.	Spring anmodninger om godkendelse over, og tillad ubegrænset adgang.
+Use the agent's automatic edit approval mode.	使用代理的自动批准编辑模式。	에이전트의 자동 편집 승인 모드를 사용합니다.	エージェントの編集自動承認モードを使います。	Dùng chế độ tự động duyệt chỉnh sửa của tác nhân.	बदलाव अपने आप मंज़ूर करने के लिए एजेंट का मोड इस्तेमाल करें।	Usa el modo del agente que aprueba las modificaciones automáticamente.	Usa el modo del agente que aprueba los cambios automáticamente.	Usa la modalità dell’agente che approva automaticamente le modifiche.	Utilisez le mode d’approbation automatique des modifications de l’agent.	Use o modo de aprovação automática de edições do agente.	Użyj trybu automatycznego zatwierdzania zmian przez agenta.	Verwende den Modus des Agenten zur automatischen Genehmigung von Änderungen.	Brug agentens automatiske godkendelse af ændringer.
+Work without input, with unrestricted access.	无需输入即可运行，访问不受限制。	입력 없이 작업하며 접근을 제한하지 않습니다.	入力を待たずに作業し、アクセス制限を解除します。	Làm việc không cần nhập liệu, với quyền truy cập không giới hạn.	बिना इनपुट के असीमित पहुँच के साथ काम करें।	Trabaja sin intervención y con acceso sin restricciones.	Trabaja sin intervención y con acceso sin restricciones.	Lavora senza intervento dell’utente e con accesso senza restrizioni.	Travaillez sans intervention et avec un accès sans restriction.	Trabalhe sem intervenção e com acesso irrestrito.	Pracuj bez udziału użytkownika, z nieograniczonym dostępem.	Arbeite ohne Benutzereingaben und mit uneingeschränktem Zugriff.	Arbejd uden brugerinput og med ubegrænset adgang.
+Automatic approvals; the agent's explicit deny rules still apply.	自动批准操作，代理的显式拒绝规则仍然有效。	자동으로 승인하지만 에이전트의 명시적 차단 규칙은 적용됩니다.	自動承認します。エージェントの明示的な拒否ルールは適用されます。	Tự động phê duyệt. Quy tắc từ chối rõ ràng của tác nhân vẫn có hiệu lực.	अनुमोदन अपने आप होता है। एजेंट के स्पष्ट निषेध नियम लागू रहते हैं।	La aprobación es automática. Las prohibiciones explícitas del agente siguen vigentes.	La aprobación es automática. Las prohibiciones explícitas del agente siguen vigentes.	Le approvazioni sono automatiche. I divieti espliciti dell’agente restano validi.	Les approbations sont automatiques. Les interdictions explicites de l’agent restent en vigueur.	As aprovações são automáticas. As regras explícitas de bloqueio do agente continuam válidas.	Zatwierdzanie jest automatyczne. Nadal obowiązują jawne reguły odmowy agenta.	Genehmigungen erfolgen automatisch. Ausdrückliche Verbote des Agenten gelten weiterhin.	Godkendelser sker automatisk. Agentens udtrykkelige forbud gælder stadig.
+Page %d/%d · n Next · p Previous	第 %d/%d 页 · n 下一页 · p 上一页	%d/%d 페이지 · n 다음 · p 이전	%d/%d ページ · n 次へ · p 前へ	Trang %d/%d · n Tiếp · p Trước	पृष्ठ %d/%d · n अगला · p पिछला	Página %d/%d · n Siguiente · p Anterior	Página %d/%d · n Siguiente · p Anterior	Pagina %d/%d · n Successiva · p Precedente	Page %d/%d · n Suivante · p Précédente	Página %d/%d · n Próxima · p Anterior	Strona %d/%d · n Następna · p Poprzednia	Seite %d/%d · n Weiter · p Zurück	Side %d/%d · n Næste · p Forrige
+Page %d/%d	第 %d/%d 页	%d/%d 페이지	%d/%d ページ	Trang %d/%d	पृष्ठ %d/%d	Página %d/%d	Página %d/%d	Pagina %d/%d	Page %d/%d	Página %d/%d	Strona %d/%d	Seite %d/%d	Side %d/%d
+Press Enter to continue.	按 Enter 继续。	계속하려면 Enter를 누르세요.	Enter で続けます。	Nhấn Enter để tiếp tục.	जारी रखने के लिए Enter दबाएँ।	Pulsa Intro para continuar.	Presiona Enter para continuar.	Premi Invio per continuare.	Appuyez sur Entrée pour continuer.	Pressione Enter para continuar.	Naciśnij Enter, aby kontynuować.	Drücke zum Fortfahren die Eingabetaste.	Tryk på Enter for at fortsætte.
+Discover · maintain · create	发现 · 管理 · 创建	찾기 · 관리 · 만들기	検索 · 管理 · 作成	Khám phá · Quản lý · Tạo	खोजें · प्रबंधित करें · बनाएँ	Descubrir · mantener · crear	Descubrir · mantener · crear	Scopri · gestisci · crea	Découvrir · gérer · créer	Descobrir · manter · criar	Odkrywaj · zarządzaj · twórz	Entdecken · Pflegen · Erstellen	Udforsk · vedligehold · opret
+Navigation	导航	탐색	ナビゲーション	Điều hướng	नेविगेशन	Navegación	Navegación	Navigazione	Navigation	Navegação	Nawigacja	Navigation	Navigation
+Search shortcuts…	搜索快捷键…	단축키 검색…	ショートカットを検索…	Tìm phím tắt…	शॉर्टकट खोजें…	Buscar atajos…	Buscar atajos…	Cerca scorciatoie…	Rechercher des raccourcis…	Buscar atalhos…	Szukaj skrótów…	Tastenkürzel suchen…	Søg efter genveje…
+No matching shortcuts	没有匹配的快捷键	일치하는 단축키가 없습니다	一致するショートカットがありません	Không có phím tắt phù hợp	कोई मेल खाता शॉर्टकट नहीं	Ningún atajo coincide	Ningún atajo coincide	Nessuna scorciatoia corrispondente	Aucun raccourci correspondant	Nenhum atalho correspondente	Brak pasujących skrótów	Keine passenden Tastenkürzel	Ingen matchende genveje
+Clear skill	取消选择技能	스킬 선택 해제	スキルを解除	Bỏ chọn kỹ năng	कौशल का चयन हटाएँ	Quitar selección de habilidad	Quitar selección de habilidad	Deseleziona abilità	Désélectionner la compétence	Desmarcar habilidade	Usuń wybór umiejętności	Fähigkeit abwählen	Fravælg færdighed
+Select or add a line	选择或换行	선택 또는 줄 바꿈	選択または改行	Chọn hoặc xuống dòng	पंक्ति चुनें या जोड़ें	Seleccionar o añadir una línea	Seleccionar o agregar una línea	Seleziona o aggiungi una riga	Sélectionner ou ajouter une ligne	Selecionar ou adicionar uma linha	Wybierz lub dodaj wiersz	Zeile auswählen oder hinzufügen	Vælg eller tilføj en linje
+Copy prompt	复制提示词	프롬프트 복사	プロンプトをコピー	Sao chép lời nhắc	प्रॉम्प्ट कॉपी करें	Copiar instrucción	Copiar instrucción	Copia istruzione	Copier la consigne	Copiar instrução	Kopiuj polecenie	Eingabeaufforderung kopieren	Kopiér instruktion
+Add step	添加步骤	단계 추가	ステップを追加	Thêm bước	चरण जोड़ें	Añadir paso	Agregar paso	Aggiungi passaggio	Ajouter une étape	Adicionar etapa	Dodaj krok	Schritt hinzufügen	Tilføj trin
+Remove step	删除步骤	단계 삭제	ステップを削除	Xóa bước	चरण हटाएँ	Quitar paso	Quitar paso	Rimuovi passaggio	Supprimer l’étape	Remover etapa	Usuń krok	Schritt entfernen	Fjern trin
+Open running and finished sessions.	打开运行中和已结束的会话。	실행 중인 세션과 종료된 세션을 엽니다.	実行中と終了済みのセッションを開きます。	Mở các phiên đang chạy và đã kết thúc.	चालू और समाप्त सत्र खोलें।	Abre las sesiones en curso y finalizadas.	Abre las sesiones en curso y finalizadas.	Apri le sessioni in corso e quelle terminate.	Ouvrez les sessions en cours et terminées.	Abra as sessões em execução e concluídas.	Otwórz trwające i zakończone sesje.	Öffne laufende und beendete Sitzungen.	Åbn aktive og afsluttede sessioner.
+Find running and finished sessions and their logs	查找运行中和已结束的会话及其日志	실행 중이거나 종료된 세션과 로그 찾기	実行中・終了済みのセッションとログを探す	Tìm các phiên đang chạy, phiên đã kết thúc và nhật ký	चालू और समाप्त सत्र और उनके लॉग खोजें	Busca sesiones en curso y finalizadas y sus registros	Busca sesiones en curso y finalizadas y sus registros	Trova le sessioni in corso e terminate e i relativi registri	Recherchez les sessions en cours et terminées et leurs journaux	Encontre sessões em execução e concluídas e seus registros	Znajdź trwające i zakończone sesje oraz ich dzienniki	Finde laufende und beendete Sitzungen und ihre Protokolle	Find aktive og afsluttede sessioner og deres logfiler
+Running	运行中	실행 중	実行中	Đang chạy	चालू	En curso	En curso	In corso	En cours	Em execução	W toku	Laufend	Aktive
+Finished	已结束	종료됨	終了済み	Đã kết thúc	समाप्त	Finalizadas	Finalizadas	Terminate	Terminées	Concluídas	Zakończone	Beendet	Afsluttede
+Session ID	会话 ID	세션 ID	セッション ID	ID phiên	सत्र आईडी	ID de sesión	ID de sesión	ID sessione	ID de session	ID da sessão	Identyfikator sesji	Sitzungs-ID	Sessions-id
+Manage bundles	管理技能包	번들 관리	バンドル管理	Quản lý gói	बंडल प्रबंधित करें	Gestionar paquetes	Administrar paquetes	Gestisci pacchetti	Gérer les paquets	Gerenciar pacotes	Zarządzaj pakietami	Pakete verwalten	Administrer pakker
+Installation log	安装日志	설치 로그	インストールログ	Nhật ký cài đặt	इंस्टॉलेशन लॉग	Registro de instalación	Registro de instalación	Registro di installazione	Journal d’installation	Registro de instalação	Dziennik instalacji	Installationsprotokoll	Installationslog
+Check bundles to install. Clear bundles to remove.	勾选要安装的技能包，取消勾选可卸载。	설치할 번들을 선택합니다. 제거하려면 선택을 해제하세요.	インストールするバンドルを選択します。削除するには選択を外します。	Chọn gói để cài đặt. Bỏ chọn để gỡ.	इंस्टॉल करने के लिए बंडल चुनें। हटाने के लिए उनका चयन हटाएँ।	Marca los paquetes que quieras instalar. Desmarca los que quieras quitar.	Marca los paquetes que quieras instalar. Desmarca los que quieras quitar.	Seleziona i pacchetti da installare. Deseleziona quelli da rimuovere.	Cochez les paquets à installer. Décochez ceux à supprimer.	Marque os pacotes para instalar. Desmarque os pacotes para remover.	Zaznacz pakiety do instalacji. Odznacz pakiety do usunięcia.	Markiere Pakete zum Installieren. Entferne die Markierung bei Paketen, die du entfernen möchtest.	Markér pakker for at installere dem. Fjern markeringen for at afinstallere dem.
+Choose which community bundles Ashley installs and manages.	选择由 Ashley 安装和管理的社区技能包。	Ashley가 설치하고 관리할 커뮤니티 번들을 선택합니다.	Ashley でインストール、管理するコミュニティバンドルを選択します。	Chọn các gói cộng đồng để Ashley cài đặt và quản lý.	चुनें कि Ashley समुदाय के कौन से बंडल इंस्टॉल और प्रबंधित करे।	Elige los paquetes de la comunidad que Ashley instalará y gestionará.	Elige los paquetes de la comunidad que Ashley instalará y administrará.	Scegli i pacchetti della comunità che Ashley installerà e gestirà.	Choisissez les paquets communautaires qu’Ashley installera et gérera.	Escolha os pacotes da comunidade que o Ashley instalará e gerenciará.	Wybierz pakiety społeczności, które Ashley zainstaluje i którymi będzie zarządzać.	Wähle die Community-Pakete, die Ashley installieren und verwalten soll.	Vælg de fællesskabspakker, som Ashley skal installere og administrere.
+Could not read bundle status	无法读取技能包状态	번들 상태를 읽을 수 없습니다	バンドルの状態を取得できません	Không thể đọc trạng thái gói	बंडल की स्थिति पढ़ी नहीं जा सकी	No se ha podido leer el estado de los paquetes	No se pudo leer el estado de los paquetes	Impossibile leggere lo stato dei pacchetti	Impossible de lire l’état des paquets	Não foi possível ler o estado dos pacotes	Nie udało się odczytać stanu pakietów	Paketstatus konnte nicht gelesen werden	Kunne ikke læse pakkestatus
+Applying bundle changes…	正在应用技能包更改…	번들 변경 사항 적용 중…	バンドルの変更を適用中…	Đang áp dụng thay đổi gói…	बंडल में बदलाव लागू हो रहे हैं…	Aplicando cambios en los paquetes…	Aplicando cambios en los paquetes…	Applicazione delle modifiche ai pacchetti…	Application des modifications aux paquets…	Aplicando alterações aos pacotes…	Stosowanie zmian w pakietach…	Paketänderungen werden angewendet…	Anvender pakkeændringer…
+Could not apply all changes	无法应用所有更改	일부 변경 사항을 적용할 수 없습니다	一部の変更を適用できませんでした	Không thể áp dụng mọi thay đổi	सभी बदलाव लागू नहीं हो सके	No se han podido aplicar todos los cambios	No se pudieron aplicar todos los cambios	Impossibile applicare tutte le modifiche	Impossible d’appliquer toutes les modifications	Não foi possível aplicar todas as alterações	Nie udało się zastosować wszystkich zmian	Nicht alle Änderungen konnten angewendet werden	Kunne ikke anvende alle ændringer
+Bundle changes applied	已应用技能包更改	번들 변경 사항 적용 완료	バンドルの変更を適用しました	Đã áp dụng thay đổi gói	बंडल में बदलाव लागू हो गए	Cambios aplicados a los paquetes	Cambios aplicados a los paquetes	Modifiche ai pacchetti applicate	Modifications appliquées aux paquets	Alterações aplicadas aos pacotes	Zastosowano zmiany w pakietach	Paketänderungen angewendet	Pakkeændringer anvendt
+Review your selection, then confirm.	检查选择后确认。	선택을 검토한 뒤 확인하세요.	選択内容を確認して確定します。	Kiểm tra lựa chọn rồi xác nhận.	अपना चयन जाँचें और फिर पुष्टि करें।	Revisa la selección y confírmala.	Revisa tu selección y confírmala.	Controlla la selezione e conferma.	Vérifiez votre sélection, puis confirmez.	Revise sua seleção e confirme.	Sprawdź wybór i zatwierdź.	Prüfe deine Auswahl und bestätige sie.	Gennemgå dit valg, og bekræft det.
+Installed	已安装	설치됨	インストール済み	Đã cài đặt	इंस्टॉल किए गए	Instalados	Instalados	Installati	Installés	Instalados	Zainstalowane	Installiert	Installeret
+Available	可安装	설치 가능	インストール可能	Có thể cài đặt	उपलब्ध	Disponibles	Disponibles	Disponibili	Disponibles	Disponíveis	Dostępne	Verfügbar	Tilgængelige
+Will install	将安装	설치 예정	インストール予定	Sẽ cài đặt	इंस्टॉल होंगे	Se instalarán	Se instalarán	Da installare	À installer	Serão instalados	Do instalacji	Zur Installation	Installeres
+Will remove	将卸载	제거 예정	削除予定	Sẽ gỡ	हटाए जाएँगे	Se quitarán	Se quitarán	Da rimuovere	À supprimer	Serão removidos	Do usunięcia	Zum Entfernen	Fjernes
+Toggle	切换	전환	切替	Bật/tắt	चयन बदलें	Alternar selección	Cambiar selección	Cambia selezione	Inverser la sélection	Alternar seleção	Zmień zaznaczenie	Auswahl umschalten	Skift markering
+Conversation ID	对话 ID	대화 ID	会話 ID	ID cuộc trò chuyện	बातचीत की आईडी	ID de conversación	ID de conversación	ID conversazione	ID de conversation	ID da conversa	Identyfikator rozmowy	Gesprächs-ID	Samtale-id
+Start a run to see it here or in Activity.	启动任务后，可在此处或活动页面查看。	작업을 시작하면 여기나 활동에서 볼 수 있습니다.	タスクを開始すると、ここやアクティビティに表示されます。	Bắt đầu tác vụ để xem tại đây hoặc trong Hoạt động.	कार्य शुरू करें। वह यहाँ या गतिविधि में दिखेगा।	Inicia una ejecución para verla aquí o en Actividad.	Inicia una ejecución para verla aquí o en Actividad.	Avvia un’esecuzione per vederla qui o in Attività.	Lancez une exécution pour la voir ici ou dans Activité.	Inicie uma execução para vê-la aqui ou em Atividade.	Rozpocznij zadanie, aby zobaczyć je tutaj lub w zakładce Aktywność.	Starte einen Lauf, um ihn hier oder unter „Aktivität“ zu sehen.	Start en kørsel for at se den her eller under Aktivitet.
+Standard	标准	표준	標準	Tiêu chuẩn	मानक	Estándar	Estándar	Standard	Standard	Padrão	Standardowy	Standard	Standard
+Full	完整	전체	すべて	Đầy đủ	पूर्ण	Completa	Completa	Completa	Complète	Completa	Pełny	Vollständig	Fuld
+New line	换行	줄 바꿈	改行	Xuống dòng	नई पंक्ति	Nueva línea	Nueva línea	Nuova riga	Nouvelle ligne	Nova linha	Nowy wiersz	Neue Zeile	Ny linje
+Change	更改	변경	変更	Thay đổi	बदलें	Cambiar	Cambiar	Cambia	Modifier	Alterar	Zmień	Ändern	Skift
+Submit	提交	제출	送信	Gửi	भेजें	Enviar	Enviar	Invia	Envoyer	Enviar	Wyślij	Absenden	Send
+Top	顶部	맨 위	先頭	Đầu trang	शीर्ष	Inicio	Inicio	Inizio	Début	Início	Początek	Anfang	Top
+Field	字段	필드	入力欄	Trường	फ़ील्ड	Campo	Campo	Campo	Champ	Campo	Pole	Feld	Felt
+Switch step	切换步骤	단계 전환	ステップを切り替え	Chuyển bước	चरण बदलें	Cambiar de paso	Cambiar de paso	Cambia passaggio	Changer d’étape	Mudar de etapa	Zmień krok	Schritt wechseln	Skift trin
+Half page	半页	반 페이지	半ページ	Nửa trang	आधा पृष्ठ	Media página	Media página	Mezza pagina	Demi-page	Meia página	Pół strony	Halbe Seite	Halv side
+Session filter	会话筛选	세션 필터	セッション絞り込み	Lọc phiên	सत्र फ़िल्टर	Filtro de sesiones	Filtro de sesiones	Filtro sessioni	Filtre des sessions	Filtro de sessões	Filtr sesji	Sitzungsfilter	Sessionsfilter
+Finished sessions	已结束的会话	종료된 세션	終了済みのセッション	Phiên đã kết thúc	समाप्त सत्र	Sesiones finalizadas	Sesiones finalizadas	Sessioni terminate	Sessions terminées	Sessões concluídas	Zakończone sesje	Beendete Sitzungen	Afsluttede sessioner
+Toast position	通知位置	알림 위치	通知の位置	Vị trí thông báo	सूचना का स्थान	Posición de los avisos	Posición de las notificaciones	Posizione delle notifiche	Position des notifications	Posição das notificações	Położenie powiadomień	Position der Benachrichtigungen	Placering af meddelelser
+Top left	左上	왼쪽 위	左上	Trên trái	ऊपर बाएँ	Arriba a la izquierda	Arriba a la izquierda	In alto a sinistra	En haut à gauche	Superior esquerdo	U góry po lewej	Oben links	Øverst til venstre
+Top center	顶部居中	위 가운데	上中央	Trên giữa	ऊपर बीच में	Arriba en el centro	Arriba al centro	In alto al centro	En haut au centre	Superior central	U góry pośrodku	Oben mittig	Øverst i midten
+Top right	右上	오른쪽 위	右上	Trên phải	ऊपर दाएँ	Arriba a la derecha	Arriba a la derecha	In alto a destra	En haut à droite	Superior direito	U góry po prawej	Oben rechts	Øverst til højre
+Bottom left	左下	왼쪽 아래	左下	Dưới trái	नीचे बाएँ	Abajo a la izquierda	Abajo a la izquierda	In basso a sinistra	En bas à gauche	Inferior esquerdo	U dołu po lewej	Unten links	Nederst til venstre
+Bottom center	底部居中	아래 가운데	下中央	Dưới giữa	नीचे बीच में	Abajo en el centro	Abajo al centro	In basso al centro	En bas au centre	Inferior central	U dołu pośrodku	Unten mittig	Nederst i midten
+Bottom right	右下	오른쪽 아래	右下	Dưới phải	नीचे दाएँ	Abajo a la derecha	Abajo a la derecha	In basso a destra	En bas à droite	Inferior direito	U dołu po prawej	Unten rechts	Nederst til højre
+Toast position saved	已保存通知位置	알림 위치를 저장했습니다	通知の位置を保存しました	Đã lưu vị trí thông báo	सूचना का स्थान सहेजा गया	Posición de los avisos guardada	Posición de las notificaciones guardada	Posizione delle notifiche salvata	Position des notifications enregistrée	Posição das notificações salva	Zapisano położenie powiadomień	Position der Benachrichtigungen gespeichert	Placering af meddelelser gemt
+Session stopped	会话已停止	세션을 중지했습니다	セッションを停止しました	Đã dừng phiên	सत्र रोक दिया गया	Sesión detenida	Sesión detenida	Sessione interrotta	Session arrêtée	Sessão interrompida	Zatrzymano sesję	Sitzung gestoppt	Session stoppet
+Could not stop session	无法停止会话	세션을 중지하지 못했습니다	セッションを停止できませんでした	Không thể dừng phiên	सत्र रोका नहीं जा सका	No se ha podido detener la sesión	No se pudo detener la sesión	Impossibile interrompere la sessione	Impossible d’arrêter la session	Não foi possível interromper a sessão	Nie udało się zatrzymać sesji	Sitzung konnte nicht gestoppt werden	Kunne ikke stoppe sessionen
+All sessions stopped	所有会话已停止	모든 세션을 중지했습니다	すべてのセッションを停止しました	Đã dừng tất cả phiên	सभी सत्र रोक दिए गए	Todas las sesiones detenidas	Todas las sesiones detenidas	Tutte le sessioni interrotte	Toutes les sessions sont arrêtées	Todas as sessões foram interrompidas	Zatrzymano wszystkie sesje	Alle Sitzungen gestoppt	Alle sessioner stoppet
+Could not stop all sessions	无法停止所有会话	모든 세션을 중지하지 못했습니다	すべてのセッションを停止できませんでした	Không thể dừng tất cả phiên	सभी सत्र रोके नहीं जा सके	No se han podido detener todas las sesiones	No se pudieron detener todas las sesiones	Impossibile interrompere tutte le sessioni	Impossible d’arrêter toutes les sessions	Não foi possível interromper todas as sessões	Nie udało się zatrzymać wszystkich sesji	Nicht alle Sitzungen konnten gestoppt werden	Kunne ikke stoppe alle sessioner
+Finished sessions cleared	已清除结束的会话	종료된 세션을 정리했습니다	終了済みのセッションを整理しました	Đã dọn các phiên đã kết thúc	समाप्त सत्र हटा दिए गए	Sesiones finalizadas eliminadas	Se eliminaron las sesiones finalizadas	Sessioni terminate eliminate	Sessions terminées effacées	Sessões concluídas removidas	Usunięto zakończone sesje	Beendete Sitzungen entfernt	Afsluttede sessioner fjernet
+Removed %d finished sessions.	已移除 %d 个结束的会话。	종료된 세션 %d개를 제거했습니다.	終了済みのセッションを %d 件削除しました。	Đã xóa %d phiên đã kết thúc.	हटाए गए समाप्त सत्रों की संख्या: %d।	Sesiones finalizadas eliminadas: %d.	Sesiones finalizadas eliminadas: %d.	Sessioni terminate eliminate: %d.	Sessions terminées supprimées : %d.	Sessões concluídas removidas: %d.	Liczba usuniętych zakończonych sesji: %d.	Anzahl entfernter beendeter Sitzungen: %d.	Antal fjernede afsluttede sessioner: %d.
+Session cleanup failed	会话清理失败	세션 정리에 실패했습니다	セッションの整理に失敗しました	Không thể dọn phiên	सत्रों की सफ़ाई विफल रही	Error al limpiar las sesiones	Error al limpiar las sesiones	Pulizia delle sessioni non riuscita	Échec du nettoyage des sessions	Falha na limpeza das sessões	Nie udało się wyczyścić sesji	Bereinigung der Sitzungen fehlgeschlagen	Oprydning i sessioner mislykkedes
+Session deleted	会话已删除	세션을 삭제했습니다	セッションを削除しました	Đã xóa phiên	सत्र मिटा दिया गया	Sesión eliminada	Sesión eliminada	Sessione eliminata	Session supprimée	Sessão excluída	Usunięto sesję	Sitzung gelöscht	Session slettet
+Could not delete session	无法删除会话	세션을 삭제하지 못했습니다	セッションを削除できませんでした	Không thể xóa phiên	सत्र मिटाया नहीं जा सका	No se ha podido eliminar la sesión	No se pudo eliminar la sesión	Impossibile eliminare la sessione	Impossible de supprimer la session	Não foi possível excluir a sessão	Nie udało się usunąć sesji	Sitzung konnte nicht gelöscht werden	Kunne ikke slette sessionen
+History entry deleted	历史记录已删除	기록을 삭제했습니다	履歴を削除しました	Đã xóa mục lịch sử	इतिहास की प्रविष्टि मिटा दी गई	Entrada del historial eliminada	Se eliminó la entrada del historial	Voce della cronologia eliminata	Entrée de l’historique supprimée	Entrada do histórico excluída	Usunięto wpis z historii	Verlaufseintrag gelöscht	Post i historikken slettet
+Could not delete history entry	无法删除历史记录	기록을 삭제하지 못했습니다	履歴を削除できませんでした	Không thể xóa mục lịch sử	इतिहास की प्रविष्टि मिटाई नहीं जा सकी	No se ha podido eliminar la entrada del historial	No se pudo eliminar la entrada del historial	Impossibile eliminare la voce della cronologia	Impossible de supprimer l’entrée de l’historique	Não foi possível excluir a entrada do histórico	Nie udało się usunąć wpisu z historii	Verlaufseintrag konnte nicht gelöscht werden	Kunne ikke slette posten i historikken
+Skills synced	技能已同步	스킬을 동기화했습니다	スキルを同期しました	Đã đồng bộ kỹ năng	कौशल सिंक हो गए	Habilidades sincronizadas	Habilidades sincronizadas	Abilità sincronizzate	Compétences synchronisées	Habilidades sincronizadas	Zsynchronizowano umiejętności	Fähigkeiten synchronisiert	Færdigheder synkroniseret
+Skill sync failed	技能同步失败	스킬 동기화에 실패했습니다	スキルの同期に失敗しました	Không thể đồng bộ kỹ năng	कौशल सिंक नहीं हो सके	Error al sincronizar habilidades	Error al sincronizar habilidades	Sincronizzazione delle abilità non riuscita	Échec de la synchronisation des compétences	Falha ao sincronizar habilidades	Nie udało się zsynchronizować umiejętności	Synchronisierung der Fähigkeiten fehlgeschlagen	Synkronisering af færdigheder mislykkedes
+Setup complete	设置完成	설정이 완료되었습니다	セットアップが完了しました	Đã hoàn tất thiết lập	सेटअप पूरा हुआ	Configuración completada	Configuración completada	Configurazione completata	Configuration terminée	Configuração concluída	Konfiguracja ukończona	Einrichtung abgeschlossen	Opsætning fuldført
+Setup failed	设置失败	설정에 실패했습니다	セットアップに失敗しました	Không thể thiết lập	सेटअप विफल रहा	Error en la configuración	Error en la configuración	Configurazione non riuscita	Échec de la configuration	Falha na configuração	Nie udało się ukończyć konfiguracji	Einrichtung fehlgeschlagen	Opsætning mislykkedes
+Skill installer finished	技能安装程序已结束	스킬 설치 프로그램이 종료되었습니다	スキルインストーラーが終了しました	Trình cài đặt kỹ năng đã kết thúc	कौशल इंस्टॉलर का काम पूरा हुआ	El instalador de habilidades ha terminado	El instalador de habilidades terminó	Programma di installazione delle abilità terminato	Le programme d’installation des compétences a terminé	Instalador de habilidades finalizado	Instalator umiejętności zakończył pracę	Installationsprogramm für Fähigkeiten beendet	Installationsprogrammet til færdigheder er færdigt
+Skill installation failed	技能安装失败	스킬 설치에 실패했습니다	スキルのインストールに失敗しました	Không thể cài đặt kỹ năng	कौशल इंस्टॉल नहीं हो सके	Error al instalar habilidades	Error al instalar habilidades	Installazione delle abilità non riuscita	Échec de l’installation des compétences	Falha ao instalar habilidades	Nie udało się zainstalować umiejętności	Installation der Fähigkeiten fehlgeschlagen	Installation af færdigheder mislykkedes
+Skill removal command finished	技能卸载命令已结束	스킬 제거 명령이 끝났습니다	スキル削除コマンドが終了しました	Lệnh gỡ kỹ năng đã kết thúc	कौशल हटाने का कमांड पूरा हुआ	La orden para quitar habilidades ha terminado	El comando para quitar habilidades terminó	Comando di rimozione delle abilità terminato	La commande de suppression des compétences est terminée	Comando de remoção de habilidades finalizado	Polecenie usuwania umiejętności zakończyło działanie	Befehl zum Entfernen von Fähigkeiten beendet	Kommandoen til fjernelse af færdigheder er færdig
+Skill removal failed	技能卸载失败	스킬 제거에 실패했습니다	スキルの削除に失敗しました	Không thể gỡ kỹ năng	कौशल हटाए नहीं जा सके	Error al quitar habilidades	Error al quitar habilidades	Rimozione delle abilità non riuscita	Échec de la suppression des compétences	Falha ao remover habilidades	Nie udało się usunąć umiejętności	Entfernen der Fähigkeiten fehlgeschlagen	Fjernelse af færdigheder mislykkedes
+Skills updated	技能已更新	스킬을 업데이트했습니다	スキルを更新しました	Đã cập nhật kỹ năng	कौशल अपडेट हो गए	Habilidades actualizadas	Habilidades actualizadas	Abilità aggiornate	Compétences mises à jour	Habilidades atualizadas	Zaktualizowano umiejętności	Fähigkeiten aktualisiert	Færdigheder opdateret
+Skill update failed	技能更新失败	스킬 업데이트에 실패했습니다	スキルの更新に失敗しました	Không thể cập nhật kỹ năng	कौशल अपडेट नहीं हो सके	Error al actualizar habilidades	Error al actualizar habilidades	Aggiornamento delle abilità non riuscito	Échec de la mise à jour des compétences	Falha ao atualizar habilidades	Nie udało się zaktualizować umiejętności	Aktualisierung der Fähigkeiten fehlgeschlagen	Opdatering af færdigheder mislykkedes
+Community bundles updated	社区技能包已更新	커뮤니티 번들을 업데이트했습니다	コミュニティバンドルを更新しました	Đã cập nhật các gói cộng đồng	समुदाय के बंडल अपडेट हो गए	Paquetes de la comunidad actualizados	Paquetes de la comunidad actualizados	Pacchetti della comunità aggiornati	Paquets communautaires mis à jour	Pacotes da comunidade atualizados	Zaktualizowano pakiety społeczności	Community-Pakete aktualisiert	Fællesskabspakker opdateret
+Community bundle update failed	社区技能包更新失败	커뮤니티 번들 업데이트에 실패했습니다	コミュニティバンドルの更新に失敗しました	Không thể cập nhật các gói cộng đồng	समुदाय के बंडल अपडेट नहीं हो सके	Error al actualizar los paquetes de la comunidad	Error al actualizar los paquetes de la comunidad	Aggiornamento dei pacchetti della comunità non riuscito	Échec de la mise à jour des paquets communautaires	Falha ao atualizar os pacotes da comunidade	Nie udało się zaktualizować pakietów społeczności	Aktualisierung der Community-Pakete fehlgeschlagen	Opdatering af fællesskabspakker mislykkedes
+Reset Item	重置此项	항목 초기화	この項目をリセット	Đặt lại mục	सेटिंग रीसेट करें	Restablecer ajuste	Restablecer opción	Ripristina voce	Réinitialiser l’option	Redefinir item	Resetuj ustawienie	Eintrag zurücksetzen	Nulstil punkt
+Reset All	全部重置	모두 초기화	すべてリセット	Đặt lại tất cả	सभी रीसेट करें	Restablecer todo	Restablecer todo	Ripristina tutto	Tout réinitialiser	Redefinir tudo	Resetuj wszystko	Alles zurücksetzen	Nulstil alt
+Reset all settings?	重置所有设置？	모든 설정을 초기화할까요?	すべての設定をリセットしますか？	Đặt lại tất cả cài đặt?	सभी सेटिंग रीसेट करें?	¿Restablecer todos los ajustes?	¿Restablecer toda la configuración?	Ripristinare tutte le impostazioni?	Réinitialiser tous les paramètres ?	Redefinir todas as configurações?	Zresetować wszystkie ustawienia?	Alle Einstellungen zurücksetzen?	Nulstil alle indstillinger?
+Restore the default value for every item in Settings.	将设置中的每一项恢复为默认值。	설정의 모든 항목을 기본값으로 되돌립니다.	設定のすべての項目を既定値に戻します。	Khôi phục giá trị mặc định cho từng mục trong phần Cài đặt.	हर सेटिंग का डिफ़ॉल्ट मान बहाल करें।	Restaura el valor predeterminado de cada ajuste.	Restaura el valor predeterminado de cada opción de configuración.	Ripristina il valore predefinito di ogni impostazione.	Rétablissez la valeur par défaut de chaque paramètre.	Restaure o valor padrão de cada configuração.	Przywróć domyślną wartość każdego ustawienia.	Setze jede Einstellung auf ihren Standardwert zurück.	Gendan standardværdien for hver indstilling.
+Item reset	此项已重置	항목을 초기화했습니다	項目をリセットしました	Đã đặt lại mục	सेटिंग रीसेट हो गई	Ajuste restablecido	Opción restablecida	Voce ripristinata	Option réinitialisée	Item redefinido	Zresetowano ustawienie	Eintrag zurückgesetzt	Punkt nulstillet
+All settings reset	所有设置均已重置	모든 설정을 초기화했습니다	すべての設定をリセットしました	Đã đặt lại tất cả cài đặt	सभी सेटिंग रीसेट हो गईं	Todos los ajustes restablecidos	Se restableció toda la configuración	Tutte le impostazioni ripristinate	Tous les paramètres réinitialisés	Todas as configurações foram redefinidas	Zresetowano wszystkie ustawienia	Alle Einstellungen zurückgesetzt	Alle indstillinger nulstillet
+Task	任务	작업	タスク	Tác vụ	कार्य	Tarea	Tarea	Attività	Tâche	Tarefa	Zadanie	Aufgabe	Opgave
+Run options	运行选项	실행 옵션	実行オプション	Tùy chọn chạy	कार्य के विकल्प	Opciones de ejecución	Opciones de ejecución	Opzioni di esecuzione	Options d’exécution	Opções de execução	Opcje uruchamiania	Ausführungsoptionen	Kørselsindstillinger
+No skill	无技能	스킬 없음	スキルなし	Không dùng kỹ năng	कोई कौशल नहीं	Sin habilidad	Sin habilidad	Nessuna abilità	Aucune compétence	Sem habilidade	Brak umiejętności	Keine Fähigkeit	Ingen færdighed
+Changes save automatically.	更改会自动保存。	변경 사항을 자동으로 저장합니다.	変更は自動で保存されます。	Các thay đổi được lưu tự động.	बदलाव अपने आप सहेजे जाते हैं।	Los cambios se guardan automáticamente.	Los cambios se guardan automáticamente.	Le modifiche vengono salvate automaticamente.	Les modifications sont enregistrées automatiquement.	As alterações são salvas automaticamente.	Zmiany zapisują się automatycznie.	Änderungen werden automatisch gespeichert.	Ændringer gemmes automatisk.
+Switch field	切换字段	필드 전환	入力欄を切り替え	Chuyển trường	फ़ील्ड बदलें	Cambiar de campo	Cambiar de campo	Cambia campo	Changer de champ	Mudar de campo	Zmień pole	Feld wechseln	Skift felt
+Previous field	上一个字段	이전 필드	前の入力欄	Trường trước	पिछला फ़ील्ड	Campo anterior	Campo anterior	Campo precedente	Champ précédent	Campo anterior	Poprzednie pole	Vorheriges Feld	Forrige felt
+Supported agents	支持的代理	지원하는 에이전트	対応エージェント	Tác nhân được hỗ trợ	समर्थित एजेंट	Agentes compatibles	Agentes compatibles	Agenti supportati	Agents pris en charge	Agentes compatíveis	Obsługiwani agenci	Unterstützte Agenten	Understøttede agenter
+License	许可证	라이선스	ライセンス	Giấy phép	लाइसेंस	Licencia	Licencia	Licenza	Licence	Licença	Licencja	Lizenz	Licens
+Copy URL	复制网址	URL 복사	URL をコピー	Sao chép URL	URL कॉपी करें	Copiar URL	Copiar URL	Copia URL	Copier l’URL	Copiar URL	Kopiuj adres URL	URL kopieren	Kopiér URL
+Project URL copied	已复制项目网址	프로젝트 URL을 복사했습니다	プロジェクトの URL をコピーしました	Đã sao chép URL dự án	प्रोजेक्ट का URL कॉपी हो गया	URL del proyecto copiada	Se copió la URL del proyecto	URL del progetto copiato	URL du projet copiée	URL do projeto copiada	Skopiowano adres URL projektu	Projekt-URL kopiert	Projektets URL kopieret
+Could not copy project URL	无法复制项目网址	프로젝트 URL을 복사할 수 없습니다	プロジェクトの URL をコピーできませんでした	Không thể sao chép URL dự án	प्रोजेक्ट का URL कॉपी नहीं हो सका	No se ha podido copiar la URL del proyecto	No se pudo copiar la URL del proyecto	Impossibile copiare l’URL del progetto	Impossible de copier l’URL du projet	Não foi possível copiar a URL do projeto	Nie udało się skopiować adresu URL projektu	Projekt-URL konnte nicht kopiert werden	Kunne ikke kopiere projektets URL
+Clipboard request sent to your terminal	已向终端发送剪贴板请求	터미널에 클립보드 요청을 보냈습니다	端末にクリップボードの要求を送りました	Đã gửi yêu cầu sao chép đến thiết bị đầu cuối	क्लिपबोर्ड अनुरोध आपके टर्मिनल को भेजा गया	Se ha enviado la solicitud de acceso al portapapeles a tu terminal	Se envió la solicitud de acceso al portapapeles a tu terminal	Richiesta di accesso agli appunti inviata al terminale	Demande d’accès au presse-papiers envoyée au terminal	Solicitação de acesso à área de transferência enviada ao terminal	Wysłano do terminala żądanie dostępu do schowka	Zwischenablage-Anfrage an dein Terminal gesendet	Anmodning om adgang til udklipsholderen sendt til din terminal
+Your installation	当前安装	내 설치 환경	このインストール	Bản cài đặt của bạn	आपका इंस्टॉलेशन	Tu instalación	Tu instalación	La tua installazione	Votre installation	Sua instalação	Twoja instalacja	Deine Installation	Din installation
+Default agent	默认代理	기본 에이전트	既定のエージェント	Tác nhân mặc định	डिफ़ॉल्ट एजेंट	Agente predeterminado	Agente predeterminado	Agente predefinito	Agent par défaut	Agente padrão	Domyślny agent	Standardagent	Standardagent
+Available skills	可用技能	사용 가능한 스킬	利用可能なスキル	Kỹ năng có sẵn	उपलब्ध कौशल	Habilidades disponibles	Habilidades disponibles	Abilità disponibili	Compétences disponibles	Habilidades disponíveis	Dostępne umiejętności	Verfügbare Fähigkeiten	Tilgængelige færdigheder
+Run coding agents with shared skills and resume their sessions.	使用共享技能运行编程代理，并恢复其会话。	공유 스킬로 코딩 에이전트를 실행하고 세션을 재개합니다.	共通のスキルでコーディングエージェントを実行し、セッションを再開できます。	Chạy tác nhân lập trình với các kỹ năng dùng chung và tiếp tục phiên làm việc.	साझा कौशल के साथ कोडिंग एजेंट चलाएँ और उनके सत्र फिर से शुरू करें।	Ejecuta agentes de programación con habilidades compartidas y reanuda sus sesiones.	Ejecuta agentes de programación con habilidades compartidas y reanuda sus sesiones.	Esegui agenti di programmazione con abilità condivise e riprendi le loro sessioni.	Exécutez des agents de programmation avec des compétences partagées et reprenez leurs sessions.	Execute agentes de programação com habilidades compartilhadas e retome suas sessões.	Uruchamiaj agentów programistycznych ze wspólnymi umiejętnościami i wznawiaj ich sesje.	Starte Programmieragenten mit gemeinsamen Fähigkeiten und setze ihre Sitzungen fort.	Kør kodeagenter med fælles færdigheder, og genoptag deres sessioner.

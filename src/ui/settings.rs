@@ -4,6 +4,7 @@ use super::{
     Model,
     data::*,
     frame::{Frame, Style::*},
+    language,
 };
 use crossterm::event::{KeyCode as K, KeyEvent, KeyModifiers, MouseButton, MouseEventKind};
 use serde_json::json;
@@ -37,18 +38,7 @@ pub(super) const OPTIONS: [(&str, &[&str], &[&str]); 7] = [
             "Forest",
         ],
     ),
-    (
-        "language",
-        &["auto", "en", "zh", "ko", "ja", "vi"],
-        &[
-            "Terminal",
-            "English",
-            "简体中文",
-            "한국어",
-            "日本語",
-            "Tiếng Việt",
-        ],
-    ),
+    ("language", &language::CODES, &language::NAMES),
     (
         "shortcut_bar",
         &["standard", "full", "off"],
@@ -94,7 +84,7 @@ fn preview(group: usize, choice: usize) -> &'static str {
         0 => "",
         1 => ["◐", "●", "○"][choice],
         2 => "██",
-        3 => ["›_", "EN", "ZH", "KO", "JA", "VI"][choice],
+        3 => language::MARKS[choice],
         4 => ["▁", "≡", "∅"][choice],
         5 => ["●○", "●", "○"][choice],
         6 => ["↖", "↑", "↗", "↙", "↓", "↘"][choice],
