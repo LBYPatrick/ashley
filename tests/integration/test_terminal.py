@@ -28,6 +28,26 @@ class TerminalTests(Sandbox):
                     p.expect("Ashley")
                     self.quit(p)
 
+    def test_spanish_settings_override_terminal_region(self):
+        self.env["LC_ALL"] = "es_ES.UTF-8"
+        p = self.terminal(BINARY)
+        p.expect("Ajustes")
+        p.next_screen("\x1b[53;5u")
+        p.expect("Idioma")
+        p.next_screen("\t\t\t\r")
+        p.expect("Español (Latinoamérica)")
+        # Home selects Terminal. Move to the Latin American Spanish choice.
+        p.next_screen("\x1b[H" + "\x1b[B" * 8 + "\r")
+        p.expect("Configuración")
+        self.assertEqual(
+            json.loads((self.state / "prefs.json").read_text())["language"], "es-419"
+        )
+        self.quit(p)
+
+        reopened = self.terminal(BINARY)
+        reopened.expect("Configuración")
+        self.quit(reopened)
+
     def test_navigation_resize_and_paste(self):
         self.env["SSH_CONNECTION"] = "192.0.2.1 5000 192.0.2.2 22"
         p = self.terminal(BINARY)

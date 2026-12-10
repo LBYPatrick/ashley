@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- Add Hindi, Spanish (Spain), Spanish (Latin America), Italian, French, Brazilian Portuguese, Polish, German, and Danish to the terminal interface.
+
 ## [2.0.0] - 2026-12-01
 
 ### Added
