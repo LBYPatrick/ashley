@@ -104,6 +104,6 @@ if [[ -n "${ASHLEY_SKILLS_STAGE:-}" ]]; then
     export XDG_DATA_HOME="$HOME/.local/share"
     export XDG_STATE_HOME="$HOME/.local/state"
     export XDG_CACHE_HOME="$HOME/.cache"
-    unset CLAUDE_CONFIG_DIR CODEX_HOME GROK_HOME OPENCODE_CONFIG_DIR
+    unset CLAUDE_CONFIG_DIR CODEX_HOME GROK_HOME OPENCODE_CONFIG_DIR HERMES_HOME QWEN_HOME
 fi
 exec skills "$@"

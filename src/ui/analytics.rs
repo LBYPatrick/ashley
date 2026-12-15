@@ -28,6 +28,11 @@ impl Model {
                 vec![(self.tr("No invocations recorded yet.").into(), Muted)],
             ]);
         }
+        let agent_width = crate::agents::LABELS
+            .map(str::len)
+            .into_iter()
+            .max()
+            .unwrap();
         for (field, title) in [("top_skills", "Top skills"), ("by_agent", "By agent")] {
             let Some(rows) = self.stats[field].as_array().filter(|v| !v.is_empty()) else {
                 continue;
@@ -43,7 +48,7 @@ impl Model {
                 let count = r["count"].as_u64().unwrap_or_default();
                 let name = r["name"].as_str().unwrap_or("");
                 let label = if field == "by_agent" {
-                    format!("{:<14}", crate::agents::label(name))
+                    format!("{:<agent_width$}", crate::agents::label(name))
                 } else {
                     format!("{name:<12}")
                 };

@@ -2,15 +2,27 @@ use std::{
     env,
     path::{Path, PathBuf},
 };
-pub const KEYS: [&str; 5] = ["claude", "codex", "grok", "opencode", "kilo"];
+// Keep the install menu and both terminal selectors in the same order.
+macro_rules! agents {
+    ($($key:literal => $label:literal),+ $(,)?) => {
+        pub const AGENTS: &[(&str, &str)] = &[$(($key, $label)),+];
+        pub const KEYS: [&str; AGENTS.len()] = [$($key),+];
+        pub const LABELS: [&str; AGENTS.len()] = [$($label),+];
+    };
+}
+agents! {
+    "claude" => "Claude Code",
+    "codex" => "OpenAI Codex",
+    "grok" => "Grok Build",
+    "opencode" => "OpenCode",
+    "kilo" => "Kilo Code",
+    "hermes" => "Hermes Agent",
+    "antigravity" => "Antigravity CLI",
+    "qwen" => "Qwen Code",
+    "qoder" => "Qoder CLI",
+}
 pub fn label(key: &str) -> &'static str {
-    match key {
-        "codex" => "OpenAI Codex",
-        "grok" => "Grok Build",
-        "opencode" => "OpenCode",
-        "kilo" => "Kilo Code",
-        _ => "Claude Code",
-    }
+    AGENTS.iter().find(|a| a.0 == key).unwrap_or(&AGENTS[0]).1
 }
 pub fn home() -> PathBuf {
     env::var_os("HOME")
@@ -24,6 +36,10 @@ pub fn skills_dir(key: &str) -> PathBuf {
         "grok" => ("GROK_HOME", ".grok"),
         "opencode" => ("OPENCODE_CONFIG_DIR", ".config/opencode"),
         "kilo" => ("", ".kilo"),
+        "hermes" => ("HERMES_HOME", ".hermes"),
+        "antigravity" => ("", ".gemini/antigravity-cli"),
+        "qwen" => ("QWEN_HOME", ".qwen"),
+        "qoder" => ("", ".qoder"),
         _ => ("CLAUDE_CONFIG_DIR", ".claude"),
     };
     let base = match env::var(var).ok().filter(|v| !v.is_empty()) {
@@ -61,18 +77,36 @@ pub fn find(name: &str) -> Option<PathBuf> {
                     .unwrap_or_else(|| home().join(".grok/bin")),
             ),
             "opencode" => paths.push(home().join(".opencode/bin")),
+            "qoder" => paths.push(home().join(".qoder/entry")),
+            "qwen" => {
+                if let Some(dir) = env::var_os("QWEN_INSTALL_BIN_DIR").filter(|d| !d.is_empty()) {
+                    paths.push(dir.into());
+                } else if let Some(root) =
+                    env::var_os("QWEN_INSTALL_ROOT").filter(|d| !d.is_empty())
+                {
+                    paths.push(PathBuf::from(root).join("bin"));
+                }
+            }
             _ => (),
         }
     }
-    paths.into_iter().find_map(|d| {
-        let path = d.join(name);
-        #[cfg(windows)]
-        for ext in ["exe", "cmd", "bat", "com"] {
-            let candidate = path.with_extension(ext);
-            if executable(&candidate) {
-                return Some(candidate);
+    let lookup = |program: &str| {
+        paths.iter().find_map(|d| {
+            let path = d.join(program);
+            #[cfg(windows)]
+            for ext in ["exe", "cmd", "bat", "com"] {
+                let candidate = path.with_extension(ext);
+                if executable(&candidate) {
+                    return Some(candidate);
+                }
             }
-        }
-        executable(&path).then_some(path)
-    })
+            executable(&path).then_some(path)
+        })
+    };
+    match name {
+        "antigravity" => lookup("agy"),
+        // The qoder command can also start the IDE.
+        "qoder" => lookup("qodercli").or_else(|| lookup("qoder")),
+        _ => lookup(name),
+    }
 }

@@ -18,7 +18,7 @@ while [[ $# -gt 0 ]]; do
                 --install-dir) install_dir="$2" ;;
             esac
             shift 2 ;;
-        --claude|--codex|--grok|--opencode|--kilo|--both|--all)
+        --claude|--codex|--grok|--opencode|--kilo|--hermes|--antigravity|--qwen|--qoder|--both|--all)
             agent_args+=("$1"); shift ;;
         --help)
             echo 'Usage: migrate-python.sh [--version VERSION | --binary PATH] [--source CHECKOUT] [--install-dir DIR] [--AGENT ...]'
@@ -109,13 +109,27 @@ for directory in ${skill_data[@]+"${skill_data[@]}"}; do
     fi
 done
 if [[ "$standalone" == false && ${#agent_args[@]} -eq 0 ]]; then
-    keys=(claude codex grok opencode kilo)
-    directories=("${CLAUDE_CONFIG_DIR:-$HOME/.claude}" "${CODEX_HOME:-$HOME/.codex}" "${GROK_HOME:-$HOME/.grok}" "${OPENCODE_CONFIG_DIR:-${XDG_CONFIG_HOME:-$HOME/.config}/opencode}" "$HOME/.kilo")
+    keys=(claude codex grok opencode kilo hermes antigravity qwen qoder)
+    directories=(
+        "${CLAUDE_CONFIG_DIR:-$HOME/.claude}" "${CODEX_HOME:-$HOME/.codex}"
+        "${GROK_HOME:-$HOME/.grok}" "${OPENCODE_CONFIG_DIR:-${XDG_CONFIG_HOME:-$HOME/.config}/opencode}"
+        "$HOME/.kilo" "${HERMES_HOME:-$HOME/.hermes}" "$HOME/.gemini/antigravity-cli"
+        "${QWEN_HOME:-$HOME/.qwen}" "$HOME/.qoder"
+    )
     for i in "${!keys[@]}"; do
         key="${keys[$i]}"
-        if [[ -d "${directories[$i]}" ]] || command -v "$key" >/dev/null 2>&1 || [[ -x "$HOME/.local/bin/$key" ]] || [[ -x "$HOME/.$key/bin/$key" ]]; then
-            agent_args+=("--$key")
-        fi
+        case "$key" in
+            antigravity) executables=(agy) ;;
+            qoder) executables=(qoder qodercli) ;;
+            *) executables=("$key") ;;
+        esac
+        for executable in "${executables[@]}"; do
+            if [[ -d "${directories[$i]}" ]] || command -v "$executable" >/dev/null 2>&1 ||
+                [[ -x "$HOME/.local/bin/$executable" || -x "$HOME/.$key/bin/$executable" ]]; then
+                agent_args+=("--$key")
+                break
+            fi
+        done
     done
 fi
 # Imported definitions/resources are a persistent user overlay; no checkout is needed.

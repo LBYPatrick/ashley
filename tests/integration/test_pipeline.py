@@ -8,13 +8,18 @@ import sys
 from support import AGENT_DIRS, BINARY, Sandbox, write
 
 
-AGENTS = ("claude", "codex", "grok", "opencode", "kilo")
+AGENTS = ("claude", "codex", "grok", "opencode", "kilo", "hermes", "antigravity", "qwen", "qoder")
+BINARIES = {"antigravity": "agy"}
 AUTO = {
     "claude": ["--permission-mode", "auto"],
     "codex": ["--sandbox", "workspace-write", "--ask-for-approval", "never"],
     "grok": ["--permission-mode", "auto"],
     "opencode": ["--auto"],
     "kilo": ["--auto"],
+    "hermes": [],
+    "antigravity": ["--mode", "auto"],
+    "qwen": ["--approval-mode", "auto"],
+    "qoder": ["--permission-mode", "auto"],
 }
 SKIP = {
     "claude": ["--dangerously-skip-permissions"],
@@ -22,6 +27,10 @@ SKIP = {
     "grok": ["--always-approve"],
     "opencode": ["--auto"],
     "kilo": ["--auto"],
+    "hermes": ["--yolo"],
+    "antigravity": ["--dangerously-skip-permissions"],
+    "qwen": ["--yolo"],
+    "qoder": ["--dangerously-skip-permissions"],
 }
 
 
@@ -31,11 +40,26 @@ class PipelineTests(Sandbox):
         self.log = self.home / "agent-calls.jsonl"
         for agent in AGENTS:
             write(
-                self.tools / agent,
-                f"#!{sys.executable}\n" + """import json, os, sys
+                self.tools / BINARIES.get(agent, agent),
+                f"#!{sys.executable}\n" + """import json, os, subprocess, sys
 from pathlib import Path
 with open('agent-calls.jsonl', 'a') as log:
     print(json.dumps([Path(sys.argv[0]).name, sys.argv[1:]]), file=log)
+if sys.argv[1:2] == ['--settings']:
+    settings = json.loads(sys.argv[2])
+    if 'statusLine' in settings:
+        status = settings['statusLine']
+        assert status['stack_with_default']
+        command = status['command']
+        events = [{'conversation_id': sid} for sid in ('', 'first-agy', 'later-agy')]
+    else:
+        hook = settings['hooks']['SessionStart'][0]
+        assert hook['matcher'] == 'startup'
+        command = hook['hooks'][0]['command']
+        events = [{'source': 'startup', 'session_id': 'first-qoder'}]
+    for event in events:
+        event['cwd'] = os.getcwd()
+        subprocess.run(['/bin/sh', '-c', command], input=json.dumps(event), text=True, check=True)
 sys.exit(int(os.environ.get('MOCK_AGENT_EXIT', '0')))
 """,
                 mode=0o755,
@@ -64,7 +88,7 @@ sys.exit(int(os.environ.get('MOCK_AGENT_EXIT', '0')))
                     self.ash("pipe", "raw", "--" + agent, option, question)
                     selected, args = self.calls()[-1]
                     row = self.history()[-1]
-                    self.assertEqual((selected, row["agent_type"]), (agent, agent))
+                    self.assertEqual((selected, row["agent_type"]), (BINARIES.get(agent, agent), agent))
                     self.assertEqual((row["question"], row["permission"]), (question, mode))
                     # Codex puts its conversation tracking options before user arguments.
                     if agent == "codex":
@@ -73,17 +97,30 @@ sys.exit(int(os.environ.get('MOCK_AGENT_EXIT', '0')))
                         self.assertEqual(args[3], "-c")
                         self.assertIn("hooks.Stop=", args[4])
                         args = args[5:]
-                    expected = flags.copy()
-                    if agent in ("claude", "grok"):
+                    if agent in ("antigravity", "qoder"):
+                        self.assertEqual(args[0], "--settings")
+                        self.assertEqual(row["agent_session_id"], "first-" + selected)
+                        args = args[2:]
+                    expected = ["chat"] if agent == "hermes" else []
+                    expected.extend(flags)
+                    if agent == "hermes":
+                        self.assertTrue(row["agent_session_id"].startswith("ashley-"))
+                        expected.extend(["--continue", row["agent_session_id"], "--create-if-missing"])
+                    if agent in ("claude", "grok", "qwen"):
                         self.assertTrue(row["agent_session_id"])
                         expected.extend(["--session-id", row["agent_session_id"]])
-                    if mode == "afk" and agent == "claude":
-                        self.assertIn("AFK Mode", args[-2])
-                        expected.extend(["--append-system-prompt", args[-2]])
+                    if mode == "afk" and agent in ("claude", "qoder"):
+                        system = args[args.index("--append-system-prompt") + 1]
+                        self.assertIn("AFK Mode", system)
+                        expected.extend(["--append-system-prompt", system])
                     if agent in ("opencode", "kilo"):
                         expected.append("--prompt")
+                    elif agent == "hermes":
+                        expected.append("--query")
+                    elif agent in ("antigravity", "qwen", "qoder"):
+                        expected.append("--prompt-interactive")
                     prompt = args[-1]
-                    if mode == "afk" and agent != "claude":
+                    if mode == "afk" and agent not in ("claude", "qoder"):
                         self.assertIn("AFK Mode", prompt)
                         self.assertTrue(prompt.endswith("\n\n" + question))
                     else:
@@ -92,6 +129,7 @@ sys.exit(int(os.environ.get('MOCK_AGENT_EXIT', '0')))
 
     def test_installed_skill_and_inline_skill_prompts(self):
         question = "Inspect this change"
+        self.assertEqual(len(AGENTS), len(AGENT_DIRS))
         for agent, directory in zip(AGENTS, AGENT_DIRS):
             with self.subTest(agent=agent):
                 self.ash("pipe", "debug", "--" + agent, question)
@@ -101,8 +139,53 @@ sys.exit(int(os.environ.get('MOCK_AGENT_EXIT', '0')))
                 write(self.home / directory / "skills/a-debug/SKILL.md", "# Debug\n")
                 self.ash("pipe", "debug", "--" + agent, question)
                 _, installed = self.calls()[-1]
+                if agent == "hermes":
+                    self.assertEqual(installed[-4:-1], ["--skills", "a-debug", "--query"])
+                    self.assertTrue(installed[-1].startswith(question))
+                    self.assertNotIn("--skills", inline)
+                    continue
                 trigger = {"codex": "$", "opencode": "Use the skill ", "kilo": "Use the skill "}.get(agent, "/")
                 self.assertTrue(installed[-1].startswith(f"{trigger}a-debug {question}"))
+
+    def test_preserve_custom_status_line_and_literal_prompt(self):
+        write(self.home / ".gemini/antigravity-cli/settings.json", '{"statusLine":{"command":"custom"}}')
+        self.ash("agent", "antigravity")
+        self.ash("pipe", "raw", "--", "--literal")
+        self.assertEqual(self.calls(), [["agy", ["--prompt-interactive=--literal"]]])
+        self.assertEqual(self.history()[0]["agent_session_id"], "")
+
+    def test_native_upgrade_commands(self):
+        (self.tools / "qoder").rename(self.tools / "qodercli")
+        self.ash("upgrade", "hermes", "antigravity", "qwen", "qoder")
+        self.assertEqual(self.calls(), [
+            [program, args]
+            for program in ("hermes", "agy", "qwen", "qodercli")
+            for args in (["--version"], ["update", "--yes"] if program == "hermes" else ["update"])
+        ])
+
+    def test_resume_uses_recorded_conversation_without_resending_prompt(self):
+        write(self.tools / "zellij", """#!/bin/bash
+set -eu
+case "$1" in
+    --version) echo "zellij 0.45.0" ;;
+    --config) echo "$5" > current-session ;;
+    list-sessions) cat current-session ;;
+    attach) cp "$HOME"/.ashley/sessions/.ashley-job-*.json resumed.json ;;
+esac
+""", mode=0o755)
+        for agent in ("hermes", "antigravity", "qwen", "qoder"):
+            with self.subTest(agent=agent):
+                self.ash("pipe", "--" + agent, "--auto", "raw", "first question")
+                row = self.history()[-1]
+                self.ash("history", "resume", str(row["id"]))
+                job = json.loads((self.home / "resumed.json").read_text())
+                expected = ["chat"] if agent == "hermes" else []
+                expected.extend(AUTO[agent])
+                expected.extend(["--conversation" if agent == "antigravity" else "--resume",
+                                 row["agent_session_id"]])
+                self.assertEqual(job["Args"][1:], expected)
+                for path in (self.state / "sessions").glob(".ashley-job-*.json"):
+                    path.unlink()
 
     def test_pipeline_hooks_history_and_failure(self):
         write(self.state / "prefs.json", '{"agent":"codex"}')

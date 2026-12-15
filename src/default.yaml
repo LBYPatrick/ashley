@@ -5,7 +5,7 @@
 defaults:
   permission_mode: default  # default | auto | dsp | afk
 
-# The coding agent Ashley drives (claude | codex | grok | opencode | kilo) is stored in
+# Ashley stores the coding agent that you select with `ash agent NAME` in
 # ~/.ashley/prefs.json. Change it with `ash agent codex`, from the TUI
 # Settings screen, or per-run with `ash run -c` / `ash run -o`.
 

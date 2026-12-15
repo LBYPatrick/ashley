@@ -138,7 +138,19 @@ pub fn callback(name: &str, argv: &[String]) -> Result<()> {
         return Err("session callback too large".into());
     }
     let event: Value = serde_json::from_slice(&bytes)?;
-    let sid = event["session_id"].as_str().unwrap_or("");
+    let sid = if agent == "antigravity" {
+        // The status line can run before the first conversation starts.
+        let sid = event["conversation_id"]
+            .as_str()
+            .or_else(|| event["session_id"].as_str())
+            .unwrap_or("");
+        if sid.is_empty() {
+            return Ok(());
+        }
+        sid
+    } else {
+        event["session_id"].as_str().unwrap_or("")
+    };
     let cwd = Path::new(event["cwd"].as_str().unwrap_or(""));
     if !valid_conversation(sid) || !cwd.is_absolute() {
         return Err("invalid session callback payload".into());
@@ -160,6 +172,10 @@ pub fn callback(name: &str, argv: &[String]) -> Result<()> {
     if n == 0 {
         return Err("history entry missing or already linked to another conversation".into());
     }
+    if agent == "antigravity" {
+        // Only a successful recording should fill the status command's marker file.
+        println!("recorded");
+    }
     Ok(())
 }
 fn file_url(path: &Path) -> String {
@@ -174,11 +190,50 @@ fn file_url(path: &Path) -> String {
     url
 }
 fn track(cmd: &mut Command, j: &Job) -> Result<Option<tempfile::TempDir>> {
-    if !j.agent_session_id.is_empty() || !matches!(j.agent.as_str(), "codex" | "kilo" | "opencode")
+    if !j.agent_session_id.is_empty()
+        || !matches!(
+            j.agent.as_str(),
+            "codex" | "kilo" | "opencode" | "qoder" | "antigravity"
+        )
     {
         return Ok(None);
     }
     let exe = env::current_exe()?;
+    if matches!(j.agent.as_str(), "qoder" | "antigravity") {
+        let command = format!(
+            "{} __record-agent-session {} {} {}",
+            quote(&exe.to_string_lossy()),
+            quote(&j.history_path.to_string_lossy()),
+            j.invocation_id,
+            j.agent
+        );
+        let mut tracking = None;
+        let settings = if j.agent == "qoder" {
+            json!({"hooks": {"SessionStart": [{
+                "matcher": "startup",
+                "hooks": [{"type": "command", "command": command, "timeout": 5}]
+            }]}})
+        } else {
+            let path = crate::agents::home().join(".gemini/antigravity-cli/settings.json");
+            if path.try_exists()? {
+                let config: Value = serde_json::from_slice(&fs::read(path)?)?;
+                if config.get("statusLine").is_some() {
+                    return Ok(None);
+                }
+            }
+            // The CLI refreshes its status up to three times per second. Stop
+            // starting Ashley once the first conversation ID is recorded.
+            let dir = tempfile::tempdir()?;
+            let marker = quote(&dir.path().join("recorded").to_string_lossy());
+            let command = format!("test -s {marker} || {command} > {marker}");
+            tracking = Some(dir);
+            json!({"statusLine": {
+                "type": "command", "command": command, "stack_with_default": true
+            }})
+        };
+        cmd.arg("--settings").arg(settings.to_string());
+        return Ok(tracking);
+    }
     if j.agent == "codex" {
         let command = serde_json::to_string(&format!(
             "{} __record-agent-session-env",

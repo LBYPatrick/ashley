@@ -17,8 +17,11 @@ use std::{
     io::{self, Write},
     process::Command,
 };
-const HELP: &str = include_str!("help.txt");
 const VERSION: &str = include_str!("../VERSION");
+fn print_help() {
+    print!("{}", include_str!("help.txt"));
+    println!("Agent options: --{}", agents::KEYS.join(", --"));
+}
 fn run(cmd: &mut Command) -> Result<(), String> {
     let status = cmd.status().map_err(|e| e.to_string())?;
     if status.success() {
@@ -56,7 +59,7 @@ fn dispatch(root: Option<&str>, name: &str, args: &[String]) -> Result<(), Strin
             Ok(())
         }
         "help" => {
-            print!("{HELP}");
+            print_help();
             Ok(())
         }
         "version" => {
@@ -141,7 +144,7 @@ fn cli(args: &[String]) -> Result<(), String> {
         if flag.starts_with(['-', '=']) {
             let message = format!("bad flag syntax: {arg}");
             eprintln!("{message}");
-            print!("{HELP}");
+            print_help();
             return Err(message);
         }
         let (key, value) = flag
@@ -155,7 +158,7 @@ fn cli(args: &[String]) -> Result<(), String> {
                     pos += 1;
                     args.get(pos).ok_or_else(|| {
                         eprintln!("flag needs an argument: -root");
-                        print!("{HELP}");
+                        print_help();
                         "flag needs an argument: -root".to_owned()
                     })?
                 };
@@ -168,7 +171,7 @@ fn cli(args: &[String]) -> Result<(), String> {
                     Some(s) => {
                         let msg = format!("invalid boolean value {s:?} for -{key}: parse error");
                         eprintln!("{msg}");
-                        print!("{HELP}");
+                        print_help();
                         return Err(msg);
                     }
                 };
@@ -179,13 +182,13 @@ fn cli(args: &[String]) -> Result<(), String> {
                 }
             }
             "h" | "help" => {
-                print!("{HELP}");
+                print_help();
                 return Ok(());
             }
             _ => {
                 let msg = format!("flag provided but not defined: -{key}");
                 eprintln!("{msg}");
-                print!("{HELP}");
+                print_help();
                 return Err(msg);
             }
         }

@@ -95,8 +95,11 @@ impl Settings {
             .unwrap_or_else(default);
         let mut paths = vec![std::path::absolute(install)?];
         for key in keys {
-            if !on_path(key)
-                && let Some(path) = agents::find(key)
+            if let Some(path) = agents::find(key)
+                && path
+                    .file_name()
+                    .and_then(|s| s.to_str())
+                    .is_some_and(|name| !on_path(name))
                 && let Some(parent) = path.parent()
             {
                 paths.push(parent.to_path_buf());
