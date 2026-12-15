@@ -1,3 +1,4 @@
+pub(super) use crate::agents::AGENTS;
 use serde_json::{Value, json};
 use std::{
     fs,
@@ -5,13 +6,6 @@ use std::{
     path::{Path, PathBuf},
     process::Command,
 };
-pub const AGENTS: [(&str, &str); 5] = [
-    ("claude", "Claude Code"),
-    ("codex", "OpenAI Codex"),
-    ("grok", "Grok Build"),
-    ("opencode", "OpenCode"),
-    ("kilo", "Kilo Code"),
-];
 pub fn home() -> PathBuf {
     PathBuf::from(std::env::var_os("HOME").unwrap_or_default()).join(".ashley")
 }
@@ -57,7 +51,7 @@ pub fn label(v: &Value) -> &str {
         .as_str()
         .or_else(|| v["agent_type"].as_str())
         .unwrap_or("claude");
-    AGENTS.iter().find(|a| a.0 == key).unwrap_or(&AGENTS[0]).1
+    crate::agents::label(key)
 }
 pub fn nav_title(s: &str) -> &str {
     match s {

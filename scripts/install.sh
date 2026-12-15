@@ -16,7 +16,7 @@ while [[ $# -gt 0 ]]; do
             esac
             shift 2
             ;;
-        --claude | --codex | --grok | --opencode | --kilo | --both | --all | --agent=* | --binary-only)
+        --claude | --codex | --grok | --opencode | --kilo | --hermes | --antigravity | --qwen | --qoder | --both | --all | --agent=* | --binary-only)
             # Agent setup is handled by remote-install.sh after binary installation.
             shift
             ;;
@@ -226,8 +226,13 @@ if [[ "$import_skills" == true ]]; then
     # A private automation profile prevents dependency installation or prompts here.
     migration_agents=()
     migration_agent_args=()
-    keys=(claude codex grok opencode kilo)
-    directories=("${CLAUDE_CONFIG_DIR:-$HOME/.claude}" "${CODEX_HOME:-$HOME/.codex}" "${GROK_HOME:-$HOME/.grok}" "${OPENCODE_CONFIG_DIR:-${XDG_CONFIG_HOME:-$HOME/.config}/opencode}" "$HOME/.kilo")
+    keys=(claude codex grok opencode kilo hermes antigravity qwen qoder)
+    directories=(
+        "${CLAUDE_CONFIG_DIR:-$HOME/.claude}" "${CODEX_HOME:-$HOME/.codex}"
+        "${GROK_HOME:-$HOME/.grok}" "${OPENCODE_CONFIG_DIR:-${XDG_CONFIG_HOME:-$HOME/.config}/opencode}"
+        "$HOME/.kilo" "${HERMES_HOME:-$HOME/.hermes}" "$HOME/.gemini/antigravity-cli"
+        "${QWEN_HOME:-$HOME/.qwen}" "$HOME/.qoder"
+    )
     for i in "${!keys[@]}"; do
         if [[ -d "${directories[$i]}/skills" ]]; then
             migration_agents+=("${keys[$i]}")

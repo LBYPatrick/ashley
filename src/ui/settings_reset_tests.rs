@@ -161,6 +161,19 @@ fn check_first_run() {
     assert!(!load_settings().first_run);
 }
 
+fn check_agent_choices() {
+    seed();
+    let mut model = load_settings();
+    (model.w, model.h) = (100, 26);
+    for (index, (key, label)) in AGENTS.iter().copied().enumerate() {
+        click_label(&mut model, label);
+        assert_eq!(model.agent, index);
+        let reopened = load_settings();
+        assert_eq!(reopened.prefs["agent"], key);
+        assert_eq!(reopened.agent, index);
+    }
+}
+
 fn check_responsive_settings() {
     seed();
     let mut model = load_settings();
@@ -268,6 +281,7 @@ fn settings_reset_actions() {
     check_reset_all();
     check_narrow_mouse_controls();
     check_first_run();
+    check_agent_choices();
     check_responsive_settings();
     check_invalid_file();
 }

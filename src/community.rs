@@ -163,10 +163,13 @@ pub fn apply(keys: &[String], desired: &[String]) -> Result<()> {
                     .args([
                         "add", source, "--global", "--yes", "--skill", skill, "--agent",
                     ])
-                    .args(
-                        keys.iter()
-                            .map(|k| if k == "claude" { "claude-code" } else { k }),
-                    ),
+                    .args(keys.iter().map(|k| match k.as_str() {
+                        "claude" => "claude-code",
+                        "hermes" => "hermes-agent",
+                        "antigravity" => "antigravity-cli",
+                        "qwen" => "qwen-code",
+                        key => key,
+                    })),
             )
             .map_err(anyhow::Error::msg)?;
             r.skills.clear();

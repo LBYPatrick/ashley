@@ -149,7 +149,17 @@ class TerminalTests(Sandbox):
 
     def test_sync_without_dependencies(self):
         self.env["PATH"] = ""
-        for name in ("claude", "codex", "grok", "opencode", "kilo"):
+        for name in (
+            "claude",
+            "codex",
+            "grok",
+            "opencode",
+            "kilo",
+            "hermes",
+            "agy",
+            "qwen",
+            "qoder",
+        ):
             write(self.home / ".local/bin" / name, "fixture", mode=0o755)
         p = self.terminal(BINARY)
         p.expect("What would you like")
@@ -173,6 +183,16 @@ class TerminalTests(Sandbox):
         self.assertEqual(
             len((self.home / "community-calls").read_text().splitlines()), 3
         )
+
+    def test_interactive_install_all_agents(self):
+        p = self.terminal(BINARY, "install", "--skills-only")
+        choice = len(AGENT_DIRS) + 1
+        p.expect(f"{choice}  All agents")
+        p.send(f"{choice}\n")
+        p.expect("(recommended) [Y/n]")
+        p.send("no\n")
+        p.finish()
+        self.check_skills(AGENT_DIRS)
 
     def test_shell_consent_and_idempotence(self):
         del self.env["ASHLEY_DEFER_SHELL_SETUP"]

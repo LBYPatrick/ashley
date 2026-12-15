@@ -111,6 +111,15 @@ class InstallTests(Sandbox):
         for args in (["--agent", "unknown"], ["--install-dir"], ["--wrong-flag"]):
             self.assertNotEqual(self.install(*args, ok=False).returncode, 0)
 
+    def test_remote_install_agent_overrides(self):
+        self.env["ASHLEY_AGENT"] = "qoder"
+        self.install("--skills-only", "--hermes", "--antigravity", "--agent", "qwen")
+        self.check_skills([".hermes", ".gemini/antigravity-cli", ".qwen"])
+        self.assertFalse((self.home / ".qoder/skills").exists())
+        self.install("--skills-only")
+        self.check_skills([".qoder"])
+        self.assertFalse((self.home / ".claude/skills").exists())
+
     def test_wrong_archive_leaves_previous_launcher(self):
         old = write(self.dest, "previous launcher", mode=0o755)
         for manifest in (
@@ -176,11 +185,24 @@ class InstallTests(Sandbox):
 
     def check_checkout(self, offline):
         source = self.checkout()
+        self.env.update(
+            HERMES_HOME=str(self.home / "custom hermes"),
+            QWEN_HOME=str(self.home / "custom qwen"),
+        )
+        for directory in ("custom hermes", "custom qwen"):
+            link(
+                source / "generated/a-custom",
+                self.home / directory / "skills/a-custom",
+            )
         before_db = self.database.read_bytes()
         shadow = self.tools / "ash"
         if offline:
+            for executable in ("agy", "qodercli"):
+                write(self.tools / executable, "fixture", mode=0o755)
             self.cmd("/bin/bash", SCRIPTS / "migrate-python.sh", "--binary", BINARY)
         else:
+            for directory in (".gemini/antigravity-cli", ".qoder"):
+                (self.home / directory / "skills").mkdir(parents=True)
             link(source / "bin/ash", shadow)
             self.install("--binary-only")
             self.assertEqual(shadow.readlink(), self.dest)
@@ -196,9 +218,16 @@ class InstallTests(Sandbox):
         )
         self.assertEqual((self.state / "config.yaml").read_text(), "custom: retained\n")
         shutil.rmtree(source)
-        helper = self.home / ".codex/skills/a-custom/helper.sh"
-        self.assertTrue(os.access(helper, os.X_OK))
-        self.assertTrue(helper.resolve().is_relative_to(self.state / "generated"))
+        for directory in (
+            ".codex",
+            "custom hermes",
+            ".gemini/antigravity-cli",
+            "custom qwen",
+            ".qoder",
+        ):
+            helper = self.home / directory / "skills/a-custom/helper.sh"
+            self.assertTrue(os.access(helper, os.X_OK), helper)
+            self.assertTrue(helper.resolve().is_relative_to(self.state / "generated"))
         self.assertIn(
             "Preserve my workflow",
             self.cmd(self.dest, "prompt", "custom", "task").stdout,
@@ -284,14 +313,30 @@ class InstallTests(Sandbox):
     def test_automatic_install(self):
         self.community_tools()
         profile = write(self.home / "profile.json", '{"agents":[]}')
-        self.env.update(ASHLEY_AUTOMATED="1", ASHLEY_AUTOMATED_CONFIG=str(profile))
+        self.env.update(
+            ASHLEY_AUTOMATED="1",
+            ASHLEY_AUTOMATED_CONFIG=str(profile),
+            HERMES_HOME=str(self.home / "custom hermes"),
+            QWEN_HOME=str(self.home / "custom qwen"),
+        )
         self.assertNotEqual(self.install(ok=False).returncode, 0)
         self.assertFalse(self.dest.exists())
         profile.write_text(
-            '{"agents":["claude","codex"],"skills_only":true,"community_skills":true}'
+            '{"agents":["claude","codex","hermes","antigravity","qwen","qoder"],'
+            '"skills_only":true,"community_skills":true}'
         )
         self.install()
-        self.check_skills(AGENT_DIRS[:2])
+        directories = [
+            *AGENT_DIRS[:2],
+            "custom hermes",
+            ".gemini/antigravity-cli",
+            "custom qwen",
+            ".qoder",
+        ]
+        self.check_skills(directories)
+        for directory in directories:
+            skill = self.home / directory / "skills/modern-web-guidance/SKILL.md"
+            self.assertTrue(skill.is_file(), skill)
         calls = (self.home / "community-calls").read_text()
         for repo in (
             "emilkowalski/skills",
@@ -300,7 +345,8 @@ class InstallTests(Sandbox):
         ):
             selection = "find-skills" if repo == "vercel-labs/skills" else "*"
             self.assertIn(
-                f"add {repo} --global --yes --skill {selection} --agent claude-code codex",
+                f"add {repo} --global --yes --skill {selection} --agent claude-code codex "
+                "hermes-agent antigravity-cli qwen-code qoder",
                 calls,
             )
 

@@ -65,6 +65,12 @@ fn bootstrap(key: &str, log: Option<&fs::File>) -> Result<()> {
         "codex" => "https://chatgpt.com/codex/install.sh",
         "grok" => "https://x.ai/cli/install.sh",
         "opencode" => "https://opencode.ai/install",
+        "hermes" => "https://hermes-agent.nousresearch.com/install.sh",
+        "antigravity" => "https://antigravity.google/cli/install.sh",
+        "qwen" => {
+            "https://qwen-code-assets.oss-cn-hangzhou.aliyuncs.com/installation/install-qwen-standalone.sh"
+        }
+        "qoder" => "https://qoder.com/install",
         _ => bail!("unknown coding agent: {key}"),
     };
     let bytes = crate::update::download(url, 8 << 20)?;
@@ -76,7 +82,11 @@ fn bootstrap(key: &str, log: Option<&fs::File>) -> Result<()> {
             ("GIT_SSH_COMMAND", "ssh -oBatchMode=yes"),
         ]);
     }
-    crate::subprocess::vendor(cmd.arg("-s"), Some(&bytes), log)
+    cmd.arg("-s");
+    if key == "hermes" {
+        cmd.args(["--", "--non-interactive"]);
+    }
+    crate::subprocess::vendor(&mut cmd, Some(&bytes), log)
 }
 fn ensure(key: &str, log: Option<&fs::File>) -> Result<()> {
     bootstrap(key, log)?;
@@ -94,19 +104,15 @@ fn upgrade(key: &str, s: &Status) -> Result<()> {
         }
         return crate::subprocess::vendor(c.arg(&s.package), None, None);
     }
-    if let Some(p) = &s.path
-        && crate::subprocess::vendor(
-            Command::new(p).arg(if matches!(key, "opencode" | "kilo") {
-                "upgrade"
-            } else {
-                "update"
-            }),
-            None,
-            None,
-        )
-        .is_ok()
-    {
-        return Ok(());
+    if let Some(p) = &s.path {
+        let args: &[&str] = match key {
+            "opencode" | "kilo" => &["upgrade"],
+            "hermes" => &["update", "--yes"],
+            _ => &["update"],
+        };
+        if crate::subprocess::vendor(Command::new(p).args(args), None, None).is_ok() {
+            return Ok(());
+        }
     }
     ensure(key, None)
 }
@@ -179,9 +185,10 @@ fn choose(inst: &Installer) -> Vec<String> {
             if *k == saved { " (default)" } else { "" }
         )
     }
-    println!("    6  All agents\n");
+    let all = (agents::KEYS.len() + 1).to_string();
+    println!("    {all}  All agents\n");
     match ask(&mut input, "  Choice [Enter keeps the default]: ").as_deref() {
-        Some("6" | "all") => agents::KEYS.map(String::from).to_vec(),
+        Some(k) if k == all || k == "all" => agents::KEYS.map(String::from).to_vec(),
         Some("both") => vec!["claude".into(), "codex".into()],
         Some(k) if agents::KEYS.contains(&k) => vec![k.into()],
         Some(k) => k

@@ -1,7 +1,7 @@
 <h1 align="center">Ashley</h1>
 
 <p align="center">
-  <strong>Interactive skill set framework for <a href="https://docs.anthropic.com/en/docs/claude-code">Claude Code</a>, <a href="https://developers.openai.com/codex">OpenAI Codex</a>, Grok Build, OpenCode, and Kilo Code</strong>
+  <strong>Shared skills and interactive sessions for nine coding agents</strong>
 </p>
 
 <p align="center">
@@ -12,10 +12,11 @@
 
 ---
 
-Ashley provides 14 composable, production-ready skills that encode software engineering best practices as structured prompts for your coding agent. Skills are assembled from reusable components and inlined resources, then installed for Claude Code (`/a-feat`), OpenAI Codex (`$a-feat`), Grok Build, OpenCode, or Kilo Code — the same `SKILL.md` serves all five.
+Ashley builds 14 software engineering skills from shared instructions and resources.
+Each [supported coding agent](#coding-agent) uses the same generated `SKILL.md` file for a skill.
 
 - **14 specialized skills** — feat, refactor, debug, optimize, commit, scaffold, and more
-- **Five agent backends** — Claude Code, Codex, Grok Build, OpenCode, and Kilo Code, switchable globally or per run
+- **Nine coding agents** — Claude Code, OpenAI Codex, Grok Build, OpenCode, Kilo Code, Hermes Agent, Antigravity CLI, Qwen Code, and Qoder CLI
 - **Skill pipelines** — chain skills with `+` syntax (`feat+commit+changelog`) or named pipelines
 - **Lifecycle hooks** — run shell commands before/after any skill execution
 - **Project detection** — auto-detects tech stack for context-aware prompts
@@ -43,7 +44,7 @@ commands are documented in [binary release development](docs/releases.md).
 | Requirement | Version | Notes |
 |-------------|---------|-------|
 | macOS or Linux | arm64 or amd64 | A matching prebuilt release; no language runtime needed |
-| Claude Code, Codex, Grok Build, OpenCode, or Kilo Code | latest | For running skills — installed for you |
+| [Coding agent](#coding-agent) | latest | Ashley installs the agents that you select. |
 | [Zellij](https://zellij.dev) | 0.45+ | Detected automatically; a verified release is installed when missing |
 
 ### One-Line Install
@@ -52,9 +53,9 @@ commands are documented in [binary release development](docs/releases.md).
 curl -fsSL https://raw.githubusercontent.com/LBYPatrick/ashley/main/scripts/remote-install.sh | bash
 ```
 
-Downloads and verifies the matching release binary into `~/.local/bin/ash`,
-then installs Zellij, skills, and the selected agent. No checkout, Python, uv, or Go
-toolchain is installed. Native release assets are available starting with v0.4.0.
+The installer verifies the release binary and puts it in `~/.local/bin/ash`.
+It then installs Zellij, the skills, and the selected agent.
+Ashley needs no source checkout or language runtime. Agent installers can add their own dependencies.
 
 To install the optional [skills.sh CLI](https://skills.sh/docs/cli) and missing
 runtime dependencies automatically, set `ASHLEY_INSTALL_SKILLS=1`:
@@ -102,7 +103,7 @@ Without an available terminal, Ashley does not change shell startup files.
 The installer asks which coding agent to set up. Skip the question with a flag:
 
 ```bash
-curl -fsSL .../remote-install.sh | bash -s -- --codex   # or --claude, --grok, --opencode, --kilo, --all
+curl -fsSL https://raw.githubusercontent.com/LBYPatrick/ashley/main/scripts/remote-install.sh | bash -s -- --codex
 ```
 
 <a id="migrating-from-python"></a>
@@ -184,7 +185,7 @@ The integration tests use Python 3 and its standard library.
 | `ASHLEY_AUTOMATED` | unset | `1`, `true`, or `yes`: activate the profile and disable installation prompts |
 | `ASHLEY_INSTALL_SKILLS` | unset | `1`, `true`, or `yes`: install skills.sh dependencies without prompting during installation or `ash skills` |
 | `ASHLEY_NO_COLOR` | unset | Disable colored output (`1` to enable) |
-| `ASHLEY_AGENT` | unset | Preselect the agent (`claude`, `codex`, `grok`, `opencode`, `kilo`, `both`, or `all`) |
+| `ASHLEY_AGENT` | unset | Select an [agent key](#coding-agent), `both`, or `all` for installation. |
 
 </details>
 
@@ -214,7 +215,7 @@ The same variables work with `ash install` and `scripts/install.sh`.
 
 | JSON field | Default | Meaning |
 |------------|---------|---------|
-| `agents` | required | Nonempty list of `claude`, `codex`, `grok`, `opencode`, or `kilo` |
+| `agents` | required | Specify one or more [agent keys](#coding-agent). Use each key only once. |
 | `skills_only` | `false` | Skip installing coding-agent CLIs; still install Ashley skills |
 | `install_skills` | `false` | Authorize automatic Skills CLI and runtime dependency installation |
 | `community_skills` | `false` | Install all Emil and GoogleChrome/modern-web-guidance skills, plus `find-skills`, for the selected agents |
@@ -522,12 +523,23 @@ The selected agent and permissions are passed explicitly for each launch.
 
 ## Coding Agent
 
-Ashley supports Claude Code, Codex, [Grok Build](https://github.com/xai-org/grok-build),
-[OpenCode](https://opencode.ai/docs/), and [Kilo Code](https://kilo.ai/docs/code-with-ai/platforms/cli).
-All read the same generated `SKILL.md` packages. Claude and Grok use slash
-commands, Codex uses `$` mentions, and Ashley asks OpenCode and Kilo to load
-the named skill. Kilo installation requires Node.js/npm; its bootstrap uses
-`npm install -g @kilocode/cli`.
+Use the agent key with `ash agent`, `ash upgrade`, and the automated installation profile.
+Add `--` before the key to select an agent for `ash install`, `ash run`, or `ash pipe`.
+
+| Agent | Agent key | Executable | Skill example |
+|-------|-----------|------------|---------------|
+| [Claude Code](https://docs.anthropic.com/en/docs/claude-code) | `claude` | `claude` | `/a-feat` |
+| [OpenAI Codex](https://developers.openai.com/codex) | `codex` | `codex` | `$a-feat` |
+| [Grok Build](https://github.com/xai-org/grok-build) | `grok` | `grok` | `/a-feat` |
+| [OpenCode](https://opencode.ai/docs/) | `opencode` | `opencode` | `Use the skill a-feat` |
+| [Kilo Code](https://kilo.ai/docs/code-with-ai/platforms/cli) | `kilo` | `kilo` | `Use the skill a-feat` |
+| [Hermes Agent](https://hermesagent.com/docs/reference/cli-commands) | `hermes` | `hermes` | `chat --skills a-feat` |
+| [Antigravity CLI](https://antigravity.google/docs/cli/reference/) | `antigravity` | `agy` | `/a-feat` |
+| [Qwen Code](https://qwenlm.github.io/qwen-code-docs/en/users/features/skills/) | `qwen` | `qwen` | `/a-feat` |
+| [Qoder CLI](https://docs.qoder.com/cli/cli-reference) | `qoder` | `qodercli` or `qoder` | `/a-feat` |
+
+Ashley skips interactive setup during the Hermes installation. Run `hermes setup` to configure a new installation.
+Kilo Code requires Node.js and npm. Ashley runs `npm install -g @kilocode/cli`.
 
 The shipped executable embeds all built-in skill definitions, components, and
 resources. `ash install --all --skills-only` assembles them into
@@ -552,7 +564,8 @@ or `ASHLEY_NO_COLOR` disables terminal colors.
 ash install --codex        # install skills for Codex
 ash install --both         # Claude Code + Codex (backward-compatible)
 ash install --grok --opencode --kilo
-ash install --all          # all five agents
+ash install --hermes --antigravity --qwen --qoder
+ash install --all          # Install all nine agents.
 
 ash agent                  # show the current default, its version and install source
 ash agent codex            # change the default
@@ -561,6 +574,10 @@ ash run -o feat "..."      # override for one run (Codex)
 ash run -c feat "..."      # override for one run (Claude Code)
 ash run --grok feat "..."
 ash run --opencode feat "..."
+ash run --hermes coding "Add a test for an empty file."
+ash run --antigravity debug "Find the cause of the test failure."
+ash run --qwen coding "Add a CSV export."
+ash pipe --qoder coding+commit "Correct the date format."
 ash pipe --kilo feat+commit "..."  # same flags work for pipelines
 ```
 
@@ -572,7 +589,7 @@ Ashley detects how each agent CLI was installed and upgrades it the same way:
 ash upgrade --check --all  # report version + install source, change nothing
 ash upgrade                # upgrade the default agent
 ash upgrade codex          # upgrade a specific agent
-ash upgrade --all          # upgrade all five
+ash upgrade --all          # Upgrade all nine agents.
 ```
 
 | Detected install | Upgrade path |
@@ -584,7 +601,7 @@ ash upgrade --all          # upgrade all five
 
 Homebrew ownership is detected from Cellar/Caskroom paths. Files elsewhere
 under the brew prefix, including npm's `codex.js`, are not treated as formulae.
-Native installers are used for Claude, Codex, Grok, and OpenCode; Kilo uses npm.
+Ashley uses npm for Kilo Code and the vendor installation scripts for the other agents.
 
 `ash update` runs this upgrade as its last step, covering whichever agents have
 Ashley skills linked. Skip it with `SKIP_TOOL`:
@@ -615,7 +632,17 @@ TUI **Settings** screen. Run modes map to the available backend controls:
 
 Grok maps `-dsp` to `--always-approve` and `--auto` to `--permission-mode auto`.
 OpenCode and Kilo map both modes to `--auto`; explicit deny rules still apply.
-For every backend, `-afk` adds autonomous instructions to the DSP mode.
+
+| Agent | `--auto` | `-dsp` |
+|-------|----------|--------|
+| Hermes Agent | Keep the configured approval rules. | `--yolo` |
+| Antigravity CLI | `--mode auto` | `--dangerously-skip-permissions` |
+| Qwen Code | `--approval-mode auto` | `--yolo` |
+| Qoder CLI | `--permission-mode auto` | `--dangerously-skip-permissions` |
+
+Hermes can still request approval in `--auto` mode.
+Antigravity CLI uses its default mode if the account or terminal sandbox does not support automatic approval.
+For each agent, `-afk` adds instructions for autonomous operation to the `-dsp` mode.
 `--leon` is an alias for AFK. Codex DSP and AFK explicitly select Full Access
 with `--sandbox danger-full-access` alongside the YOLO flag. These are per-run
 options; Ashley does not change the user's persistent Codex configuration.
@@ -631,6 +658,10 @@ See the [Grok permission guide](https://github.com/xai-org/grok-build/blob/main/
 | Grok Build | `~/.grok/skills/` (or `$GROK_HOME/skills`) |
 | OpenCode | `~/.config/opencode/skills/` (honours `XDG_CONFIG_HOME` and `OPENCODE_CONFIG_DIR`) |
 | Kilo Code | `~/.kilo/skills/` |
+| Hermes Agent | `~/.hermes/skills/` or `$HERMES_HOME/skills` |
+| Antigravity CLI | `~/.gemini/antigravity-cli/skills/` |
+| Qwen Code | `~/.qwen/skills/` or `$QWEN_HOME/skills` |
+| Qoder CLI | `~/.qoder/skills/` |
 
 ---
 
@@ -790,6 +821,14 @@ the conversation ID separately from the multiplexer session ID.
 | Grok | Explicit UUID at launch | `grok --resume ID` |
 | OpenCode | Temporary `session.created` plugin | `opencode --session ID` |
 | Kilo | Temporary `session.created` plugin | `kilo --session ID` |
+| Hermes Agent | Unique chat title at launch | `hermes chat --resume TITLE` |
+| Antigravity CLI | Temporary [status line command](https://antigravity.google/docs/cli/statusline/) | `agy --conversation ID` |
+| Qwen Code | Explicit UUID at launch | `qwen --resume ID` |
+| Qoder CLI | Temporary [SessionStart hook](https://docs.qoder.com/cli/hooks) | `qodercli --resume ID` |
+
+Ashley creates each Hermes chat with `--continue TITLE --create-if-missing`. Keep the title to resume the chat from Ashley.
+If you configured an Antigravity `statusLine`, Ashley keeps it and skips conversation tracking.
+You can still attach to a running session. After it ends, use `/resume` in Antigravity CLI.
 
 Codex tracking requires a recent CLI with lifecycle hooks and `--no-daemon`.
 Trust Ashley's callbacks in Codex's `/hooks` interface; the Stop callback
@@ -834,7 +873,7 @@ ash history clear                Delete all history
 ash history info                 Database stats
 ash agent [name]                 Show or set the default coding agent
 ash upgrade [names] [--all]      Detect + upgrade the agent CLIs (--check to report only)
-ash install [--claude|--codex|--grok|--opencode|--kilo|--all]   Generate + install skills
+ash install [--AGENT ...|--both|--all]  Generate and install skills
 ash uninstall                    Remove skills
 ash update [--version VERSION]  Install verified binary release + refresh skills
 ash --version                    Print version
@@ -852,6 +891,7 @@ ash --version                    Print version
 | `-c` / `--claude` | Use Claude Code for this run |
 | `-o` / `--codex` | Use OpenAI Codex for this run |
 | `--grok` / `--opencode` / `--kilo` | Use the named agent for this run |
+| `--hermes` / `--antigravity` / `--qwen` / `--qoder` | Use the named agent for this run. |
 
 ---
 
@@ -932,7 +972,7 @@ make format         # Format Rust and check shell syntax
 |--------|-------------|
 | `make help` | Show all targets |
 | `make build` | Build `build/ash` with `PLATFORM`, `ARCH`, and `BUILD_OUTPUT` |
-| `make install` | Build native CLI and install skills (`AGENT=claude\|codex\|grok\|opencode\|kilo\|both\|all`) |
+| `make install` | Build Ashley and install skills. Set `AGENT` to an [agent key](#coding-agent), `both`, or `all`. |
 | `make uninstall` | Remove skills and CLI |
 | `make generate` | Regenerate skill markdown files |
 | `make list` | List skill definitions |

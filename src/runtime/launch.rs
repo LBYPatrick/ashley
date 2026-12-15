@@ -51,7 +51,10 @@ impl Options {
                         .trim()
                         .into()
                 }
-                "-c" | "--claude" | "-o" | "--codex" | "--grok" | "--opencode" | "--kilo" => {
+                s if matches!(s, "-c" | "-o")
+                    || s.strip_prefix("--")
+                        .is_some_and(|key| agents::KEYS.contains(&key)) =>
+                {
                     if !o.agent.is_empty() {
                         return Err("choose only one coding agent per run".into());
                     }
@@ -114,6 +117,10 @@ impl Options {
             "grok" => "https://docs.x.ai/build/overview",
             "opencode" => "https://opencode.ai/docs/",
             "kilo" => "https://kilo.ai/docs/code-with-ai/platforms/cli",
+            "hermes" => "https://hermesagent.com/docs/",
+            "antigravity" => "https://antigravity.google/docs/cli/getting-started",
+            "qwen" => "https://github.com/QwenLM/qwen-code",
+            "qoder" => "https://docs.qoder.com/cli/installation",
             _ => "https://claude.ai/download",
         };
         let binary = agents::find(a)
@@ -123,10 +130,18 @@ impl Options {
             return Err(format!("invalid skill name: {skill}").into());
         }
         let mut args = vec![binary.to_string_lossy().into_owned()];
+        if a == "hermes" {
+            args.push("chat".into());
+        }
         let flags: &[&str] = match (a, mode) {
-            ("claude", "dsp" | "afk") => &["--dangerously-skip-permissions"],
+            ("claude" | "antigravity" | "qoder", "dsp" | "afk") => {
+                &["--dangerously-skip-permissions"]
+            }
+            ("hermes" | "qwen", "dsp" | "afk") => &["--yolo"],
+            ("antigravity", "auto") => &["--mode", "auto"],
+            ("qwen", "auto") => &["--approval-mode", "auto"],
             ("grok", "dsp" | "afk") => &["--always-approve"],
-            ("claude" | "grok", "auto") => &["--permission-mode", "auto"],
+            ("claude" | "grok" | "qoder", "auto") => &["--permission-mode", "auto"],
             ("codex", "dsp" | "afk") => &[
                 "--dangerously-bypass-approvals-and-sandbox",
                 "--sandbox",
@@ -149,6 +164,7 @@ impl Options {
             args.extend([
                 match a {
                     "codex" => "resume",
+                    "antigravity" => "--conversation",
                     "opencode" | "kilo" => "--session",
                     _ => "--resume",
                 }
@@ -157,24 +173,38 @@ impl Options {
             ]);
             return Ok(args);
         }
-        if !conversation.is_empty() {
+        if a == "hermes" {
+            // Hermes can create and resume a named chat, but assigns its own internal ID.
+            args.extend([
+                "--continue".into(),
+                conversation.into(),
+                "--create-if-missing".into(),
+            ]);
+        } else if !conversation.is_empty() {
             args.extend(["--session-id".into(), conversation.into()])
         }
-        let installed = skill != "raw"
-            && [format!("a-{skill}"), skill.into()]
-                .iter()
-                .any(|s| agents::skills_dir(a).join(s).join("SKILL.md").is_file());
+        let installed_name = [format!("a-{skill}"), skill.into()]
+            .into_iter()
+            .find(|s| skill != "raw" && agents::skills_dir(a).join(s).join("SKILL.md").is_file());
+        let installed = installed_name.is_some();
         let trigger = format!(
             "{}a-{skill}",
             match a {
                 "codex" => "$",
-                "opencode" | "kilo" => "Use the skill ",
+                "opencode" | "kilo" | "hermes" => "Use the skill ",
                 _ => "/",
             }
         );
         let mut user = self.question.clone();
         let mut system = Vec::new();
-        if installed {
+        if a == "hermes"
+            && let Some(name) = installed_name
+        {
+            if user.is_empty() {
+                user = format!("Use the skill {name}");
+            }
+            args.extend(["--skills".into(), name]);
+        } else if installed {
             user = if user.is_empty() {
                 trigger
             } else {
@@ -220,7 +250,7 @@ impl Options {
         }
         let instructions = system.join("\n\n");
         if !instructions.is_empty() {
-            if a == "claude" {
+            if matches!(a, "claude" | "qoder") {
                 args.extend(["--append-system-prompt".into(), instructions])
             } else if installed {
                 user.push_str("\n\n");
@@ -232,8 +262,18 @@ impl Options {
             }
         }
         if !user.is_empty() {
-            if matches!(a, "kilo" | "opencode") {
-                args.push("--prompt".into())
+            let option = match a {
+                "kilo" | "opencode" => Some("--prompt"),
+                "hermes" => Some("--query"),
+                "antigravity" | "qwen" | "qoder" => Some("--prompt-interactive"),
+                _ => None,
+            };
+            if let Some(option) = option {
+                if user.starts_with('-') {
+                    args.push(format!("{option}={user}"));
+                    return Ok(args);
+                }
+                args.push(option.into());
             }
             args.push(user)
         }
@@ -274,7 +314,9 @@ fn hooks(cfg: &Value, skill: &str) -> Hooks {
 fn job(root: Option<&str>, cfg: &Value, o: &Options, cwd: &str, sid: &str, id: i64) -> Result<Job> {
     let agent_id = if !o.resume_id.is_empty() {
         o.resume_id.clone()
-    } else if matches!(o.agent.as_str(), "claude" | "grok") {
+    } else if o.agent == "hermes" {
+        format!("ashley-{}", Uuid::new_v4())
+    } else if matches!(o.agent.as_str(), "claude" | "grok" | "qwen") {
         Uuid::new_v4().to_string()
     } else {
         String::new()

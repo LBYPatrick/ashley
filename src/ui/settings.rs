@@ -11,17 +11,7 @@ use serde_json::json;
 use unicode_width::UnicodeWidthStr;
 
 pub(super) const OPTIONS: [(&str, &[&str], &[&str]); 7] = [
-    (
-        "agent",
-        &["claude", "codex", "grok", "opencode", "kilo"],
-        &[
-            "Claude Code",
-            "OpenAI Codex",
-            "Grok Build",
-            "OpenCode",
-            "Kilo Code",
-        ],
-    ),
+    ("agent", &crate::agents::KEYS, &crate::agents::LABELS),
     (
         "mode",
         &["auto", "dark", "light"],

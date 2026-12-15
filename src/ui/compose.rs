@@ -269,6 +269,12 @@ impl Model {
                 let focus = self.compose_focus == n + 1;
                 let st = if focus { Selected } else { Panel };
                 f.fill(r.x, y, r.w, 1, st);
+                // Use the gap after the label for long agent names on narrow terminals.
+                let label_width = if n + 1 == AGENT {
+                    label_width.min(r.w.saturating_sub(value.width() + 4).max(label.width()))
+                } else {
+                    label_width
+                };
                 f.line(
                     r.x + 1,
                     y,
@@ -329,6 +335,22 @@ impl Model {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn agent_selector_shows_each_name_and_wraps() {
+        let mut model = Model::new(None, "compose");
+        (model.w, model.h) = (80, 24);
+        model.language = 0;
+        model.agent = 0;
+        model.compose_focus = AGENT;
+        for (_, name) in AGENTS {
+            let row = model.compose_layout().fields[AGENT].y;
+            let text: String = model.view().cells()[row].iter().map(|(ch, _)| ch).collect();
+            assert!(text.contains(*name), "{name} missing from {text}");
+            model.key(KeyEvent::from(K::Right)).unwrap();
+        }
+        assert_eq!(model.agent, 0);
+    }
 
     #[test]
     fn draft_and_focused_fields_survive_orientation_changes() {

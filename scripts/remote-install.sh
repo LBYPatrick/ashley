@@ -24,7 +24,7 @@ while [[ $# -gt 0 ]]; do
             if [[ "$1" == --install-dir ]]; then install_dir="$2"; fi
             shift 2
             ;;
-        --claude|--codex|--grok|--opencode|--kilo|--both|--all)
+        --claude|--codex|--grok|--opencode|--kilo|--hermes|--antigravity|--qwen|--qoder|--both|--all)
             agent_args+=("$1")
             shift
             ;;
@@ -38,7 +38,7 @@ while [[ $# -gt 0 ]]; do
                 shift
             fi
             case "$agent" in
-                claude|codex|grok|opencode|kilo|both|all) agent_args+=("--agent" "$agent") ;;
+                claude|codex|grok|opencode|kilo|hermes|antigravity|qwen|qoder|both|all) agent_args+=("--agent" "$agent") ;;
                 *) echo "Unknown agent: $agent" >&2; exit 1 ;;
             esac
             ;;
@@ -53,7 +53,7 @@ while [[ $# -gt 0 ]]; do
 done
 if [[ ${#agent_args[@]} -eq 0 && -n "${ASHLEY_AGENT:-}" ]]; then
     case "$ASHLEY_AGENT" in
-        claude|codex|grok|opencode|kilo|both|all) agent_args=(--agent "$ASHLEY_AGENT") ;;
+        claude|codex|grok|opencode|kilo|hermes|antigravity|qwen|qoder|both|all) agent_args=(--agent "$ASHLEY_AGENT") ;;
         *) echo "Unknown agent: $ASHLEY_AGENT" >&2; exit 1 ;;
     esac
 fi

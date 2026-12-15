@@ -23,7 +23,17 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 BINARY = Path(os.environ.get("ASHLEY_TEST_BINARY", ROOT / "build" / "ash")).resolve()
 VERSION = (ROOT / "VERSION").read_text().strip()
-AGENT_DIRS = (".claude", ".codex", ".grok", ".config/opencode", ".kilo")
+AGENT_DIRS = (
+    ".claude",
+    ".codex",
+    ".grok",
+    ".config/opencode",
+    ".kilo",
+    ".hermes",
+    ".gemini/antigravity-cli",
+    ".qwen",
+    ".qoder",
+)
 
 
 def write(path, content, *, mode=0o600):
@@ -218,6 +228,9 @@ class Sandbox(unittest.TestCase):
             self.tools / "skills",
             """#!/bin/sh
 set -eu
+if [ -n "${ASHLEY_SKILLS_STAGE:-}" ]; then
+    test -z "${HERMES_HOME:-}${QWEN_HOME:-}"
+fi
 echo "$*" >> "$COMMUNITY_TEST_LOG"
 dir="$HOME/.agents/skills/${2##*/}"
 mkdir -p "$dir"
