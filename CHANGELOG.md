@@ -7,6 +7,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [2.2.0] - 2026-12-15
+
+### Added
+
+- Ashley now supports Hermes Agent, Antigravity CLI, Qwen Code, and Qoder CLI for runs, pipelines, and session history.
+- Use `--hermes`, `--antigravity`, `--qwen`, or `--qoder` to select an agent. You can also select it in **Settings**.
+
+### Changed
+
+- `ash install --all` and `ash upgrade --all` now include all nine agents. `ash install --both` still selects Claude Code and Codex.
+
 ## [2.1.0] - 2026-12-10
 
 ### Added
