@@ -939,10 +939,25 @@ for documentation and messages to the user. This includes progress reports and
 completion reports. The shared rules keep technical terms consistent and preserve
 exact code, commands, and identifiers.
 
-Every bundled skill includes shared instructions for multiple agents. These
-instructions prefer parallel work when independent tasks can improve speed and
-quality. Agents divide work by business domain, then combine their results for
-final checks and fixes. The main agent controls integration and completion.
+### Agent delegation
+
+Every bundled skill includes the [delegation rules](components/guidelines-agents.md).
+The main agent selects a strategy for each step. These names describe instructions
+for the agent. They are not command-line options.
+
+| Strategy | When to use it | What the main agent does |
+|---|---|---|
+| `single` | The task is small and low risk, or the agent cannot delegate. | Completes the work and reports any missing independent checks. |
+| `parallel` | Independent tasks that can run faster together | Divides work by business domain and assigns one writer per file at a time. |
+| `arena` | A complex design choice affects correctness or maintenance. | Compares two independent solutions against the same criteria. Uses read-only proposals if separate workspaces are unavailable. |
+| `review` | High-risk changes, disputed results, or a review request | Assigns a fresh agent to check the combined change and provide evidence for each defect. |
+
+The main agent can apply `review` after `parallel` or `arena`. It remains
+responsible for integration, final checks, and the completion report.
+For bug fixes, `a-debug` compares results from the same steps and inputs
+before and after the change. It reports any behavior that it cannot verify.
+
+### Shared instructions
 
 Ashley also sends the shared agent, wording, and PDF rules directly to each agent
 for skill launches, including installed skill triggers. Raw and resumed sessions

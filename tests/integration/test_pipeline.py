@@ -5,9 +5,10 @@ from pathlib import Path
 import sqlite3
 import sys
 
-from support import AGENT_DIRS, BINARY, Sandbox, write
+from support import AGENT_DIRS, BINARY, ROOT, Sandbox, write
 
 
+AGENT_RULES = (ROOT / "components/guidelines-agents.md").read_text().strip()
 AGENTS = ("claude", "codex", "grok", "opencode", "kilo", "hermes", "antigravity", "qwen", "qoder")
 BINARIES = {"antigravity": "agy"}
 AUTO = {
@@ -87,6 +88,7 @@ sys.exit(int(os.environ.get('MOCK_AGENT_EXIT', '0')))
                 with self.subTest(agent=agent, mode=mode):
                     self.ash("pipe", "raw", "--" + agent, option, question)
                     selected, args = self.calls()[-1]
+                    self.assertNotIn(AGENT_RULES, "\n".join(args))
                     row = self.history()[-1]
                     self.assertEqual((selected, row["agent_type"]), (BINARIES.get(agent, agent), agent))
                     self.assertEqual((row["question"], row["permission"]), (question, mode))
@@ -136,9 +138,11 @@ sys.exit(int(os.environ.get('MOCK_AGENT_EXIT', '0')))
                 _, inline = self.calls()[-1]
                 self.assertIn(question, inline[-1])
                 self.assertIn("Debug", "\n".join(inline))
+                self.assertEqual("\n".join(inline).count(AGENT_RULES), 1)
                 write(self.home / directory / "skills/a-debug/SKILL.md", "# Debug\n")
                 self.ash("pipe", "debug", "--" + agent, question)
                 _, installed = self.calls()[-1]
+                self.assertEqual("\n".join(installed).count(AGENT_RULES), 1)
                 if agent == "hermes":
                     self.assertEqual(installed[-4:-1], ["--skills", "a-debug", "--query"])
                     self.assertTrue(installed[-1].startswith(question))

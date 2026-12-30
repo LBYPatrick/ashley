@@ -40,7 +40,13 @@ class BinaryTests(Sandbox):
         self.env["PATH"] = ""
         self.assertEqual(self.cmd(standalone, "__runtime").stdout, "rust\n")
         self.cmd(standalone, "generate", "--output", self.home)
-        self.assertTrue((self.home / "generated/a-feat/SKILL.md").is_file())
+        rules = (ROOT / "components/guidelines-agents.md").read_text().strip()
+        for strategy in ("single", "parallel", "review", "arena"):
+            self.assertEqual(rules.count(f"- **`{strategy}`**"), 1)
+        for source in (ROOT / "skills").glob("*.jsonc"):
+            with self.subTest(skill=source.stem):
+                skill = self.home / "generated" / f"a-{source.stem}" / "SKILL.md"
+                self.assertEqual(skill.read_text().count(rules), 1)
         self.cmd(standalone, "install", "--all", "--skills-only")
         self.check_skills(AGENT_DIRS)
         self.assertIn("Removed", self.cmd(standalone, "uninstall").stdout)

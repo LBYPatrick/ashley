@@ -27,6 +27,7 @@
           "If a specific problem was described, trace the code path to understand the expected vs. actual behavior.",
           "If no specific problem was described, scan the scope for common issue categories: logic errors, off-by-one errors, null/undefined handling, race conditions, resource leaks, incorrect API usage, missing error handling, type mismatches, and dead code paths.",
           "Read error logs, stack traces, or test output if available.",
+          "Reproduce the failure safely through the affected interface before changing the code. Record the steps, inputs, expected result, and actual result. If reproduction is unavailable, record the reason.",
           "Run existing tests to see which ones fail and analyze the failures.",
           "Use static analysis signals: look for unhandled promises, unchecked return values, missing await keywords, incorrect comparisons, and boundary conditions.",
           "For each issue found, perform a root cause analysis: trace the causal chain from symptom back to the originating defect. Do not stop at the surface-level error — identify the underlying code, design, or data flaw that produced the symptom.",
@@ -57,11 +58,12 @@
       {
         "name": "Verify Fixes",
         "instructions": [
+          "Repeat the original steps with the same inputs on the affected interface. Report the results before and after the fix. If you cannot repeat the check, report the behavior as unverified.",
           "Run existing tests to confirm the fixes resolve the issues without breaking other functionality.",
           "If no tests exist for the fixed code, write targeted regression tests that would catch the bug if it reappeared.",
           "Follow the Quality Assurance Checks section below (format, test, build)."
         ],
-        "validation": "All tests pass and the original issues are resolved."
+        "validation": "All required tests pass. Confirm each fix only when the original failure no longer occurs under the same conditions."
       },
       {
         "name": "Documentation",

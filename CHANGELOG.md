@@ -7,6 +7,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [2.3.0] - 2026-12-30
+
+### Added
+
+- All 14 bundled skills now guide the main agent to select `single`, `parallel`, `review`, or `arena` for each step.
+- The main agent can request an independent review or compare two solutions against the same criteria when agent tools permit.
+
+### Changed
+
+- `a-debug` now checks the same steps and inputs before and after a fix. It reports any behavior that it cannot verify.
+
 ## [2.2.0] - 2026-12-15
 
 ### Added

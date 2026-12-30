@@ -116,73 +116,73 @@
   "bundled": {
     "brainstorm": {
       "output": "generated/a-brainstorm/SKILL.md",
-      "sha256": "8645c7914e0a9e4201b313f5db3a1c8b31c851d16324b79d0ce34b45897c33bb",
-      "prompt_sha256": "eb2730ba9bd4a2907cc772615046d85a3e89d5cace0cbfd03c20ba3445998863"
+      "sha256": "8d9c3c65543105100dcf7e085466c01c39d595b82f73e5b9ad00b8761d4df697",
+      "prompt_sha256": "08bc8908d91da2448dcb6f3e431b9e3b9b50d080dd56282d6de9f17dcd8069f7"
     },
     "changelog": {
       "output": "generated/a-changelog/SKILL.md",
-      "sha256": "f3b94b944782559583e321b9a23c6f896d509aae4220f0931c6526da103282c0",
-      "prompt_sha256": "55f8b24d72178365b5d91c0b0532e590b31e21f4d54d95103c6fe21cc429a7e0"
+      "sha256": "79b4fe6c106d0f81cd8a36c943b8fc4020268323ccc5af9539fd096a3d6b59cd",
+      "prompt_sha256": "e3548d06081b8ddaa6311591f208aaf475c4444f441b1e273d8b6236ba6e88e2"
     },
     "ci": {
       "output": "generated/a-ci/SKILL.md",
-      "sha256": "94f735d59ac5176ba3361ebd7357e36add274868f13f5841669abbe7b18be23c",
-      "prompt_sha256": "7ed6c9faadb7bde03334c2808b5cd18ea778e8b7d3f0f064cbe1fd045d2a290b"
+      "sha256": "80d9a421505782fecb000d23d06267a13f2f14fa04f1cc33c29f4e5466565cb0",
+      "prompt_sha256": "030759ac32c7725115384fadd5758144ae41826f59041f938b347711532bb140"
     },
     "agentsmd": {
       "output": "generated/a-agentsmd/SKILL.md",
-      "sha256": "e8effd74278df6ce0020b0e4d90d9dcd96bce325804bbec2f9ea78a3c1eb6279",
-      "prompt_sha256": "be2afa66ab531223a8ff146cfaf477562f69235b627c86c7ed84527837a16635"
+      "sha256": "db31b504504e7fde30eeef3667d5c89af6ca46cd7a0dd61b456b78cee526e108",
+      "prompt_sha256": "01194a5934c38a23ed99782ccd413fda1b380dc8d6b20016731953fd9f908fac"
     },
     "coding": {
       "output": "generated/a-coding/SKILL.md",
-      "sha256": "5574f9ad1aa13f71a6a6d377f6b6172a5e34ed86408e4c8b216f00d568c7c23e",
-      "prompt_sha256": "4900835533948315e09e7aa182b7a33b5250e54753cd273ad30b5fc823e75f02"
+      "sha256": "a472d54115191e1e4f688a77c355778a16c906bc62b5ebaa487c06f30b5fe6b1",
+      "prompt_sha256": "d731116c05ef4ab7cfe84fcf6e03cd7c5bbcadbdd07bea3474d30ba0f9b912ed"
     },
     "commit": {
       "output": "generated/a-commit/SKILL.md",
-      "sha256": "ca5fb00daeafbac1ea6e8f9e108bd461ab16159a5512de4e69bf648685b6457d",
-      "prompt_sha256": "9b70e9874f50fdbd3aef716a4ae772dbd44455af86ffb3656c72654d100ea473"
+      "sha256": "50e1009c6ff6ad0dd637c59bb4e31cb5e0eeaf5bd7b8431aad6a31d8b0975c28",
+      "prompt_sha256": "0d0bba32dc2feb18b4f531f65bd50ccb282dd83a435311b22a7b8080d82e289f"
     },
     "debug": {
       "output": "generated/a-debug/SKILL.md",
-      "sha256": "15800357af528f5c113045edc97a35b25c16c6f9791571c772efeda000a42b57",
-      "prompt_sha256": "80b1e4ccce3051125dfc497320b8967f8f9c55936eced9b0380585416f4a2fd9"
+      "sha256": "d62cc3d3997f88eaa4cab9d0194d80678cbd9835be9dcceb884bdd62fc951b2a",
+      "prompt_sha256": "6b19101f6485f83cd4f31bbdd200b57ddc223c5cd5ab90a50979a4eb39b06b64"
     },
     "feat": {
       "output": "generated/a-feat/SKILL.md",
-      "sha256": "fbe18691809da4527d48b17618e329d7aa758aeb371ec947db43092e241331a8",
-      "prompt_sha256": "7548a6f937537a81be3814feece7bcd2b1fbc1d2c974511bf790ecd0e99016ab"
+      "sha256": "56b617c10df2fad94949af1930987da388075b6cba1721dd7491ba7c8292519f",
+      "prompt_sha256": "e5acfaf820eebfdfc553e02bbd893148c2a56180a5e9430ff40675193bda66e0"
     },
     "optimize": {
       "output": "generated/a-optimize/SKILL.md",
-      "sha256": "f72fadfe8fade6de1b61925778a812e01a18c876e2ea0c8a448e0b511e3a4e09",
-      "prompt_sha256": "d9cfd36341000619fdeb92c4bcd2eaa447f48fbe367962e3c42db071dfed0f69"
+      "sha256": "de0de43ba9f16d9c6649731542ce81eff28ce6366a2c318bc8f8ee708bfd6ea9",
+      "prompt_sha256": "175ecbedb58e85190fac4c84915bf74a5d1f60808cd78bd7503d2e1a30bd487b"
     },
     "pretty": {
       "output": "generated/a-pretty/SKILL.md",
-      "sha256": "12e57d19315dbdef3d1ba0063e6e607d3f0e7bec97753e759cbeedb3400fcd60",
-      "prompt_sha256": "0cf381a3a0ff821b2d4d72e05ccaf27c06b3a8bfbf522f377500bb47b64565c4"
+      "sha256": "068e0b8d4d37008a6ab41a02cee098a8364c6c9f198a0b6b21c2ca8d51d8234f",
+      "prompt_sha256": "053825757d5003fdd193e07d69fc6d3f30355c3701d1dcf34148439105081d99"
     },
     "readme": {
       "output": "generated/a-readme/SKILL.md",
-      "sha256": "54758cd6659ea15fe462322a0c22c46533912387c53f9c74759342430a4a1fc1",
-      "prompt_sha256": "3e29719936496895fc63ca35e3aa51e15da12a6c729f63ae9fab87681b7aa6c7"
+      "sha256": "796ce7b5e7a3f500440b08ec739a212b1e89042fe8e1287162398a953776b41c",
+      "prompt_sha256": "ac9750ce731b715f6f3f12fdfc219a7f5eb24eddac849f858d083cd19090047b"
     },
     "rebase": {
       "output": "generated/a-rebase/SKILL.md",
-      "sha256": "9408ac6085bf6c19c0b0fbb17353356a4a7d3a0737f0b656f45d2caef26b2795",
-      "prompt_sha256": "f86e74b696dcaea440850b51dcebd58f283b672bd9603c1e0165948da02591fd"
+      "sha256": "5427557f01661e40392d6cb87e410452357a8b0b869df29f78897031bbee1edb",
+      "prompt_sha256": "65cfaefae0f57716780061628198de03f50618c1167a41d0c7fc36f0ed5f86c6"
     },
     "refactor": {
       "output": "generated/a-refactor/SKILL.md",
-      "sha256": "33b4555b257d0bf92f50a954881c8f8d66cf6d1c6f92fc7c86b56d88c72a2bb6",
-      "prompt_sha256": "44139240d22edee86dc74e9884acdebd6c1a7ff1316f90a82e1fca4957f2cb02"
+      "sha256": "361f6eaf827434a3cb07ce63ae18185d9b38a49183be449a4a50b4160f7118b3",
+      "prompt_sha256": "adb0524cd10d484c8dfcef63902ae403327bd96bf3145667491daebaa799600c"
     },
     "scaffold": {
       "output": "generated/a-scaffold/SKILL.md",
-      "sha256": "b0b99bd203ade37761dcefd812e2d2669f64c3d06ca2901df1963b7cc7ad75bc",
-      "prompt_sha256": "e9aabdffd0c5ff66795c1cddba4a546a2d9391446cbf0e95cccaf9de5024ac8c"
+      "sha256": "afb00038828429e8abbd76aa37d02331a5d302788a335740cc621070bb1ec76b",
+      "prompt_sha256": "ff1d781987f88e8a2061dcace8f33ea0116e99b7bd65ae42df232863cd083846"
     }
   },
   "templates": [
